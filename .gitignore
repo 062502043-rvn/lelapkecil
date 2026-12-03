@@ -1,0 +1,14 @@
+# OS & Editor files
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
+
+# Dependencies & build artifacts
+node_modules/
+
+# Scratch / temporary folders
+scratch/
+.scratch/
+tmp/
+*.tmp

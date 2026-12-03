@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#406e4d" />
+  <title>Panduan Ukuran | Lelap Kecil</title>
+  <meta name="description" content="Panduan memilih ukuran pakaian bayi berdasarkan usia dan panjang badan. Temukan ukuran yang tepat untuk si kecil." />
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/logo.svg" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+
+  <!-- Shared Header (injected by layout.js) -->
+  <div id="site-header"></div>
+
+  <main id="main-content">
+
+    <!-- Page Banner -->
+    <section class="page-banner" aria-label="Judul halaman">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="home.html">Beranda</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Panduan Ukuran</span>
+        </nav>
+        <span class="page-eyebrow">PANDUAN UKURAN</span>
+        <h1 class="page-title">Pilih ukuran dengan tenang.</h1>
+        <p class="page-intro">Panduan praktis memilih ukuran pakaian bayi berdasarkan usia dan panjang badan. Angka adalah acuan umum, pertumbuhan setiap bayi berbeda.</p>
+      </div>
+    </section>
+
+    <!-- Size Finder Tool -->
+    <section class="inner-section" aria-labelledby="finder-heading">
+      <div class="container">
+        <h2 class="section-heading" id="finder-heading">Pencari Ukuran</h2>
+        <p class="section-lead">Pilih kelompok usia atau masukkan panjang badan si kecil. Jika keduanya diisi, kami pilihkan ukuran yang lebih longgar.</p>
+
+        <div class="surface-card" style="max-width: 640px;">
+          <!-- Age group buttons -->
+          <fieldset style="border: none; padding: 0; margin: 0 0 20px 0;">
+            <legend class="form-label" style="margin-bottom: 12px;">Kelompok Usia</legend>
+            <div class="chip-group" id="age-btn-group" role="group" aria-label="Pilih kelompok usia">
+              <button type="button" class="chip-btn" data-age="0-3">0 sampai 3 bulan</button>
+              <button type="button" class="chip-btn" data-age="3-6">3 sampai 6 bulan</button>
+              <button type="button" class="chip-btn" data-age="6-12">6 sampai 12 bulan</button>
+            </div>
+          </fieldset>
+
+          <!-- Height input -->
+          <div class="form-field" style="margin-bottom: 20px;">
+            <label class="form-label" for="height-input">Panjang Badan (cm) : opsional</label>
+            <input
+              type="number"
+              id="height-input"
+              class="form-input"
+              min="40"
+              max="100"
+              step="1"
+              placeholder="Contoh: 65"
+              style="max-width: 180px;"
+              aria-describedby="height-hint"
+            />
+            <span class="form-hint" id="height-hint">Rentang: 40 sampai 100 cm</span>
+          </div>
+
+          <!-- Result card -->
+          <div id="size-result" hidden aria-live="polite" aria-atomic="true">
+            <div class="surface-card" style="background: var(--color-primary-light); border-color: var(--color-primary); padding: 20px;">
+              <p style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-primary); margin-bottom: 6px;">Rekomendasi Ukuran</p>
+              <p id="result-label" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600; color: var(--color-dark); margin-bottom: 4px;"></p>
+              <p id="result-detail" style="font-size: 0.9rem; color: var(--color-muted); margin-bottom: 14px;"></p>
+              <a id="result-catalog-link" href="katalog.html" class="btn btn-primary" style="display: inline-block;">
+                Lihat Produk Ukuran Ini
+              </a>
+            </div>
+          </div>
+
+          <!-- Reset -->
+          <button type="button" id="finder-reset-btn" class="btn btn-outline" style="margin-top: 14px; display: none;">
+            Reset
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Size Table -->
+    <section class="inner-section inner-section--alt" aria-labelledby="table-heading">
+      <div class="container">
+        <h2 class="section-heading" id="table-heading">Tabel Ukuran</h2>
+        <p class="section-lead">Gunakan tabel ini sebagai acuan ketika memilih ukuran tanpa alat pengukur.</p>
+
+        <div class="table-scroll">
+          <table class="data-table" id="size-table" aria-label="Tabel ukuran pakaian bayi">
+            <thead>
+              <tr>
+                <th scope="col">Ukuran</th>
+                <th scope="col">Rentang Usia</th>
+                <th scope="col">Panjang Badan</th>
+                <th scope="col">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody id="size-table-body">
+              <!-- Filled by panduan.js from sizeTable -->
+            </tbody>
+          </table>
+        </div>
+
+        <p style="margin-top: 14px; font-size: 0.84rem; color: var(--color-muted); font-style: italic;">
+          Angka adalah acuan umum, bukan standar medis. Pertumbuhan setiap bayi berbeda. Bila di antara dua ukuran, pilih yang lebih besar.
+        </p>
+      </div>
+    </section>
+
+    <!-- How to Measure -->
+    <section class="inner-section" aria-labelledby="measure-heading">
+      <div class="container">
+        <h2 class="section-heading" id="measure-heading">Cara Mengukur Bayi</h2>
+        <p class="section-lead">Tiga langkah sederhana untuk mendapatkan angka panjang badan yang akurat.</p>
+
+        <div class="cards-grid-3">
+          <div class="surface-card">
+            <span class="step-badge">1</span>
+            <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Baringkan di permukaan rata</h3>
+            <p style="font-size: 0.92rem; color: var(--color-muted); line-height: 1.6;">Baringkan bayi di atas permukaan rata dan tenang, misalnya di atas alas ganti atau kasur tipis yang datar.</p>
+          </div>
+          <div class="surface-card">
+            <span class="step-badge">2</span>
+            <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Ukur kepala hingga tumit</h3>
+            <p style="font-size: 0.92rem; color: var(--color-muted); line-height: 1.6;">Ukur dari ujung kepala hingga ujung tumit dengan pita ukur lunak. Pastikan kaki dalam posisi lurus, bukan menekuk.</p>
+          </div>
+          <div class="surface-card">
+            <span class="step-badge">3</span>
+            <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Bandingkan dengan tabel</h3>
+            <p style="font-size: 0.92rem; color: var(--color-muted); line-height: 1.6;">Bandingkan hasil pengukuran dengan tabel ukuran di atas. Jika berada di batas dua ukuran, pilih ukuran yang lebih besar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Size Reference Table -->
+    <section class="inner-section inner-section--alt" aria-labelledby="product-size-heading">
+      <div class="container">
+        <h2 class="section-heading" id="product-size-heading">Ukuran per Produk</h2>
+        <p class="section-lead">Daftar ukuran yang tersedia untuk setiap produk di katalog kami.</p>
+
+        <div class="table-scroll">
+          <table class="data-table" aria-label="Tabel ukuran per produk">
+            <thead>
+              <tr>
+                <th scope="col">Nama Produk</th>
+                <th scope="col">Kategori</th>
+                <th scope="col">Ukuran Tersedia</th>
+                <th scope="col">Lihat</th>
+              </tr>
+            </thead>
+            <tbody id="product-size-table-body">
+              <!-- Filled by panduan.js from products -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="inner-section" aria-labelledby="faq-panduan-heading">
+      <div class="container">
+        <h2 class="section-heading" id="faq-panduan-heading">Pertanyaan Umum Seputar Ukuran</h2>
+        <div class="faq-list" style="max-width: 760px;">
+
+          <details class="faq-item">
+            <summary>Bagaimana jika ukuran yang saya pilih ternyata tidak pas?</summary>
+            <div class="faq-answer">
+              <!-- SAMPLE POLICY: 7-day exchange window, unused condition, confirmed via chat -->
+              Penukaran ukuran dapat dilakukan dalam 7 hari sejak paket diterima, dengan syarat pakaian belum dipakai dan tag masih terpasang. Konfirmasi terlebih dahulu melalui chat WhatsApp sebelum mengirim kembali. Ini adalah kebijakan contoh untuk proyek akademik.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Apakah ukuran NB cocok untuk semua bayi baru lahir?</summary>
+            <div class="faq-answer">
+              Ukuran NB (Newborn) dirancang untuk bayi dengan panjang badan 50 sampai 60 cm, umumnya di usia 0 sampai 3 bulan. Bayi dengan berat lahir besar bisa jadi lebih nyaman langsung memakai ukuran S.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Bayi saya berat lahirnya besar, ukuran mana yang disarankan?</summary>
+            <div class="faq-answer">
+              Jika panjang badan bayi saat lahir sudah mendekati 60 cm atau lebih, pertimbangkan ukuran S. Gunakan panjang badan sebagai patokan utama, bukan berat badan.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Berapa lama bayi bisa memakai satu ukuran?</summary>
+            <div class="faq-answer">
+              Lama pemakaian satu ukuran berbeda pada setiap bayi.
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="inner-section" style="background-color: var(--color-dark); padding: 48px 0;" aria-labelledby="cta-panduan-heading">
+      <div class="container" style="text-align: center;">
+        <h2 class="section-heading" id="cta-panduan-heading" style="color: var(--color-white); margin-bottom: 10px;">Sudah tahu ukurannya?</h2>
+        <p style="color: rgba(251,247,241,0.85); margin-bottom: 24px; max-width: 480px; margin-left: auto; margin-right: auto;">Kunjungi katalog dan temukan pakaian yang sesuai. Filter langsung berdasarkan ukuran yang kamu butuhkan.</p>
+        <a href="katalog.html" class="btn btn-peach">Lihat Katalog Produk</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Footer (injected by layout.js) -->
+  <div id="site-footer"></div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/animejs@4/lib/anime.iife.min.js"></script>
+  <script defer src="../js/config.js"></script>
+  <script defer src="../js/size-data.js"></script>
+  <script defer src="../js/products.js"></script>
+  <script defer src="../js/cart.js"></script>
+  <script defer src="../js/whatsapp.js"></script>
+  <script defer src="../js/motion.js"></script>
+  <script defer src="../js/product-card.js"></script>
+  <script defer src="../js/layout.js"></script>
+  <script defer src="../js/panduan.js"></script>
+</body>
+</html>

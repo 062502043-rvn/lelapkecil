@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#406e4d" />
+  <title>Susun Pesanan | Lelap Kecil</title>
+  <meta name="description" content="Susun pesanan pakaian bayi dan paket kado Lelap Kecil lalu kirim langsung sebagai pesan WhatsApp tanpa perlu membuat akun." />
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/logo.svg" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <!-- Page Banner -->
+    <section class="page-banner" aria-labelledby="order-page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="home.html">Beranda</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Pesan</span>
+        </nav>
+        <span class="page-eyebrow hero-animate">PESAN</span>
+        <h1 class="page-title hero-animate" id="order-page-title">Susun pesananmu.</h1>
+        <p class="page-intro hero-animate">
+          Pesanan dikirim langsung sebagai pesan WhatsApp ke tim kami, tanpa perlu membuat akun atau login terlebih dahulu.
+        </p>
+      </div>
+    </section>
+
+    <!-- Order Form & Summary Layout -->
+    <section class="inner-section" aria-label="Formulir dan Ringkasan Pesanan">
+      <div class="container">
+        <div class="order-layout">
+
+          <!-- Left Column: Order Form -->
+          <div class="surface-card order-form-col">
+            <h2 class="section-heading">Data penerima &amp; pengiriman</h2>
+            <p class="section-lead">Lengkapi data berikut untuk menyusun format pesan WhatsApp secara otomatis.</p>
+
+            <!-- Error Summary (receives focus on failed submit) -->
+            <div class="error-summary" id="order-error-summary" tabindex="-1" role="alert" hidden>
+              <p class="error-summary-title">Mohon periksa kembali data pesanan Anda:</p>
+              <ul id="order-error-list"></ul>
+            </div>
+
+            <form id="order-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="receiver-name" class="form-label">
+                    Nama penerima <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="receiver-name"
+                    name="name"
+                    class="form-input"
+                    placeholder="Contoh: Ibu Rina / Bapak Andi"
+                    required
+                    aria-describedby="receiver-name-err"
+                    aria-invalid="false"
+                  />
+                  <span class="field-error" id="receiver-name-err" hidden></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="receiver-city" class="form-label">
+                    Kota atau kabupaten tujuan <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="receiver-city"
+                    name="city"
+                    class="form-input"
+                    placeholder="Contoh: Kota Bandung / Kab. Sleman"
+                    required
+                    aria-describedby="receiver-city-err"
+                    aria-invalid="false"
+                  />
+                  <span class="field-error" id="receiver-city-err" hidden></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="receiver-address" class="form-label">Alamat singkat (opsional)</label>
+                  <textarea
+                    id="receiver-address"
+                    name="address"
+                    class="form-textarea"
+                    placeholder="Nama jalan, nomor rumah, kecamatan, atau patokan alamat"
+                  ></textarea>
+                </div>
+
+                <div class="cards-grid-2">
+                  <div class="form-field">
+                    <label for="shipping-method" class="form-label">Jasa kirim</label>
+                    <select id="shipping-method" name="shipping" class="form-select">
+                      <option value="Reguler">Reguler</option>
+                      <option value="Hemat">Hemat</option>
+                      <option value="Same Day jika tersedia">Same Day jika tersedia</option>
+                    </select>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="payment-method" class="form-label">Pembayaran</label>
+                    <select id="payment-method" name="payment" class="form-select">
+                      <option value="Transfer bank">Transfer bank</option>
+                      <option value="Dompet digital">Dompet digital</option>
+                      <option value="QRIS">QRIS</option>
+                    </select>
+                    <span class="form-hint">Dikonfirmasi melalui chat WhatsApp.</span>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-check">
+                    <input type="checkbox" id="gift-card-toggle" name="useGiftCard" />
+                    <span>Tambahkan kartu ucapan</span>
+                  </label>
+                </div>
+
+                <div class="form-field" id="gift-card-wrap" hidden>
+                  <label for="gift-card-text" class="form-label">Isi kartu ucapan</label>
+                  <textarea
+                    id="gift-card-text"
+                    name="giftCardText"
+                    class="form-textarea"
+                    maxlength="120"
+                    placeholder="Tulis ucapan hangat untuk orang tua atau bayi..."
+                    aria-describedby="gift-card-counter"
+                  ></textarea>
+                  <span class="form-hint" id="gift-card-counter">0 / 120 karakter</span>
+                </div>
+
+                <div class="form-field">
+                  <label for="order-notes" class="form-label">Catatan (opsional)</label>
+                  <textarea
+                    id="order-notes"
+                    name="notes"
+                    class="form-textarea"
+                    placeholder="Permintaan khusus, misalnya tanpa nota harga di dalam paket kado"
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="order-actions-stack">
+                <button type="submit" class="btn btn-outline" id="validate-order-btn">Periksa Kelengkapan Data</button>
+              </div>
+              <p class="privacy-note">
+                Data hanya dipakai untuk menyusun pesan WhatsApp dan tidak dikirim ke server.
+              </p>
+            </form>
+          </div>
+
+          <!-- Right Column: Sticky Ringkasan Pesanan -->
+          <aside class="surface-card order-summary-col" aria-labelledby="summary-heading">
+            <h2 class="section-heading" id="summary-heading">Ringkasan Pesanan</h2>
+
+            <!-- Empty Cart State -->
+            <div class="empty-state" id="cart-empty-state" hidden>
+              <h3>Keranjang pesanan masih kosong</h3>
+              <p>Pilih pakaian atau paket kado di katalog terlebih dahulu untuk menyusun pesananmu.</p>
+              <a href="katalog.html" class="btn btn-primary">Jelajahi Katalog</a>
+            </div>
+
+            <!-- Cart Items Container -->
+            <div id="cart-content">
+              <div class="cart-list" id="cart-items-list">
+                <!-- Rendered by js/pesan.js -->
+              </div>
+
+              <div class="summary-totals">
+                <div class="summary-row">
+                  <span>Subtotal produk</span>
+                  <span id="cart-subtotal-val">Rp0</span>
+                </div>
+                <p class="summary-note">Ongkos kirim dihitung terpisah.</p>
+              </div>
+            </div>
+
+            <!-- Long URL Guard Warning -->
+            <div class="warning-banner" id="wa-length-warning" role="status" hidden>
+              Pesan cukup panjang untuk tautan langsung WhatsApp. Silakan gunakan tombol <strong>Salin Pesan</strong> lalu tempelkan langsung di aplikasi WhatsApp Anda.
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="order-actions-stack">
+              <a
+                href="#"
+                id="send-wa-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-block"
+                aria-disabled="true"
+              >
+                Kirim lewat WhatsApp
+              </a>
+              <button type="button" id="copy-msg-btn" class="btn btn-outline btn-block">Salin Pesan</button>
+              <button type="button" id="clear-cart-btn" class="btn btn-sm cart-remove-btn">Kosongkan Pesanan</button>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast-region" aria-live="polite" aria-atomic="true">
+    <div class="toast" id="pesan-toast" hidden>
+      <span id="pesan-toast-msg">Pesan berhasil disalin.</span>
+    </div>
+  </div>
+
+  <!-- Shared Footer -->
+  <div id="site-footer"></div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/animejs@4/lib/anime.iife.min.js"></script>
+  <script defer src="../js/config.js"></script>
+  <script defer src="../js/size-data.js"></script>
+  <script defer src="../js/products.js"></script>
+  <script defer src="../js/cart.js"></script>
+  <script defer src="../js/whatsapp.js"></script>
+  <script defer src="../js/motion.js"></script>
+  <script defer src="../js/product-card.js"></script>
+  <script defer src="../js/layout.js"></script>
+  <script defer src="../js/pesan.js"></script>
+</body>
+</html>

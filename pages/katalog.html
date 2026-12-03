@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#406e4d" />
+  <title>Katalog Produk | Lelap Kecil</title>
+  <meta name="description" content="Jelajahi koleksi pakaian newborn, aksesori katun lembut, dan paket kado lahiran siap kirim dari Lelap Kecil." />
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/logo.svg" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <!-- Page Banner -->
+    <section class="page-banner" aria-labelledby="catalog-page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="home.html">Beranda</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Katalog</span>
+        </nav>
+        <span class="page-eyebrow hero-animate">KATALOG</span>
+        <h1 class="page-title hero-animate" id="catalog-page-title">Semua produk.</h1>
+        <p class="page-intro hero-animate">
+          Pilih pakaian katun, aksesori lembut, dan paket kado siap kirim dengan ukuran yang jelas berdasarkan panjang badan bayi.
+        </p>
+      </div>
+    </section>
+
+    <!-- Filter & Catalog Grid Section -->
+    <section class="inner-section" aria-label="Daftar Produk Katalog">
+      <div class="container">
+        <!-- Controls -->
+        <div class="surface-card catalog-controls">
+          <div class="catalog-top-row">
+            <div class="form-field">
+              <label for="catalog-search" class="form-label">Cari produk</label>
+              <input
+                type="search"
+                id="catalog-search"
+                class="form-input"
+                placeholder="Ketik nama atau bahan produk..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="catalog-sort" class="form-label">Urutkan</label>
+              <select id="catalog-sort" class="form-select">
+                <option value="rekomendasi">Rekomendasi</option>
+                <option value="harga-asc">Harga terendah</option>
+                <option value="harga-desc">Harga tertinggi</option>
+                <option value="nama-asc">Nama A sampai Z</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <span class="form-label" aria-hidden="true">&nbsp;</span>
+              <button type="button" id="catalog-reset-btn" class="btn btn-outline">Reset filter</button>
+            </div>
+          </div>
+
+          <div class="catalog-filter-rows">
+            <!-- Category Filter -->
+            <div class="chip-group" role="group" aria-label="Filter kategori produk">
+              <span class="chip-group-label">Kategori:</span>
+              <button type="button" class="chip-btn is-active" data-filter-cat="semua" aria-pressed="true">Semua</button>
+              <button type="button" class="chip-btn" data-filter-cat="pakaian" aria-pressed="false">Pakaian</button>
+              <button type="button" class="chip-btn" data-filter-cat="aksesori" aria-pressed="false">Aksesori</button>
+              <button type="button" class="chip-btn" data-filter-cat="paket" aria-pressed="false">Paket Kado</button>
+            </div>
+
+            <!-- Size Filter -->
+            <div class="chip-group" role="group" aria-label="Filter ukuran produk">
+              <span class="chip-group-label">Ukuran:</span>
+              <button type="button" class="chip-btn is-active" data-filter-size="semua" aria-pressed="true">Semua</button>
+              <button type="button" class="chip-btn" data-filter-size="NB" aria-pressed="false">NB</button>
+              <button type="button" class="chip-btn" data-filter-size="S" aria-pressed="false">S</button>
+              <button type="button" class="chip-btn" data-filter-size="M" aria-pressed="false">M</button>
+              <button type="button" class="chip-btn" data-filter-size="All size" aria-pressed="false">All size</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result Count -->
+        <div class="catalog-status-bar">
+          <p id="catalog-count" aria-live="polite">Menampilkan 12 dari 12 produk</p>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="catalog-grid" id="catalog-grid">
+          <!-- Rendered by js/katalog.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="catalog-empty" hidden>
+          <h2>Belum ada produk yang cocok</h2>
+          <p>Coba ubah kata kunci pencarian atau hapus sebagian filter kategori dan ukuran.</p>
+          <button type="button" id="catalog-empty-reset" class="btn btn-primary">Reset semua filter</button>
+        </div>
+
+        <p class="catalog-note">
+          Foto bersifat ilustrasi. Harga dan bahan adalah contoh untuk tugas kuliah.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native <dialog> Product Detail -->
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="dialog-product-title">
+    <div class="dialog-inner">
+      <button type="button" class="dialog-close-btn" id="dialog-close-btn" aria-label="Tutup detail produk">&times;</button>
+
+      <div class="dialog-media">
+        <img id="dialog-img" src="" alt="" width="480" height="400" />
+      </div>
+
+      <div class="dialog-content">
+        <div>
+          <span class="product-category" id="dialog-category"></span>
+          <h2 class="dialog-title" id="dialog-product-title"></h2>
+          <p class="dialog-price" id="dialog-price"></p>
+        </div>
+
+        <p id="dialog-desc"></p>
+
+        <div>
+          <span class="dialog-section-label">Bahan</span>
+          <p id="dialog-material"></p>
+        </div>
+
+        <div>
+          <span class="dialog-section-label">Detail Produk</span>
+          <ul class="dialog-bullets" id="dialog-details"></ul>
+        </div>
+
+        <div class="dialog-care">
+          <strong>Tips perawatan:</strong> <span id="dialog-care"></span>
+        </div>
+
+        <div>
+          <span class="dialog-section-label">Pilih Ukuran</span>
+          <div class="dialog-size-list" id="dialog-sizes" role="group" aria-label="Pilihan ukuran"></div>
+        </div>
+
+        <div>
+          <span class="dialog-section-label">Pilih Warna: <span id="dialog-color-name"></span></span>
+          <div class="dialog-color-list" id="dialog-colors" role="group" aria-label="Pilihan warna"></div>
+        </div>
+
+        <div>
+          <span class="dialog-section-label">Jumlah</span>
+          <div class="qty-stepper">
+            <button type="button" class="qty-btn" id="dialog-qty-minus" aria-label="Kurangi jumlah">−</button>
+            <span class="qty-value" id="dialog-qty-val">1</span>
+            <button type="button" class="qty-btn" id="dialog-qty-plus" aria-label="Tambah jumlah">+</button>
+          </div>
+        </div>
+
+        <div class="dialog-video-wrap" id="dialog-video-wrap" hidden>
+          <span class="dialog-section-label">Video Try-On</span>
+          <div id="dialog-video-slot"></div>
+        </div>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-primary btn-block" id="dialog-add-btn">Tambah ke Keranjang</button>
+          <button type="button" class="btn btn-peach btn-block" id="dialog-buy-now-btn">Beli Sekarang</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-block" id="dialog-wa-btn">Pesan via WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div class="toast-region" aria-live="polite" aria-atomic="true">
+    <div class="toast" id="catalog-toast" hidden>
+      <span id="catalog-toast-msg">Ditambahkan ke keranjang. Ukuran dan warna dapat diubah di keranjang atau halaman Pesan.</span>
+      <a href="pesan.html">Buka halaman Pesan</a>
+    </div>
+  </div>
+
+  <!-- Shared Footer -->
+  <div id="site-footer"></div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/animejs@4/lib/anime.iife.min.js"></script>
+  <script defer src="../js/config.js"></script>
+  <script defer src="../js/size-data.js"></script>
+  <script defer src="../js/products.js"></script>
+  <script defer src="../js/cart.js"></script>
+  <script defer src="../js/whatsapp.js"></script>
+  <script defer src="../js/videos.js"></script>
+  <script defer src="../js/motion.js"></script>
+  <script defer src="../js/product-card.js"></script>
+  <script defer src="../js/layout.js"></script>
+  <script defer src="../js/katalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Rounded friendly green badge -->
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="#406e4d" />
+  <rect x="6" y="6" width="52" height="52" rx="14" fill="#eef6ea" />
+
+  <!-- Smiling crescent moon -->
+  <path d="M35.5 16.5C26.4 16.5 19 23.9 19 33C19 42.1 26.4 49.5 35.5 49.5C39.8 49.5 43.7 47.9 46.6 45.2C40.1 45.6 34.4 40.5 34.4 33.4C34.4 26.3 39.6 20.6 45.8 20.2C43 17.9 39.4 16.5 35.5 16.5Z" fill="#406e4d" />
+
+  <!-- Friendly eye & smile -->
+  <circle cx="28.5" cy="31" r="1.6" fill="#eef6ea" />
+  <path d="M26.5 35.5C27.5 37.3 29.8 37.6 31.3 36.2" stroke="#eef6ea" stroke-width="1.8" stroke-linecap="round" />
+
+  <!-- Butter yellow star -->
+  <path d="M44.5 23L46 26.2L49.5 26.7L47 29.1L47.6 32.5L44.5 30.9L41.4 32.5L42 29.1L39.5 26.7L43 26.2L44.5 23Z" fill="#f5c84c" stroke="#406e4d" stroke-width="1.2" stroke-linejoin="round" />
+</svg>
