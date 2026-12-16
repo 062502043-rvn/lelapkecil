@@ -15,6 +15,8 @@ Situs dibangun murni menggunakan **HTML**, **CSS**, dan **JavaScript** klasik de
 5. **`pages/customer-service.html`** (`js/customer-service.js`): Halaman layanan pelanggan dengan jam layanan dari `js/config.js`, formulir komplain dan layanan (nama pemesan, nomor WhatsApp, nama produk, tanggal pemesanan, jenis layanan, dan pesan maksimal 300 karakter) yang menyusun pesan WhatsApp, serta FAQ. Tautan lama `pages/kontak.html` mengalihkan ke halaman ini.
 6. **`pages/tentang.html`** (`js/tentang.js`): Tentang usaha, meliputi tempat produksi dan pengemasan dengan video, rentang usia dan ukuran yang cocok, ringkasan bisnis, dan catatan proyek capstone.
 7. **`pages/profile.html`** (`js/profile.js`): Identitas mahasiswa dan detail proyek dari `js/config.js`, daftar teknologi, dan navigasi cepat.
+8. **`pages/privasi.html`**: Kebijakan privasi tentang penggunaan data formulir dan penyimpanan lokal peramban.
+9. **`pages/syarat.html`**: Syarat dan ketentuan contoh untuk pemesanan, pengiriman, dan penukaran ukuran.
 
 Berkas `index.html` di folder utama mengalihkan pengunjung ke `pages/home.html`.
 
@@ -23,7 +25,12 @@ Berkas `index.html` di folder utama mengalihkan pengunjung ke `pages/home.html`.
 ```text
 .
 ├── index.html
+├── 404.html
 ├── README.md
+├── manifest.webmanifest
+├── robots.txt
+├── sitemap.xml
+├── vercel.json
 ├── assets/
 │   ├── CREDITS.md
 │   ├── hero/
@@ -36,6 +43,7 @@ Berkas `index.html` di folder utama mengalihkan pengunjung ke `pages/home.html`.
 │   ├── home.css
 │   └── pages.css
 ├── docs/
+│   ├── pengujian.md
 │   └── screenshots/
 ├── js/
 │   ├── config.js

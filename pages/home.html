@@ -15,6 +15,7 @@
   <meta property="og:description" content="Pakaian newborn pilihan berbahan katun dengan panduan ukuran berdasarkan usia dan tinggi badan serta pilihan paket kado siap kirim." />
   <meta property="og:url" content="https://lelap-kecil.vercel.app/pages/home.html" />
   <meta property="og:image" content="https://lelap-kecil.vercel.app/assets/hero/hero.jpg" />
+  <link rel="manifest" href="../manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="../assets/logo/logo.svg" />
   
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,8 +30,14 @@
 
   <!-- Shared Header Injected by layout.js -->
   <div id="site-header"></div>
+  <noscript>
+    <nav aria-label="Navigasi utama" style="padding:16px;text-align:center;background:#eef6ea">
+      <a href="home.html">Beranda</a> · <a href="katalog.html">Katalog</a> · <a href="pesan.html">Pesan</a> · <a href="panduan-ukuran.html">Panduan Ukuran</a> · <a href="customer-service.html">Customer Service</a> · <a href="tentang.html">Tentang</a>
+      <p>Aktifkan JavaScript untuk memakai keranjang dan formulir pemesanan.</p>
+    </nav>
+  </noscript>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     
     <!-- 1. Hero Section (Bright Child-Friendly Pastel Green) -->
     <section class="hero" aria-labelledby="hero-title">

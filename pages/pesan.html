@@ -14,6 +14,7 @@
   <meta property="og:description" content="Susun pesanan pakaian bayi dan paket kado Lelap Kecil lalu kirim langsung sebagai pesan WhatsApp tanpa perlu membuat akun." />
   <meta property="og:url" content="https://lelap-kecil.vercel.app/pages/pesan.html" />
   <meta property="og:image" content="https://lelap-kecil.vercel.app/assets/hero/hero.jpg" />
+  <link rel="manifest" href="../manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="../assets/logo/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,8 +26,14 @@
 
   <!-- Shared Header -->
   <div id="site-header"></div>
+  <noscript>
+    <nav aria-label="Navigasi utama" style="padding:16px;text-align:center;background:#eef6ea">
+      <a href="home.html">Beranda</a> · <a href="katalog.html">Katalog</a> · <a href="pesan.html">Pesan</a> · <a href="panduan-ukuran.html">Panduan Ukuran</a> · <a href="customer-service.html">Customer Service</a> · <a href="tentang.html">Tentang</a>
+      <p>Aktifkan JavaScript untuk memakai keranjang dan formulir pemesanan.</p>
+    </nav>
+  </noscript>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <!-- Page Banner -->
     <section class="page-banner" aria-labelledby="order-page-title">
       <div class="container">

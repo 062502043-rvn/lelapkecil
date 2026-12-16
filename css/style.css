@@ -17,7 +17,7 @@
   --color-sky: #dff0fd;            /* Pastel sky blue accent */
   --color-ink: #1f3324;            /* Deep forest ink text */
   --color-muted: #4b6150;          /* Readable muted green-gray text */
-  --color-line: #d2e3cd;           /* Soft green border line */
+  --color-line: #b7d1ae;           /* Soft green border line */
   --color-white: #ffffff;
 
   /* Typography */
@@ -1070,4 +1070,9 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+@media (max-width: 480px) {
+  .top-bar { padding: 4px 10px; }
+  .top-bar span { font-size: 0.72rem; line-height: 1.35; }
 }

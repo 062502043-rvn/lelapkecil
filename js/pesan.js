@@ -13,6 +13,12 @@
   var DRAFT_STORAGE_KEY = 'lelap_order_draft';
 
   var toastTimer = null;
+  var orderCode = (function () {
+    var d = new Date();
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+    return 'LK-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + rand;
+  })();
   var confirmClearPending = false;
   var confirmClearTimer = null;
 
@@ -113,7 +119,7 @@
       : 'Tidak';
     var notes = ((document.getElementById('order-notes') || {}).value || '').trim() || '-';
 
-    var lines = ['Halo ' + LK.config.brand + ', saya ingin memesan:'];
+    var lines = ['Halo ' + LK.config.brand + ', saya ingin memesan:', 'Kode pesanan: ' + orderCode];
 
     if (items.length === 0) {
       lines.push('(Belum ada produk di keranjang)');
