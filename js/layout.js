@@ -90,6 +90,8 @@
 
     var isProfileCurrent = currentPage === 'profile.html';
 
+    var skip=document.createElement('a');skip.className='skip-link';skip.href='#main-content';skip.textContent='Lewati ke isi utama';document.body.insertBefore(skip,document.body.firstChild);
+
     headerContainer.innerHTML =
       '<div class="top-bar"><span>' + config.studentName + ' | NIM ' + config.nim + '</span></div>' +
       '<header class="site-header" id="main-header">' +

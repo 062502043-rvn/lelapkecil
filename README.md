@@ -111,14 +111,15 @@ Seluruh harga, bahan, dan kebijakan yang tampil adalah konten contoh untuk keper
 Pengujian dilakukan dengan menjalankan situs secara lokal dan memeriksanya di peramban:
 
 - Header, top bar, footer, dan navigasi tampil di semua halaman, dan label Customer Service muncul di navigasi.
-- Semua tautan internal dan berkas yang dirujuk halaman diperiksa dan tidak ada yang menghasilkan 404, selain berkas video, poster, dan foto ibu-bayi yang memang belum ditambahkan dan ditangani dengan placeholder atau ilustrasi.
+- Semua tautan internal dan berkas yang dirujuk halaman diperiksa. Video iklan, video produksi, poster keduanya, dan foto ibu-bayi sudah dibuat sebagai ilustrasi buatan AI dan dicatat di `assets/CREDITS.md`.
 - Alur keranjang diuji dari Katalog (tambah produk lewat dialog varian), lalu halaman Pesan diisi data penerima dan tombol WhatsApp menghasilkan pesan terstruktur dengan subtotal yang benar.
 - Formulir Customer Service diuji dalam keadaan kosong (muncul pesan kesalahan di setiap isian wajib) dan dalam keadaan terisi lengkap (terbuka tautan `wa.me` ke nomor konfigurasi dengan pesan berisi semua isian formulir).
 - Perilaku Instagram diuji: saat `instagram` kosong tidak ada tombol atau tautan Instagram yang terlihat, dan saat diisi URL tombolnya muncul lagi.
-- Placeholder video di Beranda dan Tentang tampil rapi selama berkas video belum ada.
+- Video iklan berdurasi 28 detik dan video produksi berdurasi 20 detik tampil dengan posternya dan hanya berjalan saat tombol putar ditekan. Placeholder tetap tersedia bila berkas video dihapus.
 - Tidak ada gulir horizontal pada lebar layar 320, 390, 820, 1280, dan 1920 piksel.
-- Halaman Beranda juga dibuka langsung dari berkas (`file://`) dan header, footer, kartu produk, serta placeholder video tetap tampil.
+- Halaman Beranda juga dibuka langsung dari berkas (`file://`) dan header, footer, serta kartu produk tetap tampil.
 - Tangkapan layar Beranda, Tentang, dan Customer Service pada lebar 1280, 820, dan 390 piksel disimpan di `docs/screenshots/`.
+- Tautan produk di Katalog dapat disalin dan membuka detail produk yang sama. Checkout memeriksa nomor WhatsApp penerima dan kode pos bila diisi.
 - Skor Lighthouse diisi setelah deployment: Performance (isi skor Lighthouse setelah deploy), Accessibility (isi skor Lighthouse setelah deploy), Best Practices (isi skor Lighthouse setelah deploy), dan SEO (isi skor Lighthouse setelah deploy).
 
 ## Kredit Foto

@@ -6,7 +6,18 @@
   <meta name="theme-color" content="#406e4d" />
   <title>Susun Pesanan | Lelap Kecil</title>
   <meta name="description" content="Susun pesanan pakaian bayi dan paket kado Lelap Kecil lalu kirim langsung sebagai pesan WhatsApp tanpa perlu membuat akun." />
+  <link rel="canonical" href="https://lelap-kecil.vercel.app/pages/pesan.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="Lelap Kecil" />
+  <meta property="og:title" content="Susun Pesanan | Lelap Kecil" />
+  <meta property="og:description" content="Susun pesanan pakaian bayi dan paket kado Lelap Kecil lalu kirim langsung sebagai pesan WhatsApp tanpa perlu membuat akun." />
+  <meta property="og:url" content="https://lelap-kecil.vercel.app/pages/pesan.html" />
+  <meta property="og:image" content="https://lelap-kecil.vercel.app/assets/hero/hero.jpg" />
   <link rel="icon" type="image/svg+xml" href="../assets/logo/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/pages.css" />
 </head>
@@ -83,6 +94,20 @@
                     aria-invalid="false"
                   />
                   <span class="field-error" id="receiver-city-err" hidden></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="receiver-phone" class="form-label">
+                    Nomor WhatsApp penerima <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <input type="tel" id="receiver-phone" name="phone" class="form-input" placeholder="Contoh: 0812 3456 7890" autocomplete="tel" inputmode="tel" required aria-describedby="receiver-phone-err" aria-invalid="false" />
+                  <span class="field-error" id="receiver-phone-err" hidden></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="receiver-postal" class="form-label">Kode pos (opsional)</label>
+                  <input type="text" id="receiver-postal" name="postal" class="form-input" placeholder="Contoh: 57611" autocomplete="postal-code" inputmode="numeric" maxlength="5" aria-describedby="receiver-postal-err" aria-invalid="false" />
+                  <span class="field-error" id="receiver-postal-err" hidden></span>
                 </div>
 
                 <div class="form-field">

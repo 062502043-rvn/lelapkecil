@@ -3,8 +3,6 @@
  * Defines design tokens, CSS reset, typography, header, footer, buttons, and responsive utilities.
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
-
 :root {
   /* Brand Color Palette: Single Bright Child-Friendly Green Family + Soft Pastels */
   --color-primary: #406e4d;        /* Mid-green primary (WCAG AA >= 5.8:1 with white text) */
@@ -1047,4 +1045,29 @@ button {
 }
 .top-bar span {
   overflow-wrap: anywhere;
+}
+
+/* Tautan lewati navigasi untuk pengguna keyboard */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 200;
+  background: var(--color-primary-dark);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 0 0 12px 12px;
+  font-weight: 700;
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 0; }
+
+/* Hormati pengguna yang sensitif terhadap gerakan */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

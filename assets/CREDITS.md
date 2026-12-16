@@ -177,3 +177,22 @@ Semua foto yang digunakan pada situs web prototype "Lelap Kecil" bersumber dari 
    - **Sumber**: Unsplash
    - **Halaman Foto**: [https://unsplash.com/photos/a-babys-gift-hamper-with-its-contents-laid-out-dWnntdSo5yc](https://unsplash.com/photos/a-babys-gift-hamper-with-its-contents-laid-out-dWnntdSo5yc)
    - **Lisensi**: Unsplash License
+
+## Media Ilustrasi Buatan AI
+
+Media berikut dibuat dengan bantuan AI pada 16 Desember 2026 untuk proyek fiktif Lelap Kecil. Media ini adalah ilustrasi, bukan foto produk asli, bukan foto tempat produksi asli, dan bukan foto pelanggan.
+
+1. **File**: `assets/sections/ibu-bayi.jpg`
+   - **Bagian**: Cocok untuk Usia pada halaman Tentang
+   - **Deskripsi Subjek**: Ilustrasi ibu menggendong bayi newborn dengan selimut rajut krem
+   - **Sumber**: Dibuat dengan bantuan AI untuk proyek ini
+
+2. **File**: `assets/videos/iklan-produk.mp4` dan `assets/videos/iklan-produk.jpg`
+   - **Bagian**: Video iklan produk pilihan pada halaman Beranda
+   - **Deskripsi Subjek**: Tayangan gambar produk pilihan dengan teks Bahasa Indonesia
+   - **Sumber**: Disusun dari ilustrasi buatan AI dan foto produk yang sudah tercatat di berkas ini
+
+3. **File**: `assets/videos/produksi.mp4` dan `assets/videos/produksi.jpg`
+   - **Bagian**: Video tempat produksi dan pengemasan pada halaman Tentang
+   - **Deskripsi Subjek**: Ilustrasi proses memilah, melipat, dan mengemas pakaian bayi
+   - **Sumber**: Disusun dari ilustrasi buatan AI dan foto yang sudah tercatat di berkas ini
