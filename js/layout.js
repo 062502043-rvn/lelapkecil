@@ -456,9 +456,7 @@
               '</ul>' +
               '<div class="footer-socials">' +
                 '<a href="https://wa.me/' + config.whatsapp + '?text=Halo%20' + encodeURIComponent(config.brand) + '%2C%20saya%20ingin%20bertanya%20tentang%20produk." target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light">WhatsApp</a>' +
-                (String(config.instagram || '').trim()
-                  ? '<a href="' + config.instagram + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light" data-instagram-link>Instagram</a>'
-                  : '') +
+                '<a href="' + (String(config.instagram || '').trim() || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light" data-instagram-link' + (String(config.instagram || '').trim() ? '' : ' hidden') + '>Instagram</a>' +
               '</div>' +
             '</div>' +
           '</div>' +

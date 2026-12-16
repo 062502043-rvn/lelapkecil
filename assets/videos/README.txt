@@ -1,21 +1,23 @@
-Panduan Video Try-On Lelap Kecil
-================================
+Panduan Video Lelap Kecil
+=========================
 
-Letakkan berkas video try-on dan poster thumbnail di folder ini agar tampil
-pada bagian "Lihat Cara Pakainya" di Beranda dan di dalam dialog detail produk.
+Letakkan berkas video dan posternya di folder ini.
+
+Video hanya untuk produk pilihan dan durasinya sekitar dua menit atau kurang.
+Video tidak diputar otomatis dan tidak berulang. Video baru berjalan saat
+pengunjung menekan tombol putar.
 
 Spesifikasi yang disarankan:
 - Format video : MP4 (codec H.264 / AAC)
 - Ukuran berkas: di bawah 10 MB per video
-- Format poster: JPG atau WebP dengan rasio 4:3 atau 16:9
+- Format poster: JPG dengan rasio 16:9
 
-Daftar nama berkas yang diharapkan (sesuai js/videos.js):
-1. bodysuit-katun.mp4    &  bodysuit-katun.jpg
-2. kimono-newborn.mp4    &  kimono-newborn.jpg
-3. jumper-rajut.mp4      &  jumper-rajut.jpg
-4. piyama-set.mp4        &  piyama-set.jpg
-5. bedong-katun.mp4      &  bedong-katun.jpg
-6. kado-5-item.mp4       &  kado-5-item.jpg
+Daftar nama berkas yang diharapkan:
+1. iklan-produk.mp4 dan iklan-produk.jpg
+   Video iklan produk pilihan di halaman Beranda.
+2. produksi.mp4 dan produksi.jpg
+   Video tempat produksi dan pengemasan di halaman Tentang.
 
-Jika berkas belum tersedia, halaman akan otomatis menampilkan kartu placeholder
-"Video try-on segera hadir" tanpa error.
+Jika berkas belum tersedia, halaman menampilkan kartu placeholder
+"Video iklan produk akan segera ditambahkan" di Beranda dan
+"Video tempat produksi dan pengemasan akan segera ditambahkan" di Tentang.

@@ -942,16 +942,6 @@
   margin-top: 4px;
 }
 
-.preview-box {
-  margin-top: 18px;
-}
-
-.preview-textarea {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.82rem;
-  min-height: 180px;
-  background-color: var(--color-cream);
-}
 
 .order-actions-stack {
   display: flex;

@@ -1,78 +1,126 @@
-# Lelap Kecil | Multi-Page Static Website
+# Lelap Kecil
 
-Website statis multi-halaman untuk brand startup fiktif perlengkapan pakaian bayi newborn dan paket kado kelahiran: **Lelap Kecil**. Proyek ini dikembangkan sebagai tugas kuliah mata kuliah Web Development tahun 2026.
+Website statis multi-halaman untuk usaha fiktif perlengkapan pakaian bayi newborn dan paket kado kelahiran bernama **Lelap Kecil**. Proyek ini dibuat sebagai proyek capstone mata kuliah Web Development tahun 2026 oleh Rivan Soni Pratama (NIM 062502043), program studi S1 Bisnis Digital, Universitas Sugeng Hartono, dengan dosen pengampu Fauzia Dhiyaa' Farros, S.Kom., M.Kom.
 
-- **Live demo:** (isi setelah deploy ke Vercel)
+- **Situs yang diterbitkan:** https://lelap-kecil.vercel.app/pages/home.html
 
-Situs dibangun murni menggunakan **HTML5**, **CSS3**, dan **Vanilla JavaScript** (skrip klasik melalui namespace `window.LK`) tanpa framework, tanpa build step, dan tanpa dependensi `npm`.
+Situs dibangun murni menggunakan **HTML**, **CSS**, dan **JavaScript** klasik dengan satu namespace global `window.LK`. Anime.js dimuat dari CDN untuk animasi, dan situs tetap berfungsi bila CDN tersebut gagal dimuat. Tidak ada backend, tidak ada database, tidak ada framework, dan tidak ada langkah build. Keranjang belanja tersimpan di `localStorage`, dan pesanan dikirim sebagai pesan WhatsApp melalui tautan `wa.me`.
 
----
+## Daftar Halaman
 
-## 📄 Daftar Halaman
+1. **`pages/home.html`** (`js/home.js`): Beranda dengan hero, pencari ukuran cepat, carousel produk pilihan, satu video iklan produk, panel cara kerja, tile kategori, banner kado, dan blok kontak berisi tombol WhatsApp, tombol Customer Service, serta tombol Instagram bila tautannya diisi di konfigurasi.
+2. **`pages/katalog.html`** (`js/katalog.js`): Katalog 12 produk contoh dengan pencarian, filter kategori dan ukuran, pengurutan, dialog detail produk, tombol Tambah ke Keranjang, dan tombol Beli Sekarang.
+3. **`pages/pesan.html`** (`js/pesan.js`): Halaman pemesanan dengan judul langkah "1. Keranjang", "2. Checkout", dan "3. Kirim Pesanan". Pesanan dikirim sebagai pesan WhatsApp terstruktur.
+4. **`pages/panduan-ukuran.html`** (`js/panduan.js`): Pencari ukuran interaktif, tabel ukuran NB, S, dan M, langkah cara mengukur, tabel ukuran per produk, dan FAQ.
+5. **`pages/customer-service.html`** (`js/customer-service.js`): Halaman layanan pelanggan dengan jam layanan dari `js/config.js`, formulir komplain dan layanan (nama pemesan, nomor WhatsApp, nama produk, tanggal pemesanan, jenis layanan, dan pesan maksimal 300 karakter) yang menyusun pesan WhatsApp, serta FAQ. Tautan lama `pages/kontak.html` mengalihkan ke halaman ini.
+6. **`pages/tentang.html`** (`js/tentang.js`): Tentang usaha, meliputi tempat produksi dan pengemasan dengan video, rentang usia dan ukuran yang cocok, ringkasan bisnis, dan catatan proyek capstone.
+7. **`pages/profile.html`** (`js/profile.js`): Identitas mahasiswa dan detail proyek dari `js/config.js`, daftar teknologi, dan navigasi cepat.
 
-1. **`pages/home.html`** (`js/home.js`): Hero bernuansa hijau pastel, badge status layanan chat dinamis (`Asia/Jakarta`), pencari ukuran cepat, carousel produk pilihan dengan chip kategori dan Pesan Cepat WhatsApp, bagian video try-on **Lihat Cara Pakainya**, 3 panel cara kerja, 3 tile kategori, banner kado, serta blok jam layanan & kontak.
-2. **`pages/katalog.html`** (`js/katalog.js`): Katalog 12 produk dengan pencarian teks, filter kategori dan ukuran, pengurutan, sinkronisasi parameter URL (`?kategori=`, `?ukuran=`, `?q=`, `?urut=`, `?produk=`), modal detail `<dialog>` dengan slot video try-on, tombol **Tambah ke Keranjang** (memilih varian terlebih dahulu jika produk memiliki lebih dari satu ukuran atau warna), dan tombol **Beli Sekarang**.
-3. **`pages/pesan.html`** (`js/pesan.js`): Daftar keranjang interaktif (ubah ukuran/warna, jumlah 1–20, hapus item), formulir data penerima dengan penyimpanan draf `localStorage`, validasi aksesibel, tautan langsung **Kirim lewat WhatsApp**, penjaga panjang URL, dan tombol sekunder **Salin Pesan**.
-4. **`pages/panduan-ukuran.html`** (`js/panduan.js`): Pencari ukuran interaktif (kelompok usia dan/atau tinggi badan), tabel ukuran NB/S/M, langkah cara mengukur, tabel ukuran per produk dari `js/products.js`, serta FAQ akordeon.
-5. **`pages/customer-service.html`** (`js/customer-service.js`): Jam layanan dari `js/config.js`, formulir komplain dan layanan (nama pemesan, nomor WhatsApp, produk, tanggal pemesanan, jenis layanan, pesan) yang menyusun pesan WhatsApp, serta FAQ. Tautan lama `pages/kontak.html` mengalihkan ke halaman ini.
-6. **`pages/tentang.html`** (`js/tentang.js`): Cerita singkat brand, 3 prinsip kurasi produk, ringkasan bisnis dinamis (kisaran harga dan jumlah produk dihitung dari `js/products.js`), rencana ke depan, serta catatan bahwa perusahaan bersifat fiktif.
-7. **`pages/profile.html`** (`js/profile.js`): Kartu identitas mahasiswa dengan avatar inisial, metadata akademik dari `js/config.js`, deskripsi proyek, chip teknologi, serta navigasi cepat.
+Berkas `index.html` di folder utama mengalihkan pengunjung ke `pages/home.html`.
 
----
+## Struktur Folder
 
-## 🚀 Cara Membuka Situs
+```text
+.
+├── index.html
+├── README.md
+├── assets/
+│   ├── CREDITS.md
+│   ├── hero/
+│   ├── logo/
+│   ├── products/
+│   ├── sections/
+│   └── videos/
+├── css/
+│   ├── style.css
+│   ├── home.css
+│   └── pages.css
+├── docs/
+│   └── screenshots/
+├── js/
+│   ├── config.js
+│   ├── layout.js
+│   ├── products.js
+│   ├── size-data.js
+│   ├── cart.js
+│   ├── whatsapp.js
+│   ├── product-card.js
+│   ├── motion.js
+│   └── home.js, katalog.js, pesan.js, panduan.js,
+│       customer-service.js, tentang.js, profile.js
+└── pages/
+    ├── home.html
+    ├── katalog.html
+    ├── pesan.html
+    ├── panduan-ukuran.html
+    ├── customer-service.html
+    ├── kontak.html
+    ├── tentang.html
+    └── profile.html
+```
 
-Karena seluruh skrip menggunakan format klasik (`<script defer src="...">` dengan namespace `window.LK`) dan jalur relatif:
+Header, top bar nama dan NIM, serta footer disisipkan oleh `js/layout.js` ke setiap halaman. Pengaturan situs berada di `js/config.js` dan data produk contoh berada di `js/products.js`.
 
-1. **Langsung dari File Explorer (tanpa server):** Klik dua kali `index.html` atau klik kanan file di folder `pages/` lalu pilih **Open with Chrome**. Keranjang belanja tersimpan di `localStorage` dan dicerminkan ke `window.name` agar tetap bertahan saat berpindah halaman pada tab yang sama.
-2. **Melalui server HTTP lokal (opsional):**
-   ```powershell
-   cd D:\Projects\lelap-kecil
-   py -m http.server 8000
-   ```
-   Lalu buka `http://localhost:8000/` di peramban.
+## Cara Menjalankan Secara Lokal
 
----
+Dari folder proyek, jalankan server HTTP lokal:
 
-## ⚙️ Nilai Konfigurasi (`js/config.js`)
+```bash
+python -m http.server 8000
+```
 
-Seluruh data pemilik toko dan identitas akademik tersimpan di [js/config.js](file:///D:/Projects/lelap-kecil/js/config.js):
+Lalu buka `http://localhost:8000/` di peramban. Halaman juga dapat dibuka langsung dari berkas (alamat `file://`) karena semua skrip adalah skrip klasik dan semua jalur bersifat relatif.
 
-| Variabel | Nilai Saat Ini | Keterangan |
+## Cara Deployment
+
+Repositori GitHub terhubung ke Vercel. Setiap push ke branch `main` diterbitkan otomatis oleh Vercel sebagai situs produksi, dan push ke branch lain dibuatkan tautan pratinjau oleh Vercel. Tidak ada perintah build yang perlu dijalankan karena situs ini statis.
+
+## Konfigurasi (`js/config.js`)
+
+| Variabel | Nilai saat ini | Keterangan |
 |---|---|---|
-| `brand` | `"Lelap Kecil"` | Nama brand |
-| `tagline` | `"NEWBORN · KADO · SIAP KIRIM"` | Tagline singkat |
-| `studentName` | `"Rivan Soni Pratama"` | Nama mahasiswa |
-| `nim` | `"062502043"` | NIM mahasiswa |
-| `whatsapp` | `"6285181666994"` | Nomor WhatsApp aktif (format `62...`) |
-| `instagram` | `"https://instagram.com/"` | **Perlu diganti** dengan tautan profil Instagram asli |
+| `studentName` | `"Rivan Soni Pratama"` | Nama mahasiswa, tampil di top bar dan footer |
+| `nim` | `"062502043"` | NIM mahasiswa, tampil di top bar dan footer |
+| `whatsapp` | `"6285181666994"` | Nomor WhatsApp tujuan pesanan dan layanan pelanggan |
+| `instagram` | `""` | Kosong karena belum ada akun asli. Semua tombol dan tautan Instagram tersembunyi otomatis saat kosong, dan muncul lagi bila diisi URL profil asli |
 | `shipFrom` | `"Wonogiri"` | Kota asal pengiriman |
-| `serviceOpenHour` / `serviceCloseHour` | `8` / `20` | Jam buka & tutup layanan chat (WIB) |
 | `lecturer` | `"Fauzia Dhiyaa' Farros, S.Kom., M.Kom."` | Dosen pengampu |
+| `isFictional` | `true` | Bila `true`, catatan bahwa perusahaan dan produk bersifat fiktif tampil di footer, halaman Tentang, dan halaman Profile. Bila `false`, catatan tersebut disembunyikan |
 
----
+## Cara Menambahkan Video
 
-## 🎬 Daftar File Video Try-On (`assets/videos/` & `js/videos.js`)
+Video hanya untuk produk pilihan dan durasinya sekitar dua menit atau kurang. Video tidak diputar otomatis dan tidak berulang. Video baru berjalan saat pengunjung menekan tombol putar. Bila berkas video atau posternya belum ada, halaman menampilkan kartu placeholder yang rapi.
 
-Jika berkas video belum tersedia, situs menampilkan kartu placeholder *"Video try-on segera hadir"*. Letakkan file MP4 (H.264, di bawah 10 MB) dan poster JPG ke folder `assets/videos/` sesuai daftar berikut:
+Letakkan berkas berikut di folder `assets/videos/`:
 
-1. `bodysuit-katun.mp4` & `bodysuit-katun.jpg`
-2. `kimono-newborn.mp4` & `kimono-newborn.jpg`
-3. `jumper-rajut.mp4` & `jumper-rajut.jpg`
-4. `piyama-set.mp4` & `piyama-set.jpg`
-5. `bedong-katun.mp4` & `bedong-katun.jpg`
-6. `kado-5-item.mp4` & `kado-5-item.jpg`
+1. `iklan-produk.mp4` dan poster `iklan-produk.jpg` untuk video iklan di Beranda.
+2. `produksi.mp4` dan poster `produksi.jpg` untuk video tempat produksi dan pengemasan di halaman Tentang.
 
----
+Format yang disarankan adalah MP4 dengan codec H.264 dan audio AAC, ukuran berkas di bawah 10 MB per video, dan poster JPG dengan rasio 16:9.
 
-## 📋 Nilai Contoh (Sample Values)
+## Cara Menambahkan Foto
 
-Seluruh data berikut adalah konten contoh untuk keperluan tugas kuliah dan bukan data transaksi komersial nyata:
-- **Harga & Bahan Produk** (`js/products.js`): Harga berkisar antara `Rp39.000` hingga `Rp329.000` dengan keterangan bahan contoh (misalnya `"Katun (contoh)"`, `"Katun muslin (contoh)"`).
-- **Kebijakan Contoh**: Penukaran ukuran 7 hari dalam kondisi belum dipakai, estimasi pengiriman reguler 2–5 hari kerja, pilihan jasa kirim (`Reguler`, `Hemat`, `Same Day jika tersedia`), serta metode pembayaran (`Transfer bank`, `dompet digital`, `QRIS`).
+Foto produk berada di `assets/products/`, foto hero di `assets/hero/`, dan foto bagian halaman di `assets/sections/`. Nama berkas foto produk mengikuti id produk di `js/products.js`, misalnya `bodysuit-katun.jpg`. Untuk foto ibu menggendong bayi di halaman Tentang, letakkan berkas `assets/sections/ibu-bayi.jpg`. Bila berkas itu belum ada, halaman menampilkan ilustrasi SVG asli yang diberi label sebagai ilustrasi. Sumber dan lisensi foto yang sudah ada tercantum di `assets/CREDITS.md`.
 
----
+## Nilai Contoh
 
-## 📸 Kredit Foto
+Seluruh harga, bahan, dan kebijakan yang tampil adalah konten contoh untuk keperluan tugas kuliah dan diberi label sebagai contoh di halaman situs. Harga produk contoh berkisar antara Rp39.000 sampai Rp329.000. Kebijakan contoh meliputi penukaran ukuran 7 hari dalam kondisi belum dipakai, estimasi pengiriman reguler 2 sampai 5 hari kerja, pilihan jasa kirim, dan metode pembayaran. Badge produk yang dipakai adalah "Pilihan Kami".
 
-Seluruh foto ilustrasi berasal dari Unsplash. Rincian fotografer dan lisensi tercantum di [assets/CREDITS.md](file:///D:/Projects/lelap-kecil/assets/CREDITS.md).
+## Pengujian
+
+Pengujian dilakukan dengan menjalankan situs secara lokal dan memeriksanya di peramban:
+
+- Header, top bar, footer, dan navigasi tampil di semua halaman, dan label Customer Service muncul di navigasi.
+- Semua tautan internal dan berkas yang dirujuk halaman diperiksa dan tidak ada yang menghasilkan 404, selain berkas video, poster, dan foto ibu-bayi yang memang belum ditambahkan dan ditangani dengan placeholder atau ilustrasi.
+- Alur keranjang diuji dari Katalog (tambah produk lewat dialog varian), lalu halaman Pesan diisi data penerima dan tombol WhatsApp menghasilkan pesan terstruktur dengan subtotal yang benar.
+- Formulir Customer Service diuji dalam keadaan kosong (muncul pesan kesalahan di setiap isian wajib) dan dalam keadaan terisi lengkap (terbuka tautan `wa.me` ke nomor konfigurasi dengan pesan berisi semua isian formulir).
+- Perilaku Instagram diuji: saat `instagram` kosong tidak ada tombol atau tautan Instagram yang terlihat, dan saat diisi URL tombolnya muncul lagi.
+- Placeholder video di Beranda dan Tentang tampil rapi selama berkas video belum ada.
+- Tidak ada gulir horizontal pada lebar layar 320, 390, 820, 1280, dan 1920 piksel.
+- Halaman Beranda juga dibuka langsung dari berkas (`file://`) dan header, footer, kartu produk, serta placeholder video tetap tampil.
+- Tangkapan layar Beranda, Tentang, dan Customer Service pada lebar 1280, 820, dan 390 piksel disimpan di `docs/screenshots/`.
+- Skor Lighthouse diisi setelah deployment: Performance (isi skor Lighthouse setelah deploy), Accessibility (isi skor Lighthouse setelah deploy), Best Practices (isi skor Lighthouse setelah deploy), dan SEO (isi skor Lighthouse setelah deploy).
+
+## Kredit Foto
+
+Foto ilustrasi yang sudah ada berasal dari Unsplash. Rincian fotografer dan lisensi tercantum di [assets/CREDITS.md](assets/CREDITS.md).
