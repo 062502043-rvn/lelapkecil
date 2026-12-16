@@ -234,8 +234,6 @@
       );
     }).join('');
 
-    }
-
     updateDialogVariants();
 
     if (typeof dialog.showModal === 'function') {
@@ -351,18 +349,14 @@
         var sizeBtn = e.target.closest('[data-size]');
         if (sizeBtn) {
           selectedSize = sizeBtn.dataset.size;
-    }
-
-    updateDialogVariants();
+          updateDialogVariants();
           return;
         }
 
         var colorBtn = e.target.closest('[data-color-index]');
         if (colorBtn) {
           selectedColorIndex = Number(colorBtn.dataset.colorIndex);
-    }
-
-    updateDialogVariants();
+          updateDialogVariants();
         }
       });
 
@@ -371,10 +365,8 @@
         minusBtn.addEventListener('click', function () {
           if (selectedQty > 1) {
             selectedQty -= 1;
-    }
-
-    updateDialogVariants();
           }
+          updateDialogVariants();
         });
       }
 
@@ -383,10 +375,8 @@
         plusBtn.addEventListener('click', function () {
           if (selectedQty < 20) {
             selectedQty += 1;
-    }
-
-    updateDialogVariants();
           }
+          updateDialogVariants();
         });
       }
 

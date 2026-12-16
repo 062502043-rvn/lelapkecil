@@ -102,6 +102,7 @@
     if (!foto || !ilustrasi) return;
     var probe = new Image();
     probe.onload = function () {
+      foto.src = probe.src;
       foto.hidden = false;
       ilustrasi.hidden = true;
       if (caption) caption.textContent = 'Ibu menggendong bayi.';
@@ -110,7 +111,7 @@
       foto.hidden = true;
       ilustrasi.hidden = false;
     };
-    probe.src = foto.getAttribute('src');
+    probe.src = foto.getAttribute('data-src');
   }
 
   document.addEventListener('DOMContentLoaded', function () {
