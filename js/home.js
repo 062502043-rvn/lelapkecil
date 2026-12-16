@@ -42,7 +42,7 @@
 
     var heroEyebrow = document.getElementById('hero-eyebrow');
     if (heroEyebrow) {
-      heroEyebrow.textContent = config.brand.toUpperCase() + ' · ' + config.studentName + ' (' + config.nim + ')';
+      heroEyebrow.textContent = config.brand.toUpperCase() + ' · NEWBORN · KADO';
     }
 
     var chatHours = document.getElementById('chat-service-hours');

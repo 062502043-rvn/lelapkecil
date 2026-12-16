@@ -5,8 +5,7 @@
  * are sample academic project content designed for this prototype and must be verified
  * against actual production specifications before commercial use.
  *
- * Badge rule: Always use "Pilihan Kami" (Our Pick). Never use "Best Seller" or "Terlaris"
- * as this fictional startup has no sales transaction history yet.
+ * Badge produk selalu "Pilihan Kami" karena usaha ini belum memiliki riwayat penjualan.
  */
 
 (function (LK) {

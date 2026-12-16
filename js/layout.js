@@ -91,6 +91,7 @@
     var isProfileCurrent = currentPage === 'profile.html';
 
     headerContainer.innerHTML =
+      '<div class="top-bar"><span>' + config.studentName + ' | NIM ' + config.nim + '</span></div>' +
       '<header class="site-header" id="main-header">' +
         '<div class="header-inner container">' +
           '<a href="home.html" class="brand" aria-label="' + config.brand + ' - Halaman Utama">' +
@@ -463,7 +464,7 @@
           '</div>' +
           '<div class="footer-bottom">' +
             '<p class="footer-credits">' +
-              config.studentName + ' &copy; 2026 ' + config.brand + ' | ' + config.nim + ' | Web Development Project 2026.' +
+              '&copy; 2026 ' + config.studentName + ' | NIM ' + config.nim + ' | ' + config.brand + ' | Digital Business Capstone Project 2026 | All Rights Reserved' +
             '</p>' +
             (config.isFictional
               ? '<p class="footer-fictional-note" data-fictional-note>Perusahaan dan produk bersifat fiktif untuk keperluan tugas kuliah. Harga dan kebijakan yang tampil adalah konten contoh.</p>'

@@ -912,8 +912,12 @@ button {
 @media (min-width: 640px) {
   .footer-bottom {
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+  }
+  .footer-credits {
+    flex-basis: 100%;
   }
 }
 
@@ -1017,4 +1021,25 @@ button {
   color: var(--color-muted);
   text-align: center;
   line-height: 1.6;
+}
+
+/* Top bar identitas mahasiswa di atas header */
+.top-bar {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 16px;
+  line-height: 1.35;
+  box-sizing: border-box;
+  width: 100%;
+}
+.top-bar span {
+  overflow-wrap: anywhere;
 }

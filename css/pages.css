@@ -1255,3 +1255,12 @@
 .age-card {
   min-width: 0;
 }
+
+.order-subheading {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+.order-send-heading {
+  margin-top: 20px;
+  margin-bottom: 4px;
+}
