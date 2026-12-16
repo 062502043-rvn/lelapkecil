@@ -8,6 +8,27 @@
 
   var cartDrawerTriggerEl = null;
 
+  // Tampilkan tautan Instagram hanya bila config.instagram berisi URL.
+  function syncInstagramLinks() {
+    var url = String((LK.config && LK.config.instagram) || '').trim();
+    document.querySelectorAll('[data-instagram-link]').forEach(function (el) {
+      if (url) { el.href = url; el.hidden = false; } else { el.hidden = true; }
+    });
+    document.querySelectorAll('[data-instagram-wrap]').forEach(function (el) {
+      el.hidden = !url;
+    });
+  }
+  LK.syncInstagramLinks = syncInstagramLinks;
+
+  // Tampilkan disclaimer fiktif hanya bila config.isFictional bernilai true.
+  function syncFictionalNotes() {
+    var show = !!(LK.config && LK.config.isFictional);
+    document.querySelectorAll('[data-fictional-note]').forEach(function (el) {
+      el.hidden = !show;
+    });
+  }
+  LK.syncFictionalNotes = syncFictionalNotes;
+
   function getCurrentPage() {
     var path = window.location.pathname;
     var filename = path.split('/').pop() || 'home.html';
@@ -412,14 +433,19 @@
               '</ul>' +
               '<div class="footer-socials">' +
                 '<a href="https://wa.me/' + config.whatsapp + '?text=Halo%20' + encodeURIComponent(config.brand) + '%2C%20saya%20ingin%20bertanya%20tentang%20produk." target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light">WhatsApp</a>' +
-                '<a href="' + config.instagram + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light">Instagram</a>' +
+                (String(config.instagram || '').trim()
+                  ? '<a href="' + config.instagram + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light" data-instagram-link>Instagram</a>'
+                  : '') +
               '</div>' +
             '</div>' +
           '</div>' +
           '<div class="footer-bottom">' +
             '<p class="footer-credits">' +
-              config.studentName + ' &copy; 2026 ' + config.brand + ' | ' + config.nim + ' | Web Development Project 2026 | Perusahaan fiktif untuk tugas kuliah.' +
+              config.studentName + ' &copy; 2026 ' + config.brand + ' | ' + config.nim + ' | Web Development Project 2026.' +
             '</p>' +
+            (config.isFictional
+              ? '<p class="footer-fictional-note" data-fictional-note>Perusahaan dan produk bersifat fiktif untuk keperluan tugas kuliah. Harga dan kebijakan yang tampil adalah konten contoh.</p>'
+              : '') +
             '<p class="footer-license-note">' +
               'Foto ilustrasi dari situs foto bebas lisensi: Unsplash (lihat <a href="../assets/CREDITS.md" target="_blank">CREDITS.md</a>).' +
             '</p>' +
@@ -432,9 +458,13 @@
     document.addEventListener('DOMContentLoaded', function () {
       renderHeader();
       renderFooter();
+      syncInstagramLinks();
+      syncFictionalNotes();
     });
   } else {
     renderHeader();
     renderFooter();
+    syncInstagramLinks();
+    syncFictionalNotes();
   }
 })(window.LK = window.LK || {});

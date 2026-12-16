@@ -29,10 +29,7 @@
       waLink.rel = 'noopener noreferrer';
     }
 
-    var igLink = document.getElementById('kontak-ig-link');
-    if (igLink) {
-      igLink.href = config.instagram || 'https://instagram.com/';
-    }
+    if (LK.syncInstagramLinks) LK.syncInstagramLinks();
 
     var hoursEl = document.getElementById('kontak-service-hours');
     if (hoursEl) {

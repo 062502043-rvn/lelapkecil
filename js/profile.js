@@ -48,6 +48,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     renderIdentity();
     renderTechChips();
+    if (LK.syncFictionalNotes) LK.syncFictionalNotes();
     if (LK.initMotion) LK.initMotion();
   });
 })(window.LK = window.LK || {});

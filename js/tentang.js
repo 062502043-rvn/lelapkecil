@@ -61,15 +61,17 @@
           '<li>' +
             '<a href="https://wa.me/' + String(config.whatsapp || '').replace(/\D/g, '') + '" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary); text-decoration: underline; font-size: 0.93rem;">WhatsApp</a>' +
           '</li>' +
-          '<li>' +
-            '<a href="' + (config.instagram || 'https://instagram.com/') + '" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary); text-decoration: underline; font-size: 0.93rem;">Instagram</a>' +
-          '</li>' +
+          (String(config.instagram || '').trim()
+            ? '<li><a href="' + config.instagram + '" target="_blank" rel="noopener noreferrer" data-instagram-link style="color: var(--color-primary); text-decoration: underline; font-size: 0.93rem;">Instagram</a></li>'
+            : '') +
         '</ul>';
     }
   }
 
   document.addEventListener('DOMContentLoaded', function () {
     renderRingkasan();
+    if (LK.syncInstagramLinks) LK.syncInstagramLinks();
+    if (LK.syncFictionalNotes) LK.syncFictionalNotes();
     if (LK.initMotion) LK.initMotion();
   });
 })(window.LK = window.LK || {});

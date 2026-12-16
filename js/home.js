@@ -70,8 +70,7 @@
       contactWaBtn.href = waContact.url;
     }
 
-    var contactIgBtn = document.getElementById('contact-ig-btn');
-    if (contactIgBtn) contactIgBtn.href = config.instagram;
+    if (LK.syncInstagramLinks) LK.syncInstagramLinks();
   }
 
   function initSizeFinder() {

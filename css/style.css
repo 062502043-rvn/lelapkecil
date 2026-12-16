@@ -6,7 +6,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
 :root {
-  /* Brand Color Palette — Single Bright Child-Friendly Green Family + Soft Pastels */
+  /* Brand Color Palette: Single Bright Child-Friendly Green Family + Soft Pastels */
   --color-primary: #406e4d;        /* Mid-green primary (WCAG AA >= 5.8:1 with white text) */
   --color-primary-dark: #31563c;   /* Deeper mid-green hover */
   --color-primary-light: #dcecd7;  /* Soft pastel green tint */
@@ -949,4 +949,9 @@ button {
   color: var(--color-muted);
   margin-bottom: 32px;
   line-height: 1.6;
+}
+
+/* Elemen bersyarat dari config.js (Instagram kosong, disclaimer fiktif) */
+[hidden] {
+  display: none !important;
 }
