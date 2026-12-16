@@ -1201,50 +1201,57 @@
   border: 1px solid var(--color-line);
 }
 
-.dialog-video-wrap {
-  border-top: 1px solid var(--color-line);
-  padding-top: 12px;
+/* Halaman Tentang: blok sejajar dalam grid */
+.tentang-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  min-width: 0;
 }
-
-#dialog-video-slot {
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--color-line);
-  background-color: var(--color-cream);
+@media (min-width: 900px) {
+  .tentang-split {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 36px;
+  }
 }
-
-.tryon-video {
+.tentang-video {
+  margin: 0;
+  max-width: none;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  display: block;
 }
-
-.video-placeholder {
-  padding: 24px 16px;
+.tentang-text {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  text-align: center;
-  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-sky) 100%);
-  color: var(--color-ink);
+  gap: 14px;
+  min-width: 0;
 }
-
-.video-placeholder-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background-color: var(--color-white);
-  color: var(--color-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.tentang-text p {
+  font-size: 0.97rem;
+  line-height: 1.7;
 }
-
-.video-placeholder-title {
-  font-family: var(--font-heading);
-  font-size: 0.94rem;
-  font-weight: 700;
+.ibu-bayi-figure {
+  margin: 0;
+  min-width: 0;
+}
+.ibu-bayi-figure img,
+.ibu-bayi-svg {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-line);
+  display: block;
+}
+.ibu-bayi-figure img {
+  aspect-ratio: 320 / 260;
+  object-fit: cover;
+}
+.age-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+.age-card {
+  min-width: 0;
 }

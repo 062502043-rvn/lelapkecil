@@ -217,33 +217,11 @@
     renderCards('semua');
   }
 
-  function initTryOnVideos() {
-    var grid = document.getElementById('video-tryon-grid');
-    if (!grid || !LK.videos || !LK.mountVideoPlayer) return;
-
-    grid.innerHTML = LK.videos.slice(0, 6).map(function (v) {
-      return (
-        '<article class="video-card reveal-card">' +
-          '<div class="video-card-media" id="slot-' + v.id + '"></div>' +
-          '<div class="video-card-body">' +
-            '<h3 class="video-card-title">' + v.title + '</h3>' +
-            '<a href="katalog.html?produk=' + v.productId + '" class="video-card-link">Lihat produk &rarr;</a>' +
-          '</div>' +
-        '</article>'
-      );
-    }).join('');
-
-    LK.videos.slice(0, 6).forEach(function (v) {
-      var slot = document.getElementById('slot-' + v.id);
-      if (slot) LK.mountVideoPlayer(slot, v);
-    });
-  }
-
   document.addEventListener('DOMContentLoaded', function () {
     populateConfigData();
     initSizeFinder();
     initFavoritesCarousel();
-    initTryOnVideos();
+    if (LK.setupVideo) LK.setupVideo('video-iklan', 'video-iklan-placeholder');
     if (LK.initMotion) LK.initMotion();
   });
 })(window.LK = window.LK || {});

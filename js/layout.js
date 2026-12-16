@@ -29,6 +29,28 @@
   }
   LK.syncFictionalNotes = syncFictionalNotes;
 
+  // Video hanya diputar saat pengunjung menekan tombol putar.
+  // Bila poster atau berkas video belum ada, tampilkan kartu placeholder.
+  function setupVideo(videoId, placeholderId) {
+    var video = document.getElementById(videoId);
+    var placeholder = document.getElementById(placeholderId);
+    if (!video || !placeholder) return;
+    function showPlaceholder() {
+      video.hidden = true;
+      placeholder.hidden = false;
+    }
+    video.addEventListener('error', showPlaceholder);
+    var source = video.querySelector('source');
+    if (source) source.addEventListener('error', showPlaceholder);
+    var poster = video.getAttribute('poster');
+    if (poster) {
+      var probe = new Image();
+      probe.onerror = showPlaceholder;
+      probe.src = poster;
+    }
+  }
+  LK.setupVideo = setupVideo;
+
   function getCurrentPage() {
     var path = window.location.pathname;
     var filename = path.split('/').pop() || 'home.html';

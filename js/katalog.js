@@ -234,17 +234,6 @@
       );
     }).join('');
 
-    var videoWrap = document.getElementById('dialog-video-wrap');
-    var videoSlot = document.getElementById('dialog-video-slot');
-    if (videoWrap && videoSlot) {
-      var videoItem = LK.getVideoForProduct ? LK.getVideoForProduct(product.id) : null;
-      if (videoItem && LK.mountVideoPlayer) {
-        videoWrap.hidden = false;
-        LK.mountVideoPlayer(videoSlot, videoItem);
-      } else {
-        videoWrap.hidden = true;
-        videoSlot.innerHTML = '';
-      }
     }
 
     updateDialogVariants();
@@ -362,17 +351,6 @@
         var sizeBtn = e.target.closest('[data-size]');
         if (sizeBtn) {
           selectedSize = sizeBtn.dataset.size;
-          var videoWrap = document.getElementById('dialog-video-wrap');
-    var videoSlot = document.getElementById('dialog-video-slot');
-    if (videoWrap && videoSlot) {
-      var videoItem = LK.getVideoForProduct ? LK.getVideoForProduct(product.id) : null;
-      if (videoItem && LK.mountVideoPlayer) {
-        videoWrap.hidden = false;
-        LK.mountVideoPlayer(videoSlot, videoItem);
-      } else {
-        videoWrap.hidden = true;
-        videoSlot.innerHTML = '';
-      }
     }
 
     updateDialogVariants();
@@ -382,17 +360,6 @@
         var colorBtn = e.target.closest('[data-color-index]');
         if (colorBtn) {
           selectedColorIndex = Number(colorBtn.dataset.colorIndex);
-          var videoWrap = document.getElementById('dialog-video-wrap');
-    var videoSlot = document.getElementById('dialog-video-slot');
-    if (videoWrap && videoSlot) {
-      var videoItem = LK.getVideoForProduct ? LK.getVideoForProduct(product.id) : null;
-      if (videoItem && LK.mountVideoPlayer) {
-        videoWrap.hidden = false;
-        LK.mountVideoPlayer(videoSlot, videoItem);
-      } else {
-        videoWrap.hidden = true;
-        videoSlot.innerHTML = '';
-      }
     }
 
     updateDialogVariants();
@@ -404,17 +371,6 @@
         minusBtn.addEventListener('click', function () {
           if (selectedQty > 1) {
             selectedQty -= 1;
-            var videoWrap = document.getElementById('dialog-video-wrap');
-    var videoSlot = document.getElementById('dialog-video-slot');
-    if (videoWrap && videoSlot) {
-      var videoItem = LK.getVideoForProduct ? LK.getVideoForProduct(product.id) : null;
-      if (videoItem && LK.mountVideoPlayer) {
-        videoWrap.hidden = false;
-        LK.mountVideoPlayer(videoSlot, videoItem);
-      } else {
-        videoWrap.hidden = true;
-        videoSlot.innerHTML = '';
-      }
     }
 
     updateDialogVariants();
@@ -427,17 +383,6 @@
         plusBtn.addEventListener('click', function () {
           if (selectedQty < 20) {
             selectedQty += 1;
-            var videoWrap = document.getElementById('dialog-video-wrap');
-    var videoSlot = document.getElementById('dialog-video-slot');
-    if (videoWrap && videoSlot) {
-      var videoItem = LK.getVideoForProduct ? LK.getVideoForProduct(product.id) : null;
-      if (videoItem && LK.mountVideoPlayer) {
-        videoWrap.hidden = false;
-        LK.mountVideoPlayer(videoSlot, videoItem);
-      } else {
-        videoWrap.hidden = true;
-        videoSlot.innerHTML = '';
-      }
     }
 
     updateDialogVariants();
