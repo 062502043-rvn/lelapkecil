@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#406e4d" />
+  <title>Customer Service | Lelap Kecil</title>
+  <meta name="description" content="Layanan pelanggan Lelap Kecil untuk komplain produk, tukar ukuran, status pesanan, dan pertanyaan lain melalui WhatsApp." />
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/logo.svg" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+
+  <!-- Shared Header (injected by layout.js) -->
+  <div id="site-header"></div>
+
+  <main id="main-content">
+
+    <!-- Page Banner -->
+    <section class="page-banner" aria-label="Judul halaman">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="home.html">Beranda</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Customer Service</span>
+        </nav>
+        <span class="page-eyebrow">CUSTOMER SERVICE</span>
+        <h1 class="page-title">Kami siap membantu.</h1>
+        <p class="page-intro">Sampaikan komplain produk, permintaan tukar ukuran, pertanyaan status pesanan, atau pertanyaan lain. Formulir di bawah ini menyusun pesan WhatsApp secara otomatis.</p>
+      </div>
+    </section>
+
+    <!-- Info Layanan -->
+    <section class="inner-section" aria-labelledby="cs-info-heading">
+      <div class="container">
+        <h2 class="section-heading" id="cs-info-heading">Jam dan Info Layanan</h2>
+        <p class="section-lead">Pesan dibalas pada jam layanan berikut. Di luar jam layanan, pesan dibalas pada jam layanan berikutnya.</p>
+
+        <div class="cards-grid-3">
+          <div class="surface-card">
+            <h3 style="font-size: 1.05rem; margin-bottom: 8px;">Jam Layanan</h3>
+            <p id="kontak-service-hours" style="font-size: 0.95rem; color: var(--color-ink); font-weight: 500;"></p>
+          </div>
+
+          <div class="surface-card">
+            <h3 style="font-size: 1.05rem; margin-bottom: 8px;">Pengiriman Dari</h3>
+            <p id="kontak-ship-from" style="font-size: 0.95rem; color: var(--color-ink); font-weight: 500;"></p>
+            <p style="font-size: 0.84rem; color: var(--color-muted); margin-top: 6px;">Lelap Kecil adalah toko online. Tidak ada toko fisik yang dapat dikunjungi.</p>
+          </div>
+
+          <div class="surface-card" data-instagram-wrap hidden>
+            <h3 style="font-size: 1.05rem; margin-bottom: 8px;">Instagram</h3>
+            <p style="font-size: 0.9rem; color: var(--color-muted); margin-bottom: 14px;">Ikuti kami di Instagram untuk inspirasi, produk baru, dan informasi terkini.</p>
+            <a id="kontak-ig-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-instagram-link style="display: block; text-align: center;">Kunjungi Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulir Komplain dan Layanan -->
+    <section class="inner-section inner-section--alt" aria-labelledby="form-cs-heading">
+      <div class="container">
+        <div style="max-width: 680px;">
+          <h2 class="section-heading" id="form-cs-heading">Formulir Komplain dan Layanan</h2>
+          <p class="section-lead">Isi formulir berikut, lalu kirim ke WhatsApp kami. Semua isian akan tersusun rapi di dalam pesan.</p>
+
+          <div id="kontak-error-summary" class="error-summary" hidden role="alert" aria-live="assertive" tabindex="-1">
+            <p class="error-summary-title">Mohon perbaiki isian berikut:</p>
+            <ul id="kontak-error-list"></ul>
+          </div>
+
+          <div class="surface-card">
+            <form id="kontak-form" novalidate aria-label="Formulir komplain dan layanan pelanggan">
+              <div class="form-grid">
+
+                <div class="form-field">
+                  <label class="form-label" for="kontak-nama">
+                    Nama pemesan <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <input type="text" id="kontak-nama" class="form-input" autocomplete="name" required aria-required="true" aria-describedby="kontak-nama-error" placeholder="Nama sesuai pesanan" />
+                  <span id="kontak-nama-error" class="field-error" hidden role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="kontak-wa">
+                    Nomor WhatsApp <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <input type="tel" id="kontak-wa" class="form-input" autocomplete="tel" inputmode="tel" required aria-required="true" aria-describedby="kontak-wa-error kontak-wa-hint" placeholder="Contoh: 0812 3456 7890" />
+                  <span class="form-hint" id="kontak-wa-hint">Nomor yang dapat kami hubungi kembali</span>
+                  <span id="kontak-wa-error" class="field-error" hidden role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="kontak-produk">
+                    Nama produk <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <select id="kontak-produk" class="form-select" required aria-required="true" aria-describedby="kontak-produk-error">
+                    <option value="">Pilih produk</option>
+                  </select>
+                  <span id="kontak-produk-error" class="field-error" hidden role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="kontak-tanggal">
+                    Tanggal pemesanan <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <input type="date" id="kontak-tanggal" class="form-input" required aria-required="true" aria-describedby="kontak-tanggal-error" />
+                  <span id="kontak-tanggal-error" class="field-error" hidden role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="kontak-layanan">
+                    Jenis layanan <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <select id="kontak-layanan" class="form-select" required aria-required="true" aria-describedby="kontak-layanan-error">
+                    <option value="Komplain produk">Komplain produk</option>
+                    <option value="Tukar ukuran">Tukar ukuran</option>
+                    <option value="Status pesanan">Status pesanan</option>
+                    <option value="Pertanyaan lain">Pertanyaan lain</option>
+                  </select>
+                  <span id="kontak-layanan-error" class="field-error" hidden role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="kontak-pesan">
+                    Pesan <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <textarea id="kontak-pesan" class="form-textarea" rows="4" maxlength="300" required aria-required="true" aria-describedby="kontak-pesan-error kontak-pesan-counter" placeholder="Jelaskan kebutuhan atau keluhan Anda secara singkat"></textarea>
+                  <div class="form-hint">
+                    <span id="kontak-pesan-error" class="field-error" hidden role="alert"></span>
+                    <span id="kontak-pesan-counter" aria-live="polite" aria-atomic="true">0 / 300</span>
+                  </div>
+                </div>
+
+              </div>
+
+              <div id="kontak-url-warning" class="warning-banner" hidden style="margin-top: 16px;">
+                Pesan terlalu panjang untuk dikirim langsung via tautan WhatsApp. Gunakan tombol "Salin Pesan" lalu tempel secara manual di WhatsApp.
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;">
+                <button type="submit" class="btn btn-primary" id="kontak-wa-btn">
+                  Kirim lewat WhatsApp
+                </button>
+                <button type="button" class="btn btn-outline" id="kontak-copy-btn">
+                  Salin Pesan
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="inner-section" aria-labelledby="faq-cs-heading">
+      <div class="container">
+        <h2 class="section-heading" id="faq-cs-heading">Pertanyaan Umum</h2>
+        <div class="faq-list" style="max-width: 760px;">
+
+          <details class="faq-item">
+            <summary>Berapa lama estimasi pengiriman?</summary>
+            <div class="faq-answer">
+              Pengiriman reguler diperkirakan 2 sampai 5 hari kerja setelah paket diserahkan ke jasa kurir. Ini adalah estimasi contoh untuk proyek akademik dan dapat berbeda dengan kondisi aktual.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Apakah bisa tukar ukuran jika tidak pas?</summary>
+            <div class="faq-answer">
+              Penukaran ukuran dapat dilakukan dalam 7 hari sejak paket diterima, dengan syarat pakaian belum dipakai dan tag masih terpasang. Konfirmasi melalui formulir di atas atau chat WhatsApp sebelum mengirim kembali. Ini adalah kebijakan contoh untuk proyek akademik.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Metode pembayaran apa saja yang tersedia?</summary>
+            <div class="faq-answer">
+              Tersedia Transfer bank, dompet digital, dan QRIS. Metode ini adalah contoh untuk proyek akademik.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Apakah bisa pesan dengan kartu ucapan?</summary>
+            <div class="faq-answer">
+              Ya, kartu ucapan tersedia untuk produk paket kado. Tuliskan pesan ucapan saat memesan melalui WhatsApp. Kartu ucapan disertakan di dalam kotak kado.
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast-region" role="status" aria-live="polite">
+    <div id="kontak-toast" class="toast" hidden>
+      <span id="kontak-toast-msg"></span>
+    </div>
+  </div>
+
+  <!-- Shared Footer (injected by layout.js) -->
+  <div id="site-footer"></div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/animejs@4/lib/anime.iife.min.js"></script>
+  <script defer src="../js/config.js"></script>
+  <script defer src="../js/size-data.js"></script>
+  <script defer src="../js/products.js"></script>
+  <script defer src="../js/cart.js"></script>
+  <script defer src="../js/whatsapp.js"></script>
+  <script defer src="../js/motion.js"></script>
+  <script defer src="../js/product-card.js"></script>
+  <script defer src="../js/layout.js"></script>
+  <script defer src="../js/customer-service.js"></script>
+</body>
+</html>

@@ -52,18 +52,6 @@
 
     updateServiceStatusBadge();
 
-    var chatWaBtn = document.getElementById('chat-card-btn');
-    if (chatWaBtn) {
-      var waChat = LK.buildWhatsAppLink('Halo ' + config.brand + ', saya ingin konsultasi mengenai pakaian bayi.');
-      chatWaBtn.href = waChat.url;
-    }
-
-    var contactHours = document.getElementById('contact-hours-val');
-    if (contactHours) contactHours.textContent = config.serviceHours;
-
-    var contactShipFrom = document.getElementById('contact-ship-val');
-    if (contactShipFrom) contactShipFrom.textContent = config.shipFrom;
-
     var contactWaBtn = document.getElementById('contact-wa-btn');
     if (contactWaBtn) {
       var waContact = LK.buildWhatsAppLink('Halo ' + config.brand + ', saya ingin bertanya seputar produk dan pemesanan.');

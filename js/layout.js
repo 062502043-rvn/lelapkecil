@@ -48,7 +48,7 @@
       { label: 'Katalog', href: 'katalog.html' },
       { label: 'Pesan', href: 'pesan.html' },
       { label: 'Panduan Ukuran', href: 'panduan-ukuran.html' },
-      { label: 'Kontak', href: 'kontak.html' },
+      { label: 'Customer Service', href: 'customer-service.html' },
       { label: 'Tentang', href: 'tentang.html' }
     ];
 
@@ -414,7 +414,7 @@
                 '<li><a href="katalog.html">Katalog Produk</a></li>' +
                 '<li><a href="pesan.html">Cara Pesan</a></li>' +
                 '<li><a href="panduan-ukuran.html">Panduan Ukuran</a></li>' +
-                '<li><a href="kontak.html">Kontak &amp; Lokasi</a></li>' +
+                '<li><a href="customer-service.html">Customer Service</a></li>' +
                 '<li><a href="tentang.html">Tentang Kami</a></li>' +
                 '<li><a href="profile.html">Profil Pengguna</a></li>' +
               '</ul>' +
