@@ -1085,51 +1085,80 @@ button {
   .top-bar span { font-size: 0.72rem; line-height: 1.35; }
 }
 
-/* Interaksi gerak: progres gulir, kembali ke atas, titik ke keranjang */
-.scroll-progress {
+/* Animasi yang disetujui: hanya transform dan opacity. */
+.fly-to-cart-img {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--color-primary), var(--accent));
-  transform: scaleX(0);
-  transform-origin: left;
-  z-index: 300;
-  pointer-events: none;
-}
-.back-to-top {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  width: 48px;
-  height: 48px;
-  border: none;
-  border-radius: 50%;
-  background: var(--color-primary);
-  color: var(--surface);
-  font-size: 1.25rem;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: var(--shadow-lg);
-  z-index: 290;
-}
-.back-to-top:hover { background: var(--color-primary-dark); }
-.fly-to-cart-dot {
-  position: fixed;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 2px solid var(--color-primary);
   z-index: 400;
   pointer-events: none;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
 }
-.product-card { transition: box-shadow 0.25s ease; will-change: transform; }
-.product-card.is-tilting { box-shadow: var(--shadow-card-hover); }
-/* Gambar produk ditampilkan utuh, jadi tidak diperbesar saat kursor melintas. */
-.btn-primary { transition: translate 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease; }
-.hero-cloud, .hero-star, .hero-dot { transition: translate 0.35s ease-out; }
+@keyframes badge-bounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.badge-bounce { animation: badge-bounce 0.35s ease; }
+.product-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.product-card:hover,
+.product-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+.product-card-media { overflow: hidden; }
+.product-card-media img {
+  transition: transform 0.25s ease;
+}
+.product-card:hover .product-card-media img,
+.product-card:focus-within .product-card-media img {
+  transform: scale(1.04);
+}
+@keyframes hero-drift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(14px, -10px); }
+}
+.hero-cloud-1 { animation: hero-drift 22s ease-in-out infinite alternate; }
+.hero-star-1 { animation: hero-drift 26s ease-in-out infinite alternate-reverse; }
+.hero-dot-1 { animation: hero-drift 24s ease-in-out infinite alternate; }
+.hero-dot-2 { display: none; }
+@keyframes fade-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+#size-result:not([hidden]),
+.size-result-card {
+  animation: fade-rise 0.3s ease;
+}
+@keyframes size-highlight {
+  0% { background-color: var(--accent); }
+  100% { background-color: transparent; }
+}
+#result-label.size-highlight,
+.size-result-badge.size-highlight {
+  animation: size-highlight 1.2s ease;
+  border-radius: 14px;
+}
+details.faq-item[open] .faq-answer {
+  animation: fade-rise 0.25s ease;
+}
+.field-error:not([hidden]),
+.error-summary:not([hidden]) {
+  animation: fade-rise 0.25s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-cloud-1, .hero-star-1, .hero-dot-1,
+  .badge-bounce, #size-result:not([hidden]), .size-result-card,
+  details.faq-item[open] .faq-answer,
+  .field-error:not([hidden]), .error-summary:not([hidden]) {
+    animation: none !important;
+  }
+  .product-card, .product-card-media img { transition: none !important; }
+  .product-card:hover, .product-card:focus-within { transform: none; }
+  .product-card:hover .product-card-media img,
+  .product-card:focus-within .product-card-media img { transform: none; }
+}
 
-/* Fokus terlihat kontras AA */
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }

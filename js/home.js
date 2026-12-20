@@ -81,7 +81,7 @@
         btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
       });
 
-      if (sizeBadge) sizeBadge.textContent = data.label;
+      if (sizeBadge) { sizeBadge.textContent = data.label; sizeBadge.classList.remove('size-highlight'); void sizeBadge.offsetWidth; sizeBadge.classList.add('size-highlight'); }
       if (sizeHeight) sizeHeight.textContent = 'Rentang tinggi badan: ' + data.heightRange;
       if (sizeDesc) sizeDesc.textContent = data.description;
       if (sizeLink) {
