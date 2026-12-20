@@ -110,6 +110,25 @@ Format yang disarankan adalah MP4 dengan codec H.264 dan audio AAC, ukuran berka
 
 Foto produk berada di `assets/products/`, foto hero di `assets/hero/`, dan foto bagian halaman di `assets/sections/`. Nama berkas foto produk mengikuti id produk di `js/products.js`, misalnya `bodysuit-katun.jpg`. Untuk foto ibu menggendong bayi di halaman Tentang, letakkan berkas `assets/sections/ibu-bayi.jpg`. Bila berkas itu belum ada, halaman menampilkan ilustrasi SVG asli yang diberi label sebagai ilustrasi. Sumber dan lisensi foto yang sudah ada tercantum di `assets/CREDITS.md`.
 
+### Daftar foto produk
+
+Kode mengharapkan berkas foto produk berikut di folder `assets/products/`, persis dengan nama dan huruf besar kecilnya:
+
+- `bodysuit-katun.jpg` untuk Bodysuit Lengan Pendek Katun
+- `kimono-newborn.jpg` untuk Setelan Kimono Newborn
+- `jumper-rajut.jpg` untuk Jumper Rajut Berkancing
+- `piyama-set.jpg` untuk Piyama Set Lengan Panjang
+- `romper-overall.jpg` untuk Romper Overall Katun
+- `set-topi-sarung.jpg` untuk Set Topi, Sarung Tangan, Kaos Kaki
+- `bedong-katun.jpg` untuk Bedong Katun
+- `slabber-3pcs.jpg` untuk Slabber Katun 3 pcs
+- `selimut-rajut.jpg` untuk Selimut Bayi Rajut
+- `kado-5-item.jpg` untuk Paket Kado Lahiran 5 Item
+- `kado-3-item.jpg` untuk Paket Kado Lahiran 3 Item
+- `hampers-premium.jpg` untuk Paket Hampers Lahiran Premium
+
+Ukuran yang disarankan adalah persegi 1200 x 1200 px, format JPG, dan ukuran berkas di bawah 250 KB per foto. Untuk mengganti foto produk, timpa berkas lama di `assets/products/` dengan berkas baru yang namanya sama persis. Foto baru langsung tampil di semua tempat tanpa mengubah kode, yaitu kartu produk Beranda, kartu produk Katalog, dialog detail produk, kartu pemilih produk pada formulir Komplain Produk, dan keranjang. Gambar produk ditampilkan utuh tidak terpotong di dalam wadah berlatar lembut.
+
 ## Nilai Contoh
 
 Seluruh harga, bahan, dan kebijakan yang tampil adalah konten contoh untuk keperluan tugas kuliah dan diberi label sebagai contoh di halaman situs. Harga produk contoh berkisar antara Rp39.000 sampai Rp329.000. Kebijakan contoh meliputi penukaran ukuran 7 hari dalam kondisi belum dipakai, estimasi pengiriman reguler 2 sampai 5 hari kerja, pilihan jasa kirim, dan metode pembayaran. Badge produk yang dipakai adalah "Pilihan Kami".
@@ -121,11 +140,12 @@ Pengujian dilakukan dengan menjalankan situs secara lokal dan memeriksanya di pe
 - Header, top bar, footer, dan navigasi tampil di semua halaman, dan label Customer Service muncul di navigasi.
 - Semua tautan internal dan berkas yang dirujuk halaman diperiksa. Video iklan, video produksi, poster keduanya, dan foto ibu-bayi sudah dibuat sebagai ilustrasi buatan AI dan dicatat di `assets/CREDITS.md`.
 - Alur keranjang diuji dari Katalog (tambah produk lewat dialog varian), lalu halaman Pesan diisi data penerima dan tombol WhatsApp menghasilkan pesan terstruktur dengan subtotal yang benar.
-- Formulir Customer Service diuji dalam keadaan kosong untuk Komplain Produk dan Komplain Layanan (muncul pesan kesalahan di setiap isian wajib sesuai jenisnya) dan dalam keadaan terisi lengkap untuk keduanya (terbuka tautan `wa.me` ke nomor konfigurasi dengan pesan berisi jenis komplain dan semua isian relevan).
+- Formulir Customer Service diuji dalam keadaan kosong untuk Komplain Produk dan Komplain Layanan (muncul pesan kesalahan di setiap isian wajib sesuai jenisnya) dan dalam keadaan terisi lengkap untuk keduanya (terbuka tautan `wa.me` ke nomor konfigurasi dengan pesan berisi jenis komplain dan semua isian relevan). Pengujian dilakukan lewat server lokal dan dibuka langsung dari berkas (`file://`). Jenis komplain dipilih lewat dua kartu pilihan, ukuran dipilih lewat dropdown yang mengikuti produk terpilih, dan produk All size mempunyai satu pilihan ukuran tetap.
 - Perilaku Instagram diuji: saat `instagram` kosong tidak ada tombol atau tautan Instagram yang terlihat, dan saat diisi URL tombolnya muncul lagi.
 - Video iklan berdurasi 28 detik dan video produksi berdurasi 20 detik tampil dengan posternya dan hanya berjalan saat tombol putar ditekan. Placeholder tetap tersedia bila berkas video dihapus.
 - Tidak ada gulir horizontal pada lebar layar 320, 390, 820, 1280, dan 1920 piksel.
 - Halaman Beranda juga dibuka langsung dari berkas (`file://`) dan header, footer, serta kartu produk tetap tampil.
+- Gambar pada kartu produk dan dialog detail produk ditampilkan utuh tidak terpotong pada lebar layar 390, 820, dan 1280 piksel.
 - Tangkapan layar Beranda, Tentang, dan Customer Service pada lebar 1280, 820, dan 390 piksel disimpan di `docs/screenshots/`.
 - Tautan produk di Katalog dapat disalin dan membuka detail produk yang sama. Dialog detail produk diuji dapat digulir sampai deskripsi, bahan, detail, perawatan, pilihan varian, dan tombol aksi terbaca utuh di ponsel dan desktop. Checkout memeriksa nomor WhatsApp penerima dan kode pos bila diisi.
 - Skor Lighthouse diisi setelah deployment: Performance (isi skor Lighthouse setelah deploy), Accessibility (isi skor Lighthouse setelah deploy), Best Practices (isi skor Lighthouse setelah deploy), dan SEO (isi skor Lighthouse setelah deploy).

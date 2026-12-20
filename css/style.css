@@ -1119,7 +1119,6 @@ button {
 }
 .product-card { transition: box-shadow 0.25s ease; will-change: transform; }
 .product-card.is-tilting { box-shadow: var(--shadow-card-hover); }
-.product-card-media img { transition: transform 0.45s ease; }
-.product-card:hover .product-card-media img { transform: scale(1.06); }
+/* Gambar produk ditampilkan utuh, jadi tidak diperbesar saat kursor melintas. */
 .btn-primary { transition: translate 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease; }
 .hero-cloud, .hero-star, .hero-dot { transition: translate 0.35s ease-out; }

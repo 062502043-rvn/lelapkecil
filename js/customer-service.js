@@ -9,10 +9,9 @@
   'use strict';
 
   var toastTimer = null;
-  var FIELD_IDS = ['kontak-nama', 'kontak-wa', 'kontak-tanggal', 'kontak-produk-grid', 'kontak-ukuran-list', 'kontak-masalah-produk', 'kontak-masalah-layanan', 'kontak-pesan'];
+  var FIELD_IDS = ['kontak-nama', 'kontak-wa', 'kontak-tanggal', 'kontak-produk-grid', 'kontak-ukuran', 'kontak-masalah-produk', 'kontak-masalah-layanan', 'kontak-pesan'];
   var complaintType = 'produk';
   var selectedProductId = '';
-  var selectedSize = '';
 
   function showToast(msg) {
     var toast = document.getElementById('kontak-toast');
@@ -76,24 +75,32 @@
   }
 
   function renderSizeChoices() {
-    var list = document.getElementById('kontak-ukuran-list');
-    if (!list) return;
+    var select = document.getElementById('kontak-ukuran');
+    if (!select) return;
     var product = selectedProduct();
     if (!product) {
-      list.innerHTML = '<span class="form-hint" id="kontak-ukuran-hint">Pilih produk terlebih dahulu, lalu pilih ukurannya.</span>';
+      select.innerHTML = '<option value="">Pilih produk terlebih dahulu</option>';
+      select.value = '';
+      select.disabled = true;
       return;
     }
-    list.innerHTML = (product.sizes || ['All size']).map(function (sz) {
+    var sizes = (product.sizes && product.sizes.length) ? product.sizes : ['All size'];
+    select.disabled = false;
+    if (sizes.length === 1 && sizes[0] === 'All size') {
+      select.innerHTML = '<option value="All size" selected>All size</option>';
+      select.value = 'All size';
+      return;
+    }
+    select.innerHTML = '<option value="">Pilih ukuran</option>' + sizes.map(function (sz) {
       var info = LK.getSizeInfo ? LK.getSizeInfo(sz) : null;
       var extra = info ? ' (' + info.ageLabel + ', ' + info.heightRange + ')' : '';
-      var isSel = sz === selectedSize;
-      return '<button type="button" class="variant-btn' + (isSel ? ' is-selected' : '') + '" data-complaint-size="' + sz + '" aria-pressed="' + (isSel ? 'true' : 'false') + '">' + sz + extra + '</button>';
+      return '<option value="' + sz + '">' + sz + extra + '</option>';
     }).join('');
+    select.value = '';
   }
 
   function chooseProduct(productId) {
     selectedProductId = productId;
-    selectedSize = '';
     document.querySelectorAll('#kontak-produk-grid .product-card').forEach(function (card) {
       var btn = card.querySelector('[data-complaint-product-id]');
       var isSel = btn && btn.dataset.complaintProductId === productId;
@@ -104,28 +111,16 @@
       }
     });
     setFieldError('kontak-produk-grid', '');
-    setFieldError('kontak-ukuran-list', '');
+    setFieldError('kontak-ukuran', '');
     renderSizeChoices();
   }
 
-  function chooseSize(size) {
-    selectedSize = size;
-    document.querySelectorAll('#kontak-ukuran-list [data-complaint-size]').forEach(function (btn) {
-      var isSel = btn.dataset.complaintSize === size;
-      btn.classList.toggle('is-selected', isSel);
-      btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
-    });
-    setFieldError('kontak-ukuran-list', '');
-  }
-
-  function setComplaintType(type, focusTab) {
+  function setComplaintType(type) {
     complaintType = type === 'layanan' ? 'layanan' : 'produk';
-    document.querySelectorAll('[data-complaint-type]').forEach(function (tab) {
-      var isSel = tab.dataset.complaintType === complaintType;
-      tab.classList.toggle('is-active', isSel);
-      tab.setAttribute('aria-selected', isSel ? 'true' : 'false');
-      tab.tabIndex = isSel ? 0 : -1;
-      if (isSel && focusTab) tab.focus();
+    document.querySelectorAll('[data-complaint-type]').forEach(function (card) {
+      var isSel = card.dataset.complaintType === complaintType;
+      card.classList.toggle('is-selected', isSel);
+      card.setAttribute('aria-pressed', isSel ? 'true' : 'false');
     });
     var panelProduk = document.getElementById('panel-komplain-produk');
     var panelLayanan = document.getElementById('panel-komplain-layanan');
@@ -165,14 +160,14 @@
     if (complaintType === 'produk') {
       if (!selectedProduct()) {
         errors.push({ id: 'kontak-produk-grid', label: 'Produk yang dikomplain', message: 'Produk yang dikomplain wajib dipilih dari kartu produk.' });
-      } else if (!selectedSize) {
-        errors.push({ id: 'kontak-ukuran-list', label: 'Ukuran produk', message: 'Ukuran produk wajib dipilih.' });
+      } else if (!valueOf('kontak-ukuran')) {
+        errors.push({ id: 'kontak-ukuran', label: 'Ukuran', message: 'Ukuran wajib dipilih.' });
       }
       if (!valueOf('kontak-masalah-produk')) {
-        errors.push({ id: 'kontak-masalah-produk', label: 'Jenis masalah produk', message: 'Jenis masalah produk wajib dipilih.' });
+        errors.push({ id: 'kontak-masalah-produk', label: 'Masalah produk', message: 'Masalah produk wajib dipilih.' });
       }
     } else if (!valueOf('kontak-masalah-layanan')) {
-      errors.push({ id: 'kontak-masalah-layanan', label: 'Jenis masalah layanan', message: 'Jenis masalah layanan wajib dipilih.' });
+      errors.push({ id: 'kontak-masalah-layanan', label: 'Masalah layanan', message: 'Masalah layanan wajib dipilih.' });
     }
 
     var pesan = valueOf('kontak-pesan');
@@ -206,10 +201,10 @@
     if (complaintType === 'produk') {
       var product = selectedProduct();
       lines.push('Nama produk: ' + (product ? product.name : ''));
-      lines.push('Ukuran produk: ' + selectedSize);
-      lines.push('Jenis masalah produk: ' + valueOf('kontak-masalah-produk'));
+      lines.push('Ukuran: ' + valueOf('kontak-ukuran'));
+      lines.push('Masalah produk: ' + valueOf('kontak-masalah-produk'));
     } else {
-      lines.push('Jenis masalah layanan: ' + valueOf('kontak-masalah-layanan'));
+      lines.push('Masalah layanan: ' + valueOf('kontak-masalah-layanan'));
     }
     lines.push('Pesan: ' + valueOf('kontak-pesan'));
     return lines.join('\n');
@@ -303,15 +298,10 @@
       }
     });
 
-    document.querySelectorAll('[data-complaint-type]').forEach(function (tab) {
-      tab.addEventListener('click', function () { setComplaintType(tab.dataset.complaintType, false); });
-      tab.addEventListener('keydown', function (e) {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        e.preventDefault();
-        setComplaintType(complaintType === 'produk' ? 'layanan' : 'produk', true);
-      });
+    document.querySelectorAll('[data-complaint-type]').forEach(function (card) {
+      card.addEventListener('click', function () { setComplaintType(card.dataset.complaintType); });
     });
-    setComplaintType('produk', false);
+    setComplaintType('produk');
     renderSizeChoices();
 
     var produkGrid = document.getElementById('kontak-produk-grid');
@@ -319,14 +309,6 @@
       produkGrid.addEventListener('click', function (e) {
         var btn = e.target.closest('[data-complaint-product-id]');
         if (btn) chooseProduct(btn.dataset.complaintProductId);
-      });
-    }
-
-    var ukuranList = document.getElementById('kontak-ukuran-list');
-    if (ukuranList) {
-      ukuranList.addEventListener('click', function (e) {
-        var btn = e.target.closest('[data-complaint-size]');
-        if (btn) chooseSize(btn.dataset.complaintSize);
       });
     }
 

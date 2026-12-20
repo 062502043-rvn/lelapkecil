@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#406e4d" />
   <title>Customer Service | Lelap Kecil</title>
-  <meta name="description" content="Layanan pelanggan Lelap Kecil untuk komplain produk, tukar ukuran, status pesanan, dan pertanyaan lain melalui WhatsApp." />
+  <meta name="description" content="Layanan pelanggan Lelap Kecil untuk komplain produk dan komplain layanan melalui WhatsApp." />
   <link rel="canonical" href="https://lelap-kecil.vercel.app/pages/customer-service.html" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="id_ID" />
   <meta property="og:site_name" content="Lelap Kecil" />
   <meta property="og:title" content="Customer Service | Lelap Kecil" />
-  <meta property="og:description" content="Layanan pelanggan Lelap Kecil untuk komplain produk, tukar ukuran, status pesanan, dan pertanyaan lain melalui WhatsApp." />
+  <meta property="og:description" content="Layanan pelanggan Lelap Kecil untuk komplain produk dan komplain layanan melalui WhatsApp." />
   <meta property="og:url" content="https://lelap-kecil.vercel.app/pages/customer-service.html" />
   <meta property="og:image" content="https://lelap-kecil.vercel.app/assets/hero/hero.jpg" />
   <link rel="manifest" href="../manifest.webmanifest" />
@@ -94,11 +94,16 @@
 
                 <div class="form-field form-field--wide">
                   <span class="form-label" id="kontak-jenis-label">Jenis komplain <span class="form-required" aria-hidden="true">*</span></span>
-                  <div class="complaint-type-tabs" role="tablist" aria-labelledby="kontak-jenis-label">
-                    <button type="button" class="complaint-type-tab is-active" id="tab-komplain-produk" role="tab" aria-selected="true" aria-controls="panel-komplain-produk" data-complaint-type="produk">Komplain Produk</button>
-                    <button type="button" class="complaint-type-tab" id="tab-komplain-layanan" role="tab" aria-selected="false" aria-controls="panel-komplain-layanan" data-complaint-type="layanan" tabindex="-1">Komplain Layanan</button>
+                  <div class="complaint-type-cards" role="group" aria-labelledby="kontak-jenis-label">
+                    <button type="button" class="complaint-type-card is-selected" id="pilihan-komplain-produk" aria-pressed="true" aria-controls="panel-komplain-produk" data-complaint-type="produk">
+                      <span class="complaint-type-card-title">Komplain Produk</span>
+                      <span class="complaint-type-card-desc">Masalah pada barang yang diterima, seperti jahitan, ukuran, atau warna.</span>
+                    </button>
+                    <button type="button" class="complaint-type-card" id="pilihan-komplain-layanan" aria-pressed="false" aria-controls="panel-komplain-layanan" data-complaint-type="layanan">
+                      <span class="complaint-type-card-title">Komplain Layanan</span>
+                      <span class="complaint-type-card-desc">Masalah pengiriman, ekspedisi, status pesanan, atau respons admin.</span>
+                    </button>
                   </div>
-                  <span class="form-hint">Komplain produk untuk masalah pada barang yang diterima. Komplain layanan untuk pengiriman, pembayaran, dan layanan lain.</span>
                 </div>
 
                 <div class="form-field">
@@ -126,43 +131,47 @@
                   <span id="kontak-tanggal-error" class="field-error" hidden role="alert"></span>
                 </div>
 
-                <div class="form-field form-field--wide complaint-panel" id="panel-komplain-produk" role="tabpanel" aria-labelledby="tab-komplain-produk" tabindex="0">
+                <div class="form-field form-field--wide complaint-panel" id="panel-komplain-produk" role="group" aria-labelledby="pilihan-komplain-produk">
                   <span class="form-label" id="kontak-produk-label">Pilih produk yang dikomplain <span class="form-required" aria-hidden="true">*</span></span>
                   <div class="complaint-product-grid" id="kontak-produk-grid" role="group" aria-labelledby="kontak-produk-label" aria-describedby="kontak-produk-grid-error" tabindex="-1"></div>
                   <span id="kontak-produk-grid-error" class="field-error" hidden role="alert"></span>
 
-                  <span class="form-label" id="kontak-ukuran-label">Ukuran produk <span class="form-required" aria-hidden="true">*</span></span>
-                  <div class="dialog-size-list" id="kontak-ukuran-list" role="group" aria-labelledby="kontak-ukuran-label" aria-describedby="kontak-ukuran-list-error kontak-ukuran-hint" tabindex="-1">
-                    <span class="form-hint" id="kontak-ukuran-hint">Pilih produk terlebih dahulu, lalu pilih ukurannya.</span>
-                  </div>
-                  <span id="kontak-ukuran-list-error" class="field-error" hidden role="alert"></span>
+                  <label class="form-label" for="kontak-ukuran">
+                    Ukuran <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <select id="kontak-ukuran" class="form-select" required aria-required="true" aria-describedby="kontak-ukuran-error kontak-ukuran-hint" disabled>
+                    <option value="">Pilih produk terlebih dahulu</option>
+                  </select>
+                  <span class="form-hint" id="kontak-ukuran-hint">Pilihan ukuran mengikuti produk yang dipilih dari kartu di atas.</span>
+                  <span id="kontak-ukuran-error" class="field-error" hidden role="alert"></span>
 
                   <label class="form-label" for="kontak-masalah-produk">
-                    Jenis masalah produk <span class="form-required" aria-hidden="true">*</span>
+                    Masalah produk <span class="form-required" aria-hidden="true">*</span>
                   </label>
                   <select id="kontak-masalah-produk" class="form-select" required aria-required="true" aria-describedby="kontak-masalah-produk-error">
-                    <option value="">Pilih jenis masalah produk</option>
-                    <option value="Jahitan bermasalah">Jahitan bermasalah</option>
-                    <option value="Ukuran salah">Ukuran salah</option>
+                    <option value="">Pilih masalah produk</option>
+                    <option value="Jahitan tidak rapi">Jahitan tidak rapi</option>
+                    <option value="Ukuran tidak sesuai">Ukuran tidak sesuai</option>
                     <option value="Warna tidak sesuai">Warna tidak sesuai</option>
-                    <option value="Produk rusak">Produk rusak</option>
-                    <option value="Tukar ukuran">Tukar ukuran</option>
+                    <option value="Bahan atau kualitas kurang baik">Bahan atau kualitas kurang baik</option>
+                    <option value="Produk rusak atau cacat">Produk rusak atau cacat</option>
+                    <option value="Isi paket kurang atau salah">Isi paket kurang atau salah</option>
                     <option value="Lainnya">Lainnya</option>
                   </select>
                   <span id="kontak-masalah-produk-error" class="field-error" hidden role="alert"></span>
                 </div>
 
-                <div class="form-field form-field--wide complaint-panel" id="panel-komplain-layanan" role="tabpanel" aria-labelledby="tab-komplain-layanan" tabindex="0" hidden>
+                <div class="form-field form-field--wide complaint-panel" id="panel-komplain-layanan" role="group" aria-labelledby="pilihan-komplain-layanan" hidden>
                   <label class="form-label" for="kontak-masalah-layanan">
-                    Jenis masalah layanan <span class="form-required" aria-hidden="true">*</span>
+                    Masalah layanan <span class="form-required" aria-hidden="true">*</span>
                   </label>
                   <select id="kontak-masalah-layanan" class="form-select" aria-required="true" aria-describedby="kontak-masalah-layanan-error">
-                    <option value="">Pilih jenis masalah layanan</option>
+                    <option value="">Pilih masalah layanan</option>
                     <option value="Pengiriman lama">Pengiriman lama</option>
+                    <option value="Kemasan rusak saat tiba">Kemasan rusak saat tiba</option>
                     <option value="Masalah ekspedisi">Masalah ekspedisi</option>
-                    <option value="Status pesanan">Status pesanan</option>
-                    <option value="Pembayaran">Pembayaran</option>
-                    <option value="Pertanyaan lain">Pertanyaan lain</option>
+                    <option value="Status pesanan tidak jelas">Status pesanan tidak jelas</option>
+                    <option value="Respons admin lambat">Respons admin lambat</option>
                     <option value="Lainnya">Lainnya</option>
                   </select>
                   <span id="kontak-masalah-layanan-error" class="field-error" hidden role="alert"></span>

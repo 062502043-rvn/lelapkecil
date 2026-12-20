@@ -16,8 +16,10 @@ Gunakan daftar ini setiap kali ada perubahan kode sebelum digabung ke main.
 - [ ] Formulir kosong menampilkan pesan kesalahan yang jelas.
 - [ ] Nomor WhatsApp penerima yang tidak valid ditolak.
 - [ ] Pesanan valid membuka WhatsApp dengan kode pesanan, produk, subtotal, dan data penerima.
-- [ ] Komplain Produk kosong menampilkan kesalahan produk, ukuran, dan jenis masalah produk. Setelah kartu produk, ukuran, dan jenis masalah dipilih, pesan WhatsApp memuat ketiganya.
-- [ ] Komplain Layanan memakai dropdown tanpa gambar dan pesan WhatsApp memuat jenis masalah layanan yang dipilih.
+- [ ] Jenis komplain dipilih lewat dua kartu pilihan Komplain Produk dan Komplain Layanan sebagai isian pertama. Komplain Produk kosong menampilkan kesalahan produk, ukuran, dan masalah produk. Setelah kartu produk dipilih, dropdown Ukuran berisi ukuran produk itu saja (produk All size satu pilihan tetap), lalu masalah produk dipilih dan pesan WhatsApp memuat ketiganya.
+- [ ] Komplain Layanan memakai dropdown Masalah layanan tanpa gambar dan pesan WhatsApp memuat masalah layanan yang dipilih.
+- [ ] Kedua jenis komplain diuji lewat server lokal dan dibuka langsung dari berkas (file://), dalam keadaan kosong dan terisi lengkap.
+- [ ] Gambar kartu produk dan dialog detail produk tampil utuh tidak terpotong pada lebar 390, 820, dan 1280 piksel.
 - [ ] Formulir Customer Service valid membuka WhatsApp dengan seluruh isian formulir.
 
 ## Tampilan dan aksesibilitas
