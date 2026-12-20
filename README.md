@@ -129,6 +129,30 @@ Kode mengharapkan berkas foto produk berikut di folder `assets/products/`, persi
 
 Ukuran yang disarankan adalah persegi 1200 x 1200 px, format JPG, dan ukuran berkas di bawah 250 KB per foto. Untuk mengganti foto produk, timpa berkas lama di `assets/products/` dengan berkas baru yang namanya sama persis. Foto baru langsung tampil di semua tempat tanpa mengubah kode, yaitu kartu produk Beranda, kartu produk Katalog, dialog detail produk, kartu pemilih produk pada formulir Komplain Produk, dan keranjang. Gambar produk ditampilkan utuh tidak terpotong di dalam wadah berlatar lembut.
 
+## Tema Warna dan Logo
+
+Token warna terpusat di `:root` pada `css/style.css`:
+
+| Token | Nilai | Pemakaian |
+| --- | --- | --- |
+| `--bg` | `#FBF8F1` | Latar halaman krem hangat |
+| `--surface` | `#FFFFFF` | Permukaan kartu |
+| `--tint` | `#E4F0E7` | Bagian dan kartu hijau lembut |
+| `--sage` | `#7FA38B` | Isian dekoratif dan garis tepi saja |
+| `--primary` | `#3E6B52` | Tombol, tautan, keadaan aktif |
+| `--primary-dark` | `#2F4636` | Judul dan teks isi pada latar terang |
+| `--accent` | `#F4C7A8` | Lencana kecil dan sorotan sekunder saja |
+
+Teks putih hanya dipakai di atas `--primary` atau `--primary-dark`. Judul memakai Nunito 700 dan 800 dari Google Fonts dengan cadangan sistem, teks isi memakai tumpukan font sistem.
+
+Berkas logo: `assets/logo/logo.svg` (logo beserta tulisan Lelap Kecil) dan `assets/logo/favicon.svg` (ikon untuk tab peramban). Header dan footer memakai versi SVG inline yang sama.
+
+## Animasi
+
+Animasi yang dipakai hanya: salinan gambar produk terbang ke ikon keranjang sekitar 500 milidetik lalu lencana keranjang memantul sekali, kartu produk terangkat 4 piksel saat kursor melintas atau fokus dengan gambar membesar 1,04 di dalam bingkainya, tiga bentuk dekoratif hero melayang perlahan dengan putaran 20 detik atau lebih, hasil pencari ukuran muncul dengan pudar dan naik singkat serta label ukuran disorot sebentar, dan akordeon FAQ serta pesan kesalahan formulir membuka dengan halus 200 sampai 300 milidetik. Semua hanya memakai transform dan opacity.
+
+Bila pengguna mengaktifkan `prefers-reduced-motion: reduce`, semua animasi dimatikan atau menjadi perubahan seketika. Bila CDN Anime.js gagal dimuat, animasi terbang memakai Web Animations API bawaan peramban dan animasi lain tetap berjalan lewat CSS, jadi halaman tetap lengkap.
+
 ## Nilai Contoh
 
 Seluruh harga, bahan, dan kebijakan yang tampil adalah konten contoh untuk keperluan tugas kuliah dan diberi label sebagai contoh di halaman situs. Harga produk contoh berkisar antara Rp39.000 sampai Rp329.000. Kebijakan contoh meliputi penukaran ukuran 7 hari dalam kondisi belum dipakai, estimasi pengiriman reguler 2 sampai 5 hari kerja, pilihan jasa kirim, dan metode pembayaran. Badge produk yang dipakai adalah "Pilihan Kami".

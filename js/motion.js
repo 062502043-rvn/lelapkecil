@@ -81,7 +81,7 @@
       } else {
         done();
       }
-    });
+    }, true);
   }
 
   LK.initMotion = initMotion;
