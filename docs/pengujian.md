@@ -9,13 +9,15 @@ Gunakan daftar ini setiap kali ada perubahan kode sebelum digabung ke main.
 
 ## Katalog dan keranjang
 - [ ] Pencarian, filter kategori, filter ukuran, dan pengurutan bekerja.
-- [ ] Detail produk dapat dibuka, ukuran dan warna dapat dipilih, dan tautan produk dapat disalin.
+- [ ] Detail produk dapat dibuka dan digulir sampai deskripsi, bahan, detail, perawatan, dan tombol aksi terbaca utuh di ponsel dan desktop, ukuran dan warna dapat dipilih, dan tautan produk dapat disalin.
 - [ ] Produk dapat ditambah, diubah jumlahnya, dan dihapus dari keranjang.
 
 ## Checkout dan Customer Service
 - [ ] Formulir kosong menampilkan pesan kesalahan yang jelas.
 - [ ] Nomor WhatsApp penerima yang tidak valid ditolak.
 - [ ] Pesanan valid membuka WhatsApp dengan kode pesanan, produk, subtotal, dan data penerima.
+- [ ] Komplain Produk kosong menampilkan kesalahan produk, ukuran, dan jenis masalah produk. Setelah kartu produk, ukuran, dan jenis masalah dipilih, pesan WhatsApp memuat ketiganya.
+- [ ] Komplain Layanan memakai dropdown tanpa gambar dan pesan WhatsApp memuat jenis masalah layanan yang dipilih.
 - [ ] Formulir Customer Service valid membuka WhatsApp dengan seluruh isian formulir.
 
 ## Tampilan dan aksesibilitas

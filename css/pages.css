@@ -274,6 +274,93 @@
   display: none;
 }
 
+
+/* Formulir komplain produk dan layanan */
+@media (min-width: 720px) {
+  .cs-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-form-grid .form-field--wide { grid-column: 1 / -1; }
+}
+.complaint-type-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  background-color: var(--color-cream);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-pill);
+}
+.complaint-type-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  overflow-wrap: break-word;
+}
+.complaint-type-tab.is-active {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+.complaint-type-tab:focus-visible,
+.btn-choose-complaint-product:focus-visible,
+.complaint-product-grid:focus-visible,
+#kontak-ukuran-list:focus-visible {
+  outline: 3px solid rgba(79, 107, 86, 0.45);
+  outline-offset: 2px;
+}
+.complaint-panel { gap: 10px; }
+.complaint-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (min-width: 560px) {
+  .complaint-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 860px) {
+  .complaint-product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.complaint-product-grid .product-card {
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  box-shadow: var(--shadow-sm);
+}
+.complaint-product-grid .product-card.is-selected {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(79, 107, 86, 0.22);
+}
+.complaint-product-grid .product-badge,
+.complaint-product-grid .product-desc,
+.complaint-product-grid .product-price-wrap { display: none; }
+.complaint-product-grid .product-card-body { padding: 12px; }
+.complaint-product-grid .product-meta { flex-wrap: wrap; gap: 4px 8px; }
+.complaint-product-grid .product-name { font-size: 0.98rem; overflow-wrap: break-word; }
+.complaint-product-grid .product-footer {
+  border-top: none;
+  padding-top: 4px;
+  margin-top: auto;
+}
+.complaint-product-grid .product-card-actions { width: 100%; }
+.complaint-product-grid .btn-choose-complaint-product {
+  width: 100%;
+  min-height: 44px;
+  white-space: normal;
+}
+.complaint-product-grid .product-card.is-selected .btn-choose-complaint-product {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+#kontak-ukuran-list { min-height: 44px; align-items: center; }
+
 /* ==========================================================================
    Filter Chips, Controls & Katalog Grid
    ========================================================================== */
@@ -562,6 +649,7 @@
   padding: 0;
   width: min(92vw, 860px);
   max-height: 90vh;
+  max-height: 90dvh;
   background-color: var(--color-white);
   color: var(--color-ink);
   box-shadow: var(--shadow-lg);
@@ -577,7 +665,10 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
   position: relative;
 }
 
@@ -592,19 +683,24 @@
     width: 100vw;
     max-width: 100vw;
     height: 100vh;
+    height: 100dvh;
     max-height: 100vh;
+    max-height: 100dvh;
     border-radius: 0;
     margin: 0;
   }
   .dialog-inner {
     max-height: 100vh;
+    max-height: 100dvh;
   }
 }
 
 .dialog-close-btn {
-  position: absolute;
+  position: sticky;
   top: 12px;
-  right: 12px;
+  grid-column: 1 / -1;
+  justify-self: end;
+  margin: 12px 12px -56px 0;
   z-index: 10;
   width: 44px;
   height: 44px;
@@ -626,17 +722,29 @@
 
 .dialog-media {
   background-color: var(--color-cream-alt);
-  min-height: 240px;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  max-height: 260px;
+  overflow: hidden;
 }
 
 .dialog-media img {
   width: 100%;
   height: 100%;
-  max-height: 420px;
+  max-height: 260px;
   object-fit: cover;
 }
 
 @media (min-width: 768px) {
+  .dialog-media {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    aspect-ratio: auto;
+    height: min(90vh, 720px);
+    height: min(90dvh, 720px);
+    max-height: none;
+  }
   .dialog-media img {
     max-height: none;
     min-height: 100%;
@@ -644,11 +752,17 @@
 }
 
 .dialog-content {
-  padding: 24px 20px 28px;
+  padding: 24px 20px calc(28px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
+#dialog-desc,
+#dialog-material,
+.dialog-care,
+.dialog-bullets { line-height: 1.6; }
 
 @media (min-width: 640px) {
   .dialog-content {
@@ -703,6 +817,9 @@
 }
 
 .variant-btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
   min-height: 44px;
   padding: 6px 14px;
   border-radius: var(--radius-md);

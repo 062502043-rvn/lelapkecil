@@ -45,7 +45,7 @@
         </nav>
         <span class="page-eyebrow">CUSTOMER SERVICE</span>
         <h1 class="page-title">Kami siap membantu.</h1>
-        <p class="page-intro">Sampaikan komplain produk, permintaan tukar ukuran, pertanyaan status pesanan, atau pertanyaan lain. Formulir di bawah ini menyusun pesan WhatsApp secara otomatis.</p>
+        <p class="page-intro">Sampaikan komplain produk atau komplain layanan seperti pengiriman lama dan status pesanan. Formulir di bawah ini menyusun pesan WhatsApp secara otomatis.</p>
       </div>
     </section>
 
@@ -79,9 +79,9 @@
     <!-- Formulir Komplain dan Layanan -->
     <section class="inner-section inner-section--alt" aria-labelledby="form-cs-heading">
       <div class="container">
-        <div style="max-width: 680px;">
+        <div style="max-width: 920px;">
           <h2 class="section-heading" id="form-cs-heading">Formulir Komplain dan Layanan</h2>
-          <p class="section-lead">Isi formulir berikut, lalu kirim ke WhatsApp kami. Semua isian akan tersusun rapi di dalam pesan.</p>
+          <p class="section-lead">Pilih jenis komplain terlebih dahulu, isi formulir berikut, lalu kirim ke WhatsApp kami. Semua isian akan tersusun rapi di dalam pesan.</p>
 
           <div id="kontak-error-summary" class="error-summary" hidden role="alert" aria-live="assertive" tabindex="-1">
             <p class="error-summary-title">Mohon perbaiki isian berikut:</p>
@@ -90,7 +90,16 @@
 
           <div class="surface-card">
             <form id="kontak-form" novalidate aria-label="Formulir komplain dan layanan pelanggan">
-              <div class="form-grid">
+              <div class="form-grid cs-form-grid">
+
+                <div class="form-field form-field--wide">
+                  <span class="form-label" id="kontak-jenis-label">Jenis komplain <span class="form-required" aria-hidden="true">*</span></span>
+                  <div class="complaint-type-tabs" role="tablist" aria-labelledby="kontak-jenis-label">
+                    <button type="button" class="complaint-type-tab is-active" id="tab-komplain-produk" role="tab" aria-selected="true" aria-controls="panel-komplain-produk" data-complaint-type="produk">Komplain Produk</button>
+                    <button type="button" class="complaint-type-tab" id="tab-komplain-layanan" role="tab" aria-selected="false" aria-controls="panel-komplain-layanan" data-complaint-type="layanan" tabindex="-1">Komplain Layanan</button>
+                  </div>
+                  <span class="form-hint">Komplain produk untuk masalah pada barang yang diterima. Komplain layanan untuk pengiriman, pembayaran, dan layanan lain.</span>
+                </div>
 
                 <div class="form-field">
                   <label class="form-label" for="kontak-nama">
@@ -110,16 +119,6 @@
                 </div>
 
                 <div class="form-field">
-                  <label class="form-label" for="kontak-produk">
-                    Nama produk <span class="form-required" aria-hidden="true">*</span>
-                  </label>
-                  <select id="kontak-produk" class="form-select" required aria-required="true" aria-describedby="kontak-produk-error">
-                    <option value="">Pilih produk</option>
-                  </select>
-                  <span id="kontak-produk-error" class="field-error" hidden role="alert"></span>
-                </div>
-
-                <div class="form-field">
                   <label class="form-label" for="kontak-tanggal">
                     Tanggal pemesanan <span class="form-required" aria-hidden="true">*</span>
                   </label>
@@ -127,20 +126,49 @@
                   <span id="kontak-tanggal-error" class="field-error" hidden role="alert"></span>
                 </div>
 
-                <div class="form-field">
-                  <label class="form-label" for="kontak-layanan">
-                    Jenis layanan <span class="form-required" aria-hidden="true">*</span>
+                <div class="form-field form-field--wide complaint-panel" id="panel-komplain-produk" role="tabpanel" aria-labelledby="tab-komplain-produk" tabindex="0">
+                  <span class="form-label" id="kontak-produk-label">Pilih produk yang dikomplain <span class="form-required" aria-hidden="true">*</span></span>
+                  <div class="complaint-product-grid" id="kontak-produk-grid" role="group" aria-labelledby="kontak-produk-label" aria-describedby="kontak-produk-grid-error" tabindex="-1"></div>
+                  <span id="kontak-produk-grid-error" class="field-error" hidden role="alert"></span>
+
+                  <span class="form-label" id="kontak-ukuran-label">Ukuran produk <span class="form-required" aria-hidden="true">*</span></span>
+                  <div class="dialog-size-list" id="kontak-ukuran-list" role="group" aria-labelledby="kontak-ukuran-label" aria-describedby="kontak-ukuran-list-error kontak-ukuran-hint" tabindex="-1">
+                    <span class="form-hint" id="kontak-ukuran-hint">Pilih produk terlebih dahulu, lalu pilih ukurannya.</span>
+                  </div>
+                  <span id="kontak-ukuran-list-error" class="field-error" hidden role="alert"></span>
+
+                  <label class="form-label" for="kontak-masalah-produk">
+                    Jenis masalah produk <span class="form-required" aria-hidden="true">*</span>
                   </label>
-                  <select id="kontak-layanan" class="form-select" required aria-required="true" aria-describedby="kontak-layanan-error">
-                    <option value="Komplain produk">Komplain produk</option>
+                  <select id="kontak-masalah-produk" class="form-select" required aria-required="true" aria-describedby="kontak-masalah-produk-error">
+                    <option value="">Pilih jenis masalah produk</option>
+                    <option value="Jahitan bermasalah">Jahitan bermasalah</option>
+                    <option value="Ukuran salah">Ukuran salah</option>
+                    <option value="Warna tidak sesuai">Warna tidak sesuai</option>
+                    <option value="Produk rusak">Produk rusak</option>
                     <option value="Tukar ukuran">Tukar ukuran</option>
-                    <option value="Status pesanan">Status pesanan</option>
-                    <option value="Pertanyaan lain">Pertanyaan lain</option>
+                    <option value="Lainnya">Lainnya</option>
                   </select>
-                  <span id="kontak-layanan-error" class="field-error" hidden role="alert"></span>
+                  <span id="kontak-masalah-produk-error" class="field-error" hidden role="alert"></span>
                 </div>
 
-                <div class="form-field">
+                <div class="form-field form-field--wide complaint-panel" id="panel-komplain-layanan" role="tabpanel" aria-labelledby="tab-komplain-layanan" tabindex="0" hidden>
+                  <label class="form-label" for="kontak-masalah-layanan">
+                    Jenis masalah layanan <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <select id="kontak-masalah-layanan" class="form-select" aria-required="true" aria-describedby="kontak-masalah-layanan-error">
+                    <option value="">Pilih jenis masalah layanan</option>
+                    <option value="Pengiriman lama">Pengiriman lama</option>
+                    <option value="Masalah ekspedisi">Masalah ekspedisi</option>
+                    <option value="Status pesanan">Status pesanan</option>
+                    <option value="Pembayaran">Pembayaran</option>
+                    <option value="Pertanyaan lain">Pertanyaan lain</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </select>
+                  <span id="kontak-masalah-layanan-error" class="field-error" hidden role="alert"></span>
+                </div>
+
+                <div class="form-field form-field--wide">
                   <label class="form-label" for="kontak-pesan">
                     Pesan <span class="form-required" aria-hidden="true">*</span>
                   </label>

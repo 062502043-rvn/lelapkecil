@@ -9,10 +9,10 @@ Situs dibangun murni menggunakan **HTML**, **CSS**, dan **JavaScript** klasik de
 ## Daftar Halaman
 
 1. **`pages/home.html`** (`js/home.js`): Beranda dengan hero, pencari ukuran cepat, carousel produk pilihan, satu video iklan produk, panel cara kerja, tile kategori, banner kado, dan blok kontak berisi tombol WhatsApp, tombol Customer Service, serta tombol Instagram bila tautannya diisi di konfigurasi.
-2. **`pages/katalog.html`** (`js/katalog.js`): Katalog 12 produk contoh dengan pencarian, filter kategori dan ukuran, pengurutan, dialog detail produk, tombol Tambah ke Keranjang, dan tombol Beli Sekarang.
+2. **`pages/katalog.html`** (`js/katalog.js`): Katalog 12 produk contoh dengan pencarian, filter kategori dan ukuran, pengurutan, dialog detail produk yang dapat digulir sampai bagian perawatan dan tombol aksinya, tombol Tambah ke Keranjang, dan tombol Beli Sekarang.
 3. **`pages/pesan.html`** (`js/pesan.js`): Halaman pemesanan dengan judul langkah "1. Keranjang", "2. Checkout", dan "3. Kirim Pesanan". Pesanan dikirim sebagai pesan WhatsApp terstruktur.
 4. **`pages/panduan-ukuran.html`** (`js/panduan.js`): Pencari ukuran interaktif, tabel ukuran NB, S, dan M, langkah cara mengukur, tabel ukuran per produk, dan FAQ.
-5. **`pages/customer-service.html`** (`js/customer-service.js`): Halaman layanan pelanggan dengan jam layanan dari `js/config.js`, formulir komplain dan layanan (nama pemesan, nomor WhatsApp, nama produk, tanggal pemesanan, jenis layanan, dan pesan maksimal 300 karakter) yang menyusun pesan WhatsApp, serta FAQ. Tautan lama `pages/kontak.html` mengalihkan ke halaman ini.
+5. **`pages/customer-service.html`** (`js/customer-service.js`): Halaman layanan pelanggan dengan jam layanan dari `js/config.js`, formulir komplain yang terpisah menjadi Komplain Produk (produk dipilih lewat kartu produk bergambar yang sama dengan Beranda dan Katalog, lalu ukuran dan jenis masalah produk) dan Komplain Layanan (dropdown jenis masalah layanan tanpa gambar), dengan kolom bersama nama pemesan, nomor WhatsApp, tanggal pemesanan, dan pesan maksimal 300 karakter yang menyusun pesan WhatsApp, serta FAQ. Tautan lama `pages/kontak.html` mengalihkan ke halaman ini.
 6. **`pages/tentang.html`** (`js/tentang.js`): Tentang usaha, meliputi tempat produksi dan pengemasan dengan video, rentang usia dan ukuran yang cocok, ringkasan bisnis, dan catatan proyek capstone.
 7. **`pages/profile.html`** (`js/profile.js`): Identitas mahasiswa dan detail proyek dari `js/config.js`, daftar teknologi, dan navigasi cepat.
 8. **`pages/privasi.html`**: Kebijakan privasi tentang penggunaan data formulir dan penyimpanan lokal peramban.
@@ -121,13 +121,13 @@ Pengujian dilakukan dengan menjalankan situs secara lokal dan memeriksanya di pe
 - Header, top bar, footer, dan navigasi tampil di semua halaman, dan label Customer Service muncul di navigasi.
 - Semua tautan internal dan berkas yang dirujuk halaman diperiksa. Video iklan, video produksi, poster keduanya, dan foto ibu-bayi sudah dibuat sebagai ilustrasi buatan AI dan dicatat di `assets/CREDITS.md`.
 - Alur keranjang diuji dari Katalog (tambah produk lewat dialog varian), lalu halaman Pesan diisi data penerima dan tombol WhatsApp menghasilkan pesan terstruktur dengan subtotal yang benar.
-- Formulir Customer Service diuji dalam keadaan kosong (muncul pesan kesalahan di setiap isian wajib) dan dalam keadaan terisi lengkap (terbuka tautan `wa.me` ke nomor konfigurasi dengan pesan berisi semua isian formulir).
+- Formulir Customer Service diuji dalam keadaan kosong untuk Komplain Produk dan Komplain Layanan (muncul pesan kesalahan di setiap isian wajib sesuai jenisnya) dan dalam keadaan terisi lengkap untuk keduanya (terbuka tautan `wa.me` ke nomor konfigurasi dengan pesan berisi jenis komplain dan semua isian relevan).
 - Perilaku Instagram diuji: saat `instagram` kosong tidak ada tombol atau tautan Instagram yang terlihat, dan saat diisi URL tombolnya muncul lagi.
 - Video iklan berdurasi 28 detik dan video produksi berdurasi 20 detik tampil dengan posternya dan hanya berjalan saat tombol putar ditekan. Placeholder tetap tersedia bila berkas video dihapus.
 - Tidak ada gulir horizontal pada lebar layar 320, 390, 820, 1280, dan 1920 piksel.
 - Halaman Beranda juga dibuka langsung dari berkas (`file://`) dan header, footer, serta kartu produk tetap tampil.
 - Tangkapan layar Beranda, Tentang, dan Customer Service pada lebar 1280, 820, dan 390 piksel disimpan di `docs/screenshots/`.
-- Tautan produk di Katalog dapat disalin dan membuka detail produk yang sama. Checkout memeriksa nomor WhatsApp penerima dan kode pos bila diisi.
+- Tautan produk di Katalog dapat disalin dan membuka detail produk yang sama. Dialog detail produk diuji dapat digulir sampai deskripsi, bahan, detail, perawatan, pilihan varian, dan tombol aksi terbaca utuh di ponsel dan desktop. Checkout memeriksa nomor WhatsApp penerima dan kode pos bila diisi.
 - Skor Lighthouse diisi setelah deployment: Performance (isi skor Lighthouse setelah deploy), Accessibility (isi skor Lighthouse setelah deploy), Best Practices (isi skor Lighthouse setelah deploy), dan SEO (isi skor Lighthouse setelah deploy).
 
 ## Kredit Foto
