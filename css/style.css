@@ -267,7 +267,7 @@ button {
 }
 
 .brand-logo {
-  border-radius: 50%;
+  border-radius: 14px;
   flex-shrink: 0;
   width: 36px;
   height: 36px;
@@ -397,7 +397,7 @@ button {
 }
 
 .header-cart-btn:hover {
-  background-color: var(--color-butter);
+  background-color: var(--tint);
   transform: translateY(-1px);
 }
 
@@ -812,8 +812,8 @@ button {
   }
 }
 
-.footer-brand img {
-  border-radius: 50%;
+.footer-brand .brand-logo {
+  border-radius: 14px;
   flex-shrink: 0;
 }
 
@@ -835,7 +835,7 @@ button {
 .footer-tagline {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
-  color: var(--color-butter);
+  color: var(--tint);
   font-weight: 700;
   display: block;
 }
@@ -869,7 +869,7 @@ button {
 }
 
 .footer-links a:hover {
-  color: var(--color-butter);
+  color: var(--tint);
 }
 
 .footer-contact-list {
@@ -883,7 +883,7 @@ button {
 .footer-contact-label {
   display: block;
   font-size: 0.78rem;
-  color: var(--color-butter);
+  color: var(--tint);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -916,7 +916,7 @@ button {
 }
 
 .footer-bottom a {
-  color: var(--color-butter);
+  color: var(--tint);
   text-decoration: underline;
 }
 

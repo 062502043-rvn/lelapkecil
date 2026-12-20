@@ -51,6 +51,17 @@
   }
   LK.setupVideo = setupVideo;
 
+
+  // Logo inline: bulan sabit tertidur dan awan kecil.
+  function logoSvg(size) {
+    return '<svg class="brand-logo" viewBox="0 0 64 64" width="' + size + '" height="' + size + '" aria-hidden="true" focusable="false">' +
+      '<path d="M38 6a24 24 0 1 0 16 40A27 27 0 0 1 38 6z" fill="var(--primary)"/>' +
+      '<path d="M20 30c2.5 2 6 2 8.5 0" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M34 48a8 8 0 0 1 1-15.8A10 10 0 0 1 54 34a7.5 7.5 0 0 1-2 14z" fill="var(--accent)"/>' +
+      '</svg>';
+  }
+  LK.logoSvg = logoSvg;
+
   function getCurrentPage() {
     var path = window.location.pathname;
     var filename = path.split('/').pop() || 'home.html';
@@ -96,8 +107,8 @@
       '<div class="top-bar"><span>' + config.studentName + ' | NIM ' + config.nim + '</span></div>' +
       '<header class="site-header" id="main-header">' +
         '<div class="header-inner container">' +
-          '<a href="home.html" class="brand" aria-label="' + config.brand + ' - Halaman Utama">' +
-            '<img src="../assets/logo/logo.svg" alt="Logo ' + config.brand + '" class="brand-logo" width="40" height="40" />' +
+          '<a href="home.html" class="brand" aria-label="Lelap Kecil, ke beranda">' +
+            logoSvg(40) +
             '<span class="brand-text">' +
               '<span class="brand-title">' + config.brand + '</span>' +
               '<span class="brand-tagline">' + config.tagline + '</span>' +
@@ -137,7 +148,7 @@
         '<div class="mobile-nav-panel" role="dialog" aria-modal="true" aria-label="Menu Navigasi Mobile">' +
           '<div class="mobile-nav-header">' +
             '<div class="brand">' +
-              '<img src="../assets/logo/logo.svg" alt="" class="brand-logo" width="32" height="32" />' +
+              logoSvg(32) +
               '<span class="brand-text">' +
                 '<span class="brand-title">' + config.brand + '</span>' +
                 '<span class="brand-tagline">' + config.tagline + '</span>' +
@@ -421,13 +432,13 @@
         '<div class="container footer-content">' +
           '<div class="footer-grid">' +
             '<div class="footer-col footer-col-brand">' +
-              '<div class="footer-brand">' +
-                '<img src="../assets/logo/logo.svg" alt="Logo ' + config.brand + '" width="36" height="36" />' +
+              '<a href="home.html" class="footer-brand" aria-label="Lelap Kecil, ke beranda">' +
+                logoSvg(36) +
                 '<div class="footer-brand-text">' +
                   '<span class="footer-title">' + config.brand + '</span>' +
                   '<span class="footer-tagline">' + config.tagline + '</span>' +
                 '</div>' +
-              '</div>' +
+              '</a>' +
               '<p class="footer-desc">' +
                 'Pakaian bayi baru lahir berbahan katun dengan panduan ukuran berdasarkan usia dan panjang badan, serta pilihan paket kado siap kirim.' +
               '</p>' +
