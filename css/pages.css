@@ -504,15 +504,16 @@
 .product-card-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  background-color: var(--color-cream-alt);
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
   overflow: hidden;
 }
 
 .product-img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
 }
 
 .product-badge {
@@ -949,9 +950,11 @@
   align-items: start;
 }
 
-/* On tablet & phone, summary appears above the form */
-.order-summary-col {
-  order: -1;
+.order-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
 }
 
 @media (min-width: 1024px) {
@@ -960,7 +963,6 @@
     gap: 36px;
   }
   .order-summary-col {
-    order: 0;
     position: sticky;
     top: calc(var(--header-height) + 20px);
   }

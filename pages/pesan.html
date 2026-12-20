@@ -54,6 +54,32 @@
     <section class="inner-section" aria-label="Formulir dan Ringkasan Pesanan">
       <div class="container">
         <div class="order-layout">
+          <div class="order-main-col">
+            <section class="surface-card order-cart-col" aria-labelledby="summary-heading">
+            <h2 class="section-heading" id="summary-heading">1. Keranjang</h2>
+
+            <!-- Empty Cart State -->
+            <div class="empty-state" id="cart-empty-state" hidden>
+              <h3>Keranjang pesanan masih kosong</h3>
+              <p>Pilih pakaian atau paket kado di katalog terlebih dahulu untuk menyusun pesananmu.</p>
+              <a href="katalog.html" class="btn btn-primary">Jelajahi Katalog</a>
+            </div>
+
+            <!-- Cart Items Container -->
+            <div id="cart-content">
+              <div class="cart-list" id="cart-items-list">
+                <!-- Rendered by js/pesan.js -->
+              </div>
+
+              <div class="summary-totals">
+                <div class="summary-row">
+                  <span>Subtotal produk</span>
+                  <span id="cart-subtotal-val">Rp0</span>
+                </div>
+                <p class="summary-note">Ongkos kirim dihitung terpisah.</p>
+              </div>
+            </div>
+            </section>
 
           <!-- Left Column: Order Form -->
           <div class="surface-card order-form-col">
@@ -187,40 +213,16 @@
               </p>
             </form>
           </div>
+          </div>
 
-          <!-- Right Column: Sticky Ringkasan Pesanan -->
-          <aside class="surface-card order-summary-col" aria-labelledby="summary-heading">
-            <h2 class="section-heading" id="summary-heading">1. Keranjang</h2>
-
-            <!-- Empty Cart State -->
-            <div class="empty-state" id="cart-empty-state" hidden>
-              <h3>Keranjang pesanan masih kosong</h3>
-              <p>Pilih pakaian atau paket kado di katalog terlebih dahulu untuk menyusun pesananmu.</p>
-              <a href="katalog.html" class="btn btn-primary">Jelajahi Katalog</a>
-            </div>
-
-            <!-- Cart Items Container -->
-            <div id="cart-content">
-              <div class="cart-list" id="cart-items-list">
-                <!-- Rendered by js/pesan.js -->
-              </div>
-
-              <div class="summary-totals">
-                <div class="summary-row">
-                  <span>Subtotal produk</span>
-                  <span id="cart-subtotal-val">Rp0</span>
-                </div>
-                <p class="summary-note">Ongkos kirim dihitung terpisah.</p>
-              </div>
-            </div>
-
+          <aside class="surface-card order-summary-col" aria-labelledby="order-send-heading">
             <!-- Long URL Guard Warning -->
             <div class="warning-banner" id="wa-length-warning" role="status" hidden>
               Pesan cukup panjang untuk tautan langsung WhatsApp. Silakan gunakan tombol <strong>Salin Pesan</strong> lalu tempelkan langsung di aplikasi WhatsApp Anda.
             </div>
 
             <!-- Action Buttons -->
-            <h2 class="section-heading order-send-heading">3. Kirim Pesanan</h2>
+            <h2 class="section-heading order-send-heading" id="order-send-heading">3. Kirim Pesanan</h2>
             <div class="order-actions-stack">
               <a
                 href="#"
@@ -235,9 +237,11 @@
               <button type="button" id="copy-msg-btn" class="btn btn-outline btn-block">Salin Pesan</button>
               <button type="button" id="clear-cart-btn" class="btn btn-sm cart-remove-btn">Kosongkan Pesanan</button>
             </div>
-          </aside>
+
 
         </div>
+          </aside>
+
       </div>
     </section>
   </main>
