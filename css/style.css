@@ -1038,27 +1038,6 @@ button {
   line-height: 1.6;
 }
 
-/* Top bar identitas mahasiswa di atas header */
-.top-bar {
-  background-color: var(--color-primary);
-  color: var(--color-white);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-align: center;
-  min-height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 16px;
-  line-height: 1.35;
-  box-sizing: border-box;
-  width: 100%;
-}
-.top-bar span {
-  overflow-wrap: anywhere;
-}
-
 /* Tautan lewati navigasi untuk pengguna keyboard */
 .skip-link {
   position: absolute;
@@ -1082,11 +1061,6 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-@media (max-width: 480px) {
-  .top-bar { padding: 4px 10px; }
-  .top-bar span { font-size: 0.72rem; line-height: 1.35; }
 }
 
 /* Animasi yang disetujui: hanya transform dan opacity. */

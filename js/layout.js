@@ -104,7 +104,6 @@
     var skip=document.createElement('a');skip.className='skip-link';skip.href='#main-content';skip.textContent='Lewati ke isi utama';document.body.insertBefore(skip,document.body.firstChild);
 
     headerContainer.innerHTML =
-      '<div class="top-bar"><span>' + config.studentName + ' | NIM ' + config.nim + '</span></div>' +
       '<header class="site-header" id="main-header">' +
         '<div class="header-inner container">' +
           '<a href="home.html" class="brand" aria-label="Lelap Kecil, ke beranda">' +
@@ -479,9 +478,6 @@
             '<p class="footer-credits">' +
               '&copy; 2026 ' + config.studentName + ' | NIM ' + config.nim + ' | ' + config.brand + ' | Digital Business Capstone Project 2026 | All Rights Reserved' +
             '</p>' +
-            (config.isFictional
-              ? '<p class="footer-fictional-note" data-fictional-note>Perusahaan dan produk bersifat fiktif untuk keperluan tugas kuliah. Harga dan kebijakan yang tampil adalah konten contoh.</p>'
-              : '') +
             '<p class="footer-license-note">' +
               'Foto ilustrasi dari situs foto bebas lisensi: Unsplash (lihat <a href="../assets/CREDITS.md" target="_blank">CREDITS.md</a>).' +
             '</p>' +
