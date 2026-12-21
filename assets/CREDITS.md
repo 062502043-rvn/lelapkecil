@@ -194,3 +194,8 @@ Media berikut dibuat dengan bantuan AI pada 16 Desember 2026 untuk proyek fiktif
    - **Bagian**: Video tempat produksi dan pengemasan pada halaman Tentang
    - **Deskripsi Subjek**: Ilustrasi proses memilah, melipat, dan mengemas pakaian bayi
    - **Sumber**: Disusun dari ilustrasi buatan AI dan foto yang sudah tercatat di berkas ini
+
+4. **File**: `assets/sections/pola-newborn.jpg`
+   - **Bagian**: Pola latar seluruh halaman situs
+   - **Deskripsi Subjek**: Ilustrasi pola garis ikon newborn, antara lain bulan sabit tidur, awan, botol susu, empeng, bodysuit, kaos kaki bayi, boneka beruang, dan kotak kado, berwarna hijau sage di atas krem
+   - **Sumber**: Ilustrasi buatan AI pada 21 Desember 2026 untuk proyek ini
