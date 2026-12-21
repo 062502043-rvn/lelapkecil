@@ -128,7 +128,7 @@
             '<a href="pesan.html" class="btn btn-primary header-cta">' +
               '<span>Pesan Sekarang</span>' +
             '</a>' +
-            '<a href="profile.html" class="header-profile' + (isProfileCurrent ? ' is-active' : '') + '" aria-label="Profil Pembuat"' + (isProfileCurrent ? ' aria-current="page"' : '') + '>' +
+            '<a href="profile.html" class="header-profile' + (isProfileCurrent ? ' is-active' : '') + '" aria-label="Profil Pelanggan"' + (isProfileCurrent ? ' aria-current="page"' : '') + '>' +
               '<svg class="profile-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
                 '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>' +
                 '<circle cx="12" cy="7" r="4"></circle>' +
@@ -157,7 +157,7 @@
           '</div>' +
           '<nav class="mobile-nav-links" aria-label="Navigasi Menu Mobile">' +
             mobileNavLinksHtml +
-            '<a href="profile.html" class="mobile-link' + (isProfileCurrent ? ' is-active' : '') + '"' + (isProfileCurrent ? ' aria-current="page"' : '') + '>Profil Pembuat</a>' +
+            '<a href="profile.html" class="mobile-link' + (isProfileCurrent ? ' is-active' : '') + '"' + (isProfileCurrent ? ' aria-current="page"' : '') + '>Profil Pelanggan</a>' +
           '</nav>' +
           '<div class="mobile-nav-footer">' +
             '<a href="pesan.html" class="btn btn-primary btn-block">' +
@@ -455,7 +455,7 @@
                   '<li><a href="panduan-ukuran.html">Panduan Ukuran</a></li>' +
                   '<li><a href="customer-service.html">Customer Service</a></li>' +
                   '<li><a href="tentang.html">Tentang Kami</a></li>' +
-                  '<li><a href="profile.html">Profil Pembuat</a></li>' +
+                  '<li><a href="profile.html">Profil Pelanggan</a></li>' +
                   '<li><a href="privasi.html">Kebijakan Privasi</a></li>' +
                   '<li><a href="syarat.html">Syarat dan Ketentuan</a></li>' +
                 '</ul>' +

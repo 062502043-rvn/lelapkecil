@@ -14,7 +14,7 @@ Situs dibangun murni menggunakan **HTML**, **CSS**, dan **JavaScript** klasik de
 4. **`pages/panduan-ukuran.html`** (`js/panduan.js`): Pencari ukuran interaktif, tabel ukuran NB, S, dan M, langkah cara mengukur, tabel ukuran per produk, dan FAQ.
 5. **`pages/customer-service.html`** (`js/customer-service.js`): Halaman layanan pelanggan dengan jam layanan dari `js/config.js`, formulir komplain yang terpisah menjadi Komplain Produk (produk dipilih lewat kartu produk bergambar yang sama dengan Beranda dan Katalog, lalu ukuran dan jenis masalah produk) dan Komplain Layanan (dropdown jenis masalah layanan tanpa gambar), dengan kolom bersama nama pemesan, nomor WhatsApp, tanggal pemesanan, dan pesan maksimal 300 karakter yang menyusun pesan WhatsApp, serta FAQ. Tautan lama `pages/kontak.html` mengalihkan ke halaman ini.
 6. **`pages/tentang.html`** (`js/tentang.js`): Tentang usaha, meliputi tempat produksi dan pengemasan dengan video, rentang usia dan ukuran yang cocok, ringkasan bisnis, dan catatan proyek capstone.
-7. **`pages/profile.html`** (`js/profile.js`): Identitas mahasiswa dan detail proyek dari `js/config.js`, daftar teknologi, dan navigasi cepat.
+7. **`pages/profile.html`** (`js/profile.js`): Profil Pelanggan berisi data diri dan alamat pengiriman yang tersimpan lokal di peramban (tanpa akun dan tanpa database), riwayat pesanan, dan koleksi favorit. Data profil tersimpan mengisi awal formulir checkout di halaman Pesan.
 8. **`pages/privasi.html`**: Kebijakan privasi tentang penggunaan data formulir dan penyimpanan lokal peramban.
 9. **`pages/syarat.html`**: Syarat dan ketentuan contoh untuk pemesanan, pengiriman, dan penukaran ukuran.
 

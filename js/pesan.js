@@ -83,6 +83,32 @@
     }
   }
 
+  // Fill empty checkout fields from the locally saved customer profile.
+  function loadProfilePrefill() {
+    try {
+      var raw = window.localStorage.getItem('lelap_customer_profile');
+      if (!raw) return;
+      var profile = JSON.parse(raw);
+      if (!profile || typeof profile !== 'object') return;
+
+      var fillIfEmpty = function (id, val) {
+        var el = document.getElementById(id);
+        if (el && !el.value && typeof val === 'string' && val.trim()) el.value = val.trim();
+      };
+
+      var addressParts = [profile.address, profile.district, profile.province, profile.landmark]
+        .filter(function (part) { return typeof part === 'string' && part.trim(); });
+
+      fillIfEmpty('receiver-name', profile.fullName);
+      fillIfEmpty('receiver-city', profile.city);
+      fillIfEmpty('receiver-phone', profile.whatsapp);
+      fillIfEmpty('receiver-postal', profile.postal);
+      fillIfEmpty('receiver-address', addressParts.join(', '));
+    } catch (err) {
+      // Ignore storage errors
+    }
+  }
+
   function saveFormDraft() {
     var draft = {
       name: (document.getElementById('receiver-name') || {}).value || '',
@@ -486,6 +512,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     loadFormDraft();
+    loadProfilePrefill();
     renderCart();
     bindEvents();
     if (LK.initMotion) LK.initMotion();

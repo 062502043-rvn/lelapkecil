@@ -1397,3 +1397,59 @@
   margin-top: 20px;
   margin-bottom: 4px;
 }
+
+/* Customer profile page */
+.profile-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.profile-section-head .section-heading {
+  margin-bottom: 0;
+}
+
+.profile-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary-light);
+  border: 1px solid rgba(62, 107, 82, 0.25);
+  color: var(--color-primary-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.profile-card {
+  max-width: 960px;
+}
+
+@media (min-width: 720px) {
+  .profile-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-field-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.profile-status {
+  margin-top: 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.profile-status[hidden] {
+  display: none;
+}

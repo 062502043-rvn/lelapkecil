@@ -3,7 +3,7 @@
 Gunakan daftar ini setiap kali ada perubahan kode sebelum digabung ke main.
 
 ## Halaman dan tautan
-- [ ] Beranda, Katalog, Pesan, Panduan Ukuran, Customer Service, Tentang, Profil Pembuat, Kebijakan Privasi, dan Syarat dan Ketentuan dapat dibuka.
+- [ ] Beranda, Katalog, Pesan, Panduan Ukuran, Customer Service, Tentang, Profil Pelanggan, Kebijakan Privasi, dan Syarat dan Ketentuan dapat dibuka.
 - [ ] Semua tautan internal menuju halaman yang benar dan tidak ada yang menghasilkan 404.
 - [ ] Halaman kontak.html mengalihkan ke customer-service.html.
 

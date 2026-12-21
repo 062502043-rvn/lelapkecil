@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#406e4d" />
-  <title>Profile Pembuat | Lelap Kecil</title>
-  <meta name="description" content="Profil pembuat situs Lelap Kecil: informasi mahasiswa, program studi, dan detail proyek tugas kuliah Web Development." />
+  <title>Profil Pelanggan | Lelap Kecil</title>
+  <meta name="description" content="Profil pelanggan Lelap Kecil: simpan data diri dan alamat pengiriman di peramban, lihat riwayat pesanan dan koleksi favorit." />
   <link rel="canonical" href="https://lelap-kecil.vercel.app/pages/profile.html" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="id_ID" />
   <meta property="og:site_name" content="Lelap Kecil" />
-  <meta property="og:title" content="Profile Pembuat | Lelap Kecil" />
-  <meta property="og:description" content="Profil pembuat situs Lelap Kecil: informasi mahasiswa, program studi, dan detail proyek tugas kuliah Web Development." />
+  <meta property="og:title" content="Profil Pelanggan | Lelap Kecil" />
+  <meta property="og:description" content="Profil pelanggan Lelap Kecil: simpan data diri dan alamat pengiriman di peramban, lihat riwayat pesanan dan koleksi favorit." />
   <meta property="og:url" content="https://lelap-kecil.vercel.app/pages/profile.html" />
   <meta property="og:image" content="https://lelap-kecil.vercel.app/assets/hero/hero-pakaian-newborn.jpg" />
   <link rel="manifest" href="../manifest.webmanifest" />
@@ -41,102 +41,122 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="home.html">Beranda</a>
           <span aria-hidden="true">/</span>
-          <span aria-current="page">Profile</span>
+          <span aria-current="page">Profil Pelanggan</span>
         </nav>
-        <span class="page-eyebrow">PROFILE</span>
-        <h1 class="page-title">Tentang pembuat situs.</h1>
-        <p class="page-intro">Halaman ini berisi informasi mahasiswa yang membuat situs Lelap Kecil sebagai proyek tugas kuliah.</p>
+        <span class="page-eyebrow">PROFIL PELANGGAN</span>
+        <h1 class="page-title">Profil Saya.</h1>
+        <p class="page-intro">Simpan data diri dan alamat pengiriman agar pemesanan berikutnya lebih cepat. Data hanya tersimpan di peramban perangkat ini, tanpa akun dan tanpa dikirim ke server.</p>
       </div>
     </section>
 
-    <!-- Identity Card -->
-    <section class="inner-section" aria-labelledby="identity-heading">
+    <!-- Data Diri -->
+    <section class="inner-section" aria-labelledby="data-diri-heading">
       <div class="container">
-        <h2 class="section-heading" id="identity-heading" style="margin-bottom: 24px;">Identitas Mahasiswa</h2>
+        <div class="profile-section-head">
+          <h2 class="section-heading" id="data-diri-heading">Data Diri</h2>
+          <span class="profile-badge">Tersimpan Lokal</span>
+        </div>
+        <p class="section-lead">Isi data berikut lalu tekan Simpan Profil. Data yang tersimpan akan mengisi awal formulir checkout di halaman Pesan.</p>
 
-        <div class="surface-card" style="max-width: 800px;">
+        <div class="surface-card profile-card">
           <div class="profile-identity">
-            <!-- Initials Avatar -->
-            <div class="initials-avatar" id="profile-avatar" aria-hidden="true">RP</div>
-
-            <!-- Identity Info -->
+            <div class="initials-avatar" id="profile-avatar" aria-hidden="true">LK</div>
             <div style="flex: 1; min-width: 0;">
-              <p id="profile-name" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600; color: var(--color-ink); margin-bottom: 4px;"></p>
-              <p id="profile-nim" style="font-size: 0.9rem; color: var(--color-muted);">NIM: <span id="profile-nim-val"></span></p>
+              <p id="profile-display-name" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-ink); margin-bottom: 4px;">Pelanggan Lelap Kecil</p>
+              <p id="profile-display-sub" style="font-size: 0.9rem; color: var(--color-muted);">Belum ada data tersimpan di peramban ini.</p>
             </div>
           </div>
 
-          <!-- Meta Grid -->
-          <div class="meta-list">
-            <div class="meta-list-item">
-              <span class="meta-list-label">Program Studi</span>
-              <span class="meta-list-val" id="profile-program"></span>
+          <form id="profile-form" novalidate style="margin-top: 24px;">
+            <div class="form-grid profile-form-grid">
+              <div class="form-field">
+                <label for="profile-full-name" class="form-label">Nama Lengkap <span class="form-required" aria-hidden="true">*</span></label>
+                <input type="text" id="profile-full-name" name="fullName" class="form-input" placeholder="Contoh: Rina Amelia" autocomplete="name" required aria-describedby="profile-full-name-err" aria-invalid="false" />
+                <span class="field-error" id="profile-full-name-err" hidden></span>
+              </div>
+
+              <div class="form-field">
+                <label for="profile-whatsapp" class="form-label">Nomor WhatsApp <span class="form-required" aria-hidden="true">*</span></label>
+                <input type="tel" id="profile-whatsapp" name="whatsapp" class="form-input" placeholder="Contoh: 0812 3456 7890" autocomplete="tel" inputmode="tel" required aria-describedby="profile-whatsapp-err" aria-invalid="false" />
+                <span class="field-error" id="profile-whatsapp-err" hidden></span>
+              </div>
+
+              <div class="form-field">
+                <label for="profile-email" class="form-label">Email (opsional)</label>
+                <input type="email" id="profile-email" name="email" class="form-input" placeholder="Contoh: nama@email.com" autocomplete="email" inputmode="email" aria-describedby="profile-email-err" aria-invalid="false" />
+                <span class="field-error" id="profile-email-err" hidden></span>
+              </div>
+
+              <div class="form-field">
+                <label for="profile-province" class="form-label">Provinsi</label>
+                <input type="text" id="profile-province" name="province" class="form-input" placeholder="Contoh: Jawa Tengah" autocomplete="address-level1" />
+              </div>
+
+              <div class="form-field">
+                <label for="profile-city" class="form-label">Kota / Kabupaten</label>
+                <input type="text" id="profile-city" name="city" class="form-input" placeholder="Contoh: Kab. Wonogiri" autocomplete="address-level2" />
+              </div>
+
+              <div class="form-field">
+                <label for="profile-district" class="form-label">Kecamatan</label>
+                <input type="text" id="profile-district" name="district" class="form-input" placeholder="Contoh: Wonogiri" autocomplete="address-level3" />
+              </div>
+
+              <div class="form-field">
+                <label for="profile-postal" class="form-label">Kode Pos</label>
+                <input type="text" id="profile-postal" name="postal" class="form-input" placeholder="Contoh: 57611" autocomplete="postal-code" inputmode="numeric" maxlength="5" aria-describedby="profile-postal-err" aria-invalid="false" />
+                <span class="field-error" id="profile-postal-err" hidden></span>
+              </div>
+
+              <div class="form-field profile-field-wide">
+                <label for="profile-address" class="form-label">Alamat Lengkap</label>
+                <textarea id="profile-address" name="address" class="form-textarea" placeholder="Nama jalan, nomor rumah, RT/RW, dan kelurahan atau desa" autocomplete="street-address"></textarea>
+              </div>
+
+              <div class="form-field profile-field-wide">
+                <label for="profile-landmark" class="form-label">Patokan (opsional)</label>
+                <input type="text" id="profile-landmark" name="landmark" class="form-input" placeholder="Contoh: Dekat masjid, pagar hijau" />
+              </div>
             </div>
-            <div class="meta-list-item">
-              <span class="meta-list-label">Universitas</span>
-              <span class="meta-list-val" id="profile-university"></span>
+
+            <div class="profile-actions">
+              <button type="submit" class="btn btn-primary" id="profile-save-btn">Simpan Profil</button>
+              <button type="button" class="btn btn-outline" id="profile-delete-btn">Hapus Data</button>
             </div>
-            <div class="meta-list-item">
-              <span class="meta-list-label">Semester</span>
-              <span class="meta-list-val" id="profile-semester"></span>
-            </div>
-            <div class="meta-list-item">
-              <span class="meta-list-label">Mata Kuliah</span>
-              <span class="meta-list-val" id="profile-course"></span>
-            </div>
-            <div class="meta-list-item" style="grid-column: 1 / -1;">
-              <span class="meta-list-label">Dosen Pengampu</span>
-              <span class="meta-list-val" id="profile-lecturer"></span>
-            </div>
-          </div>
+            <p class="profile-status" id="profile-status" role="status" aria-live="polite" hidden></p>
+          </form>
         </div>
       </div>
     </section>
 
-    <!-- About the Project -->
-    <section class="inner-section inner-section--alt" aria-labelledby="project-heading">
+    <!-- Riwayat Pesanan -->
+    <section class="inner-section inner-section--alt" aria-labelledby="riwayat-heading">
       <div class="container">
-        <div style="max-width: 720px;">
-          <h2 class="section-heading" id="project-heading">Tentang Proyek</h2>
-          <div style="display: flex; flex-direction: column; gap: 14px; color: var(--color-muted); font-size: 0.97rem; line-height: 1.7;">
-            <p>Situs ini dibuat sebagai tugas akhir mata kuliah Web Development. Proyek ini membangun sebuah toko online bernama "Lelap Kecil" yang berfokus pada pakaian bayi baru lahir dan paket kado lahiran.</p>
-            <p>Fitur yang diimplementasikan mencakup halaman beranda responsif, katalog produk dengan filter dan pencarian, alur pemesanan via WhatsApp, panduan ukuran interaktif, dan halaman Customer Service beserta halaman tentang usaha.</p>
-            <p>Semua kode ditulis menggunakan HTML5, CSS3, dan JavaScript klasik tanpa framework atau build tool. Desain dibuat dari awal dengan fokus pada keterbacaan, aksesibilitas, dan responsivitas di berbagai ukuran layar.</p>
-          </div>
+        <h2 class="section-heading" id="riwayat-heading">Riwayat Pesanan</h2>
+        <p class="section-lead">Pesanan yang pernah kamu buat lewat situs ini akan tampil di sini.</p>
+        <div class="empty-state">
+          <h2>Belum ada pesanan</h2>
+          <p>Kamu belum pernah membuat pesanan dari peramban ini. Yuk, lihat pakaian newborn dan paket kado pilihan kami.</p>
+          <a href="katalog.html" class="btn btn-primary">Mulai Belanja</a>
         </div>
       </div>
     </section>
 
-    <!-- Tech Stack -->
-    <section class="inner-section" aria-labelledby="tech-heading">
+    <!-- Koleksi Favorit -->
+    <section class="inner-section" aria-labelledby="favorit-heading">
       <div class="container">
-        <h2 class="section-heading" id="tech-heading">Teknologi dan Alat Bantu</h2>
-        <p class="section-lead">Daftar teknologi dan perangkat yang digunakan dalam proses pembuatan situs ini.</p>
-
-        <div class="tech-chips" id="profile-tech-chips" aria-label="Daftar teknologi yang digunakan">
-          <!-- Filled by profile.js from config.tools -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Quick Links -->
-    <section class="inner-section inner-section--alt" aria-labelledby="quicklinks-heading">
-      <div class="container">
-        <h2 class="section-heading" id="quicklinks-heading">Navigasi Cepat</h2>
-        <p class="section-lead">Jelajahi bagian-bagian utama situs Lelap Kecil.</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-          <a href="home.html" class="btn btn-primary">Beranda</a>
-          <a href="katalog.html" class="btn btn-outline">Katalog Produk</a>
-          <a href="pesan.html" class="btn btn-outline">Pesan Sekarang</a>
-          <a href="panduan-ukuran.html" class="btn btn-outline">Panduan Ukuran</a>
-          <a href="customer-service.html" class="btn btn-outline">Customer Service</a>
-          <a href="tentang.html" class="btn btn-outline">Tentang Kami</a>
+        <h2 class="section-heading" id="favorit-heading">Koleksi Favorit</h2>
+        <p class="section-lead">Produk yang kamu tandai sebagai favorit akan terkumpul di sini.</p>
+        <div class="empty-state">
+          <h2>Belum ada produk favorit</h2>
+          <p>Koleksi favoritmu masih kosong. Jelajahi katalog untuk menemukan pakaian dan kado lahiran yang cocok.</p>
+          <a href="katalog.html" class="btn btn-primary">Lihat Katalog</a>
         </div>
       </div>
     </section>
 
     <!-- Disclaimer Note -->
-    <section class="inner-section" aria-label="Catatan akademik" data-fictional-note hidden>
+    <section class="inner-section inner-section--alt" aria-label="Catatan akademik" data-fictional-note hidden>
       <div class="container">
         <div class="surface-card" style="max-width: 680px; border-left: 4px solid var(--color-peach);">
           <p style="font-size: 0.94rem; color: var(--color-muted); line-height: 1.65;">
