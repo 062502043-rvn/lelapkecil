@@ -20,12 +20,74 @@
     });
   }
 
+  var FADE_SELECTOR = [
+    '.hero-content', '.hero-hours-card', '.section-header', '.favorites-header-wrap', '.reveal-card',
+    '.product-card', '.surface-card', '.tentang-text', '.video-figure',
+    '.page-banner .container', '.inner-section > .container > .section-heading',
+    '.inner-section > .container > .section-lead', '.profile-section-head',
+    '.age-card', '.category-tile', '.numbered-panel', '.point-card',
+    '.size-finder-box', '.empty-state', '.legal-card', '.faq-item',
+    '.contact-section .container', '.cs-info-card', '.profile-empty-card'
+  ].join(', ');
+
+  function initFadeScroll() {
+    if (!('IntersectionObserver' in window)) return;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var el = entry.target;
+        if (entry.isIntersecting) {
+          el.classList.add('is-visible');
+        } else if (!el.contains(document.activeElement)) {
+          /* Keluar layar: atur ulang agar fade berulang saat masuk lagi
+             dari arah scroll bawah maupun atas. Elemen yang sedang
+             difokuskan tidak disembunyikan. */
+          el.classList.remove('is-visible');
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+
+    function watch(root) {
+      var els = [];
+      if (root.nodeType === 1 && root.matches && root.matches(FADE_SELECTOR)) {
+        els.push(root);
+      }
+      if (root.querySelectorAll) {
+        root.querySelectorAll(FADE_SELECTOR).forEach(function (el) {
+          els.push(el);
+        });
+      }
+      els.forEach(function (el) {
+        if (el.classList.contains('fade-scroll')) return;
+        if (el.closest('form') && el.tagName === 'FORM') return;
+        el.classList.add('fade-scroll');
+        observer.observe(el);
+      });
+    }
+
+    watch(document);
+    /* Kartu produk dan isi lain yang dirender belakangan ikut diamati. */
+    if ('MutationObserver' in window) {
+      new MutationObserver(function (mutations) {
+        mutations.forEach(function (m) {
+          m.addedNodes.forEach(function (node) {
+            if (node.nodeType === 1) watch(node);
+          });
+        });
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+    document.addEventListener('focusin', function (e) {
+      var el = e.target.closest ? e.target.closest('.fade-scroll') : null;
+      if (el) el.classList.add('is-visible');
+    });
+  }
+
   function initMotion() {
     if (initialized) return;
     initialized = true;
     var prefersReduced = window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
+    initFadeScroll();
 
     document.addEventListener('click', function (e) {
       var btn = e.target.closest ?
