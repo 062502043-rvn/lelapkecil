@@ -425,62 +425,78 @@
     if (!footerContainer) return;
 
     var config = LK.config;
+    var waLink = 'https://wa.me/' + config.whatsapp + '?text=Halo%20' + encodeURIComponent(config.brand) + '%2C%20saya%20ingin%20bertanya%20tentang%20produk.';
+    var waDisplay = '+62 ' + String(config.whatsapp).slice(2).replace(/(\d{3})(\d{4})(\d+)/, '$1-$2-$3');
+    var igUrl = String(config.instagram || '').trim();
 
     footerContainer.innerHTML =
       '<footer class="site-footer">' +
-        '<div class="container footer-content">' +
-          '<div class="footer-grid">' +
-            '<div class="footer-col footer-col-brand">' +
-              '<a href="home.html" class="footer-brand" aria-label="Lelap Kecil, ke beranda">' +
-                logoSvg(40) +
-                '<div class="footer-brand-text">' +
+        '<div class="container">' +
+          '<div class="footer-card">' +
+            '<div class="footer-top">' +
+              '<div class="footer-col-brand">' +
+                '<a href="home.html" class="footer-brand" aria-label="Lelap Kecil, ke beranda">' +
+                  logoSvg(40) +
                   '<span class="footer-title">' + config.brand + '</span>' +
-                  '<span class="footer-tagline">' + config.tagline + '</span>' +
-                '</div>' +
-              '</a>' +
-              '<p class="footer-desc">' +
-                'Pakaian bayi baru lahir berbahan katun dengan panduan ukuran berdasarkan usia dan panjang badan, serta pilihan paket kado siap kirim.' +
-              '</p>' +
-            '</div>' +
-            '<div class="footer-col">' +
-              '<h3 class="footer-heading">Navigasi</h3>' +
-              '<ul class="footer-links">' +
-                '<li><a href="home.html">Beranda</a></li>' +
-                '<li><a href="katalog.html">Katalog Produk</a></li>' +
-                '<li><a href="pesan.html">Cara Pesan</a></li>' +
-                '<li><a href="panduan-ukuran.html">Panduan Ukuran</a></li>' +
-                '<li><a href="customer-service.html">Customer Service</a></li>' +
-                '<li><a href="tentang.html">Tentang Kami</a></li>' +
-                '<li><a href="profile.html">Profil Pembuat</a></li>' +
-                '<li><a href="privasi.html">Kebijakan Privasi</a></li>' +
-                '<li><a href="syarat.html">Syarat dan Ketentuan</a></li>' +
-              '</ul>' +
-            '</div>' +
-            '<div class="footer-col">' +
-              '<h3 class="footer-heading">Layanan &amp; Kontak</h3>' +
-              '<ul class="footer-contact-list">' +
-                '<li>' +
-                  '<span class="footer-contact-label">Jam Layanan Chat:</span>' +
-                  '<span class="footer-contact-val">' + config.serviceHours + '</span>' +
-                '</li>' +
-                '<li>' +
-                  '<span class="footer-contact-label">Pengiriman Dari:</span>' +
-                  '<span class="footer-contact-val">' + config.shipFrom + '</span>' +
-                '</li>' +
-              '</ul>' +
-              '<div class="footer-socials">' +
-                '<a href="https://wa.me/' + config.whatsapp + '?text=Halo%20' + encodeURIComponent(config.brand) + '%2C%20saya%20ingin%20bertanya%20tentang%20produk." target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light">WhatsApp</a>' +
-                '<a href="' + (String(config.instagram || '').trim() || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light" data-instagram-link' + (String(config.instagram || '').trim() ? '' : ' hidden') + '>Instagram</a>' +
+                '</a>' +
+                '<p class="footer-desc">' +
+                  'Pakaian bayi baru lahir berbahan katun dengan panduan ukuran berdasarkan usia dan panjang badan, serta pilihan paket kado siap kirim.' +
+                '</p>' +
+                '<p class="footer-ship">Pengiriman dari ' + config.shipFrom + '</p>' +
               '</div>' +
             '</div>' +
-          '</div>' +
-          '<div class="footer-bottom">' +
-            '<p class="footer-credits">' +
-              '&copy; 2026 ' + config.studentName + ' | NIM ' + config.nim + ' | ' + config.brand + ' | Digital Business Capstone Project 2026 | All Rights Reserved' +
-            '</p>' +
-            '<p class="footer-license-note">' +
-              'Foto ilustrasi dari situs foto bebas lisensi: Unsplash (lihat <a href="../assets/CREDITS.md" target="_blank">CREDITS.md</a>).' +
-            '</p>' +
+            '<div class="footer-grid">' +
+              '<div class="footer-col footer-col-links">' +
+                '<h3 class="footer-heading">Perusahaan</h3>' +
+                '<ul class="footer-links">' +
+                  '<li><a href="home.html">Beranda</a></li>' +
+                  '<li><a href="katalog.html">Katalog Produk</a></li>' +
+                  '<li><a href="pesan.html">Cara Pesan</a></li>' +
+                  '<li><a href="panduan-ukuran.html">Panduan Ukuran</a></li>' +
+                  '<li><a href="customer-service.html">Customer Service</a></li>' +
+                  '<li><a href="tentang.html">Tentang Kami</a></li>' +
+                  '<li><a href="profile.html">Profil Pembuat</a></li>' +
+                  '<li><a href="privasi.html">Kebijakan Privasi</a></li>' +
+                  '<li><a href="syarat.html">Syarat dan Ketentuan</a></li>' +
+                '</ul>' +
+              '</div>' +
+              '<div class="footer-col">' +
+                '<h3 class="footer-heading">Kontak</h3>' +
+                '<ul class="footer-contact-list">' +
+                  '<li>' +
+                    '<span class="footer-contact-label">Pengiriman dari</span>' +
+                    '<span class="footer-contact-val">' + config.shipFrom + '</span>' +
+                  '</li>' +
+                  '<li>' +
+                    '<span class="footer-contact-label">WhatsApp</span>' +
+                    '<a class="footer-contact-link" href="' + waLink + '" target="_blank" rel="noopener noreferrer">' + waDisplay + '</a>' +
+                  '</li>' +
+                  '<li>' +
+                    '<span class="footer-contact-label">Jam layanan chat</span>' +
+                    '<span class="footer-contact-val">' + config.serviceHours + '</span>' +
+                  '</li>' +
+                '</ul>' +
+              '</div>' +
+              '<div class="footer-col">' +
+                '<h3 class="footer-heading">Ikuti Kami</h3>' +
+                '<div class="footer-socials">' +
+                  '<a href="' + waLink + '" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="WhatsApp Lelap Kecil">' +
+                    '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>' +
+                  '</a>' +
+                  '<a href="' + (igUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="Instagram Lelap Kecil" data-instagram-link' + (igUrl ? '' : ' hidden') + '>' +
+                    '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>' +
+                  '</a>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="footer-bottom">' +
+              '<p class="footer-credits">' +
+                '&copy; 2026 ' + config.studentName + ' | NIM ' + config.nim + ' | ' + config.brand + ' | Digital Business Capstone Project 2026 | All Rights Reserved' +
+              '</p>' +
+              '<p class="footer-license-note">' +
+                'Foto ilustrasi dari situs foto bebas lisensi: Unsplash (lihat <a href="../assets/CREDITS.md" target="_blank">CREDITS.md</a>).' +
+              '</p>' +
+            '</div>' +
           '</div>' +
         '</div>' +
       '</footer>';
