@@ -49,7 +49,7 @@
   --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Layout */
-  --container-max: 1440px;
+  --container-max: none;
   --header-height: 76px;
 }
 
@@ -137,8 +137,8 @@ button {
 
 @media (min-width: 640px) {
   .container {
-    padding-left: clamp(32px, 4vw, 64px);
-    padding-right: clamp(32px, 4vw, 64px);
+    padding-left: clamp(24px, 4vw, 72px);
+    padding-right: clamp(24px, 4vw, 72px);
   }
 }
 
@@ -1014,7 +1014,7 @@ button {
 
 /* Video iklan dan video produksi (Home dan Tentang) */
 .video-figure {
-  max-width: 860px;
+  max-width: 1100px;
   margin: 0 auto;
   min-width: 0;
 }

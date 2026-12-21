@@ -376,7 +376,7 @@
   border-radius: var(--radius-card);
   padding: 24px 18px;
   box-shadow: var(--shadow-sm);
-  max-width: 760px;
+  max-width: 960px;
   margin: 0 auto;
   box-sizing: border-box;
 }
