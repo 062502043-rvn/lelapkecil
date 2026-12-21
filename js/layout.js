@@ -55,8 +55,8 @@
   // Logo inline: bulan sabit tertidur dan awan kecil.
   function logoSvg(size) {
     return '<svg class="brand-logo" viewBox="0 0 64 64" width="' + size + '" height="' + size + '" aria-hidden="true" focusable="false">' +
-      '<path d="M38 6a24 24 0 1 0 16 40A27 27 0 0 1 38 6z" fill="var(--primary)"/>' +
-      '<path d="M20 30c2.5 2 6 2 8.5 0" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M38 6a24 24 0 1 0 16 40A27 27 0 0 1 38 6z" fill="var(--logo-moon, var(--primary))"/>' +
+      '<path d="M20 30c2.5 2 6 2 8.5 0" fill="none" stroke="var(--logo-eye, var(--bg))" stroke-width="2.4" stroke-linecap="round"/>' +
       '<path d="M34 48a8 8 0 0 1 1-15.8A10 10 0 0 1 54 34a7.5 7.5 0 0 1-2 14z" fill="var(--accent)" stroke="var(--primary)" stroke-width="1.5"/>' +
       '</svg>';
   }

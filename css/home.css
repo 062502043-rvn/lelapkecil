@@ -706,6 +706,7 @@
 }
 
 .product-card-media {
+  background-color: var(--tint);
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 5;
@@ -945,6 +946,7 @@
 }
 
 .category-tile {
+  background-color: var(--tint);
   position: relative;
   border-radius: var(--radius-card);
   overflow: hidden;

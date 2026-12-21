@@ -502,6 +502,7 @@
 }
 
 .product-card-media {
+  background-color: var(--tint);
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 5;

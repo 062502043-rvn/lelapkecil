@@ -778,6 +778,8 @@ button {
    Shared Footer
    ========================================================================== */
 .site-footer {
+  --logo-moon: #FBF8F1;
+  --logo-eye: var(--primary);
   background-color: var(--color-primary);
   color: var(--bg);
   margin-top: auto;
