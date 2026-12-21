@@ -6,12 +6,10 @@ Semua foto yang digunakan pada situs web prototype "Lelap Kecil" bersumber dari 
 
 ## 1. Hero & Branding
 
-- **File**: `assets/hero/hero.jpg`
-  - **Deskripsi Subjek**: Kamar bayi tenang dengan tempat tidur bayi kayu dan laci minimalis
-  - **Fotografer**: Toa Heftiba
-  - **Sumber**: Unsplash
-  - **Halaman Foto**: [https://unsplash.com/photos/a-babys-room-with-a-crib-and-a-dresser-P5PC2QBhspE](https://unsplash.com/photos/a-babys-room-with-a-crib-and-a-dresser-P5PC2QBhspE)
-  - **Lisensi**: Unsplash License
+- **File**: `assets/hero/hero-pakaian-newborn.jpg`
+  - **Deskripsi Subjek**: Ilustrasi pakaian newborn terlipat warna sage, krem, dan peach dengan selimut rajut, kaos kaki bayi, dan kotak kado
+  - **Sumber**: Dibuat dengan bantuan AI pada 21 Desember 2026 untuk proyek ini
+  - **Lisensi**: Ilustrasi buatan AI untuk proyek mahasiswa
 
 - **File**: `assets/logo/logo.svg`
   - **Deskripsi Subjek**: Ikon vektor bulan sabit tidur, daun, dan bintang lembut bernuansa sage green
