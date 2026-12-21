@@ -44,7 +44,7 @@
           el.classList.remove('is-visible');
         }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+    }, { threshold: 0.05, rootMargin: '0px' });
 
     function watch(root) {
       var els = [];
