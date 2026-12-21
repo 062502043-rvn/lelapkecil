@@ -6,7 +6,19 @@
   <meta name="theme-color" content="#406e4d" />
   <title>Katalog Produk | Lelap Kecil</title>
   <meta name="description" content="Jelajahi koleksi pakaian newborn, aksesori katun lembut, dan paket kado lahiran siap kirim dari Lelap Kecil." />
-  <link rel="icon" type="image/svg+xml" href="../assets/logo/logo.svg" />
+  <link rel="canonical" href="https://lelap-kecil.vercel.app/pages/katalog.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="Lelap Kecil" />
+  <meta property="og:title" content="Katalog Produk | Lelap Kecil" />
+  <meta property="og:description" content="Jelajahi koleksi pakaian newborn, aksesori katun lembut, dan paket kado lahiran siap kirim dari Lelap Kecil." />
+  <meta property="og:url" content="https://lelap-kecil.vercel.app/pages/katalog.html" />
+  <meta property="og:image" content="https://lelap-kecil.vercel.app/assets/hero/hero.jpg" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap" />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/pages.css" />
 </head>
@@ -14,8 +26,14 @@
 
   <!-- Shared Header -->
   <div id="site-header"></div>
+  <noscript>
+    <nav aria-label="Navigasi utama" style="padding:16px;text-align:center;background:#eef6ea">
+      <a href="home.html">Beranda</a> · <a href="katalog.html">Katalog</a> · <a href="pesan.html">Pesan</a> · <a href="panduan-ukuran.html">Panduan Ukuran</a> · <a href="customer-service.html">Customer Service</a> · <a href="tentang.html">Tentang</a>
+      <p>Aktifkan JavaScript untuk memakai keranjang dan formulir pemesanan.</p>
+    </nav>
+  </noscript>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <!-- Page Banner -->
     <section class="page-banner" aria-labelledby="catalog-page-title">
       <div class="container">
@@ -117,7 +135,7 @@
       <button type="button" class="dialog-close-btn" id="dialog-close-btn" aria-label="Tutup detail produk">&times;</button>
 
       <div class="dialog-media">
-        <img id="dialog-img" src="" alt="" width="480" height="400" />
+        <img loading="lazy" decoding="async" id="dialog-img" alt="" width="480" height="400" />
       </div>
 
       <div class="dialog-content">
@@ -125,6 +143,7 @@
           <span class="product-category" id="dialog-category"></span>
           <h2 class="dialog-title" id="dialog-product-title"></h2>
           <p class="dialog-price" id="dialog-price"></p>
+          <p class="form-hint" id="dialog-availability">Ketersediaan ukuran dan warna dikonfirmasi melalui WhatsApp sebelum pembayaran.</p>
         </div>
 
         <p id="dialog-desc"></p>
@@ -162,15 +181,11 @@
           </div>
         </div>
 
-        <div class="dialog-video-wrap" id="dialog-video-wrap" hidden>
-          <span class="dialog-section-label">Video Try-On</span>
-          <div id="dialog-video-slot"></div>
-        </div>
-
         <div class="dialog-actions">
           <button type="button" class="btn btn-primary btn-block" id="dialog-add-btn">Tambah ke Keranjang</button>
           <button type="button" class="btn btn-peach btn-block" id="dialog-buy-now-btn">Beli Sekarang</button>
           <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-block" id="dialog-wa-btn">Pesan via WhatsApp</a>
+          <button type="button" class="btn btn-outline btn-block" id="dialog-copy-link-btn">Salin Tautan Produk</button>
         </div>
       </div>
     </div>
@@ -193,7 +208,6 @@
   <script defer src="../js/products.js"></script>
   <script defer src="../js/cart.js"></script>
   <script defer src="../js/whatsapp.js"></script>
-  <script defer src="../js/videos.js"></script>
   <script defer src="../js/motion.js"></script>
   <script defer src="../js/product-card.js"></script>
   <script defer src="../js/layout.js"></script>

@@ -6,7 +6,19 @@
   <meta name="theme-color" content="#406e4d" />
   <title>Profile Pembuat | Lelap Kecil</title>
   <meta name="description" content="Profil pembuat situs Lelap Kecil: informasi mahasiswa, program studi, dan detail proyek tugas kuliah Web Development." />
-  <link rel="icon" type="image/svg+xml" href="../assets/logo/logo.svg" />
+  <link rel="canonical" href="https://lelap-kecil.vercel.app/pages/profile.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="Lelap Kecil" />
+  <meta property="og:title" content="Profile Pembuat | Lelap Kecil" />
+  <meta property="og:description" content="Profil pembuat situs Lelap Kecil: informasi mahasiswa, program studi, dan detail proyek tugas kuliah Web Development." />
+  <meta property="og:url" content="https://lelap-kecil.vercel.app/pages/profile.html" />
+  <meta property="og:image" content="https://lelap-kecil.vercel.app/assets/hero/hero.jpg" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap" />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/pages.css" />
 </head>
@@ -14,8 +26,14 @@
 
   <!-- Shared Header (injected by layout.js) -->
   <div id="site-header"></div>
+  <noscript>
+    <nav aria-label="Navigasi utama" style="padding:16px;text-align:center;background:#eef6ea">
+      <a href="home.html">Beranda</a> · <a href="katalog.html">Katalog</a> · <a href="pesan.html">Pesan</a> · <a href="panduan-ukuran.html">Panduan Ukuran</a> · <a href="customer-service.html">Customer Service</a> · <a href="tentang.html">Tentang</a>
+      <p>Aktifkan JavaScript untuk memakai keranjang dan formulir pemesanan.</p>
+    </nav>
+  </noscript>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
 
     <!-- Page Banner -->
     <section class="page-banner" aria-label="Judul halaman">
@@ -81,9 +99,9 @@
         <div style="max-width: 720px;">
           <h2 class="section-heading" id="project-heading">Tentang Proyek</h2>
           <div style="display: flex; flex-direction: column; gap: 14px; color: var(--color-muted); font-size: 0.97rem; line-height: 1.7;">
-            <p>Situs ini dibuat sebagai tugas akhir mata kuliah Web Development. Proyek ini membangun sebuah toko online fiktif bernama "Lelap Kecil" yang berfokus pada pakaian bayi baru lahir dan paket kado lahiran.</p>
-            <p>Fitur yang diimplementasikan mencakup halaman beranda responsif, katalog produk dengan filter dan pencarian, alur pemesanan via WhatsApp, panduan ukuran interaktif, dan halaman informasi kontak beserta halaman tentang brand.</p>
-            <p>Semua kode ditulis menggunakan HTML5, CSS3, dan JavaScript ES Modules tanpa framework atau build tool. Desain dibuat dari awal dengan fokus pada keterbacaan, aksesibilitas, dan responsivitas di berbagai ukuran layar.</p>
+            <p>Situs ini dibuat sebagai tugas akhir mata kuliah Web Development. Proyek ini membangun sebuah toko online bernama "Lelap Kecil" yang berfokus pada pakaian bayi baru lahir dan paket kado lahiran.</p>
+            <p>Fitur yang diimplementasikan mencakup halaman beranda responsif, katalog produk dengan filter dan pencarian, alur pemesanan via WhatsApp, panduan ukuran interaktif, dan halaman Customer Service beserta halaman tentang usaha.</p>
+            <p>Semua kode ditulis menggunakan HTML5, CSS3, dan JavaScript klasik tanpa framework atau build tool. Desain dibuat dari awal dengan fokus pada keterbacaan, aksesibilitas, dan responsivitas di berbagai ukuran layar.</p>
           </div>
         </div>
       </div>
@@ -111,14 +129,14 @@
           <a href="katalog.html" class="btn btn-outline">Katalog Produk</a>
           <a href="pesan.html" class="btn btn-outline">Pesan Sekarang</a>
           <a href="panduan-ukuran.html" class="btn btn-outline">Panduan Ukuran</a>
-          <a href="kontak.html" class="btn btn-outline">Kontak</a>
+          <a href="customer-service.html" class="btn btn-outline">Customer Service</a>
           <a href="tentang.html" class="btn btn-outline">Tentang Kami</a>
         </div>
       </div>
     </section>
 
     <!-- Disclaimer Note -->
-    <section class="inner-section" aria-label="Catatan akademik">
+    <section class="inner-section" aria-label="Catatan akademik" data-fictional-note hidden>
       <div class="container">
         <div class="surface-card" style="max-width: 680px; border-left: 4px solid var(--color-peach);">
           <p style="font-size: 0.94rem; color: var(--color-muted); line-height: 1.65;">

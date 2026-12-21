@@ -3,42 +3,48 @@
  * Defines design tokens, CSS reset, typography, header, footer, buttons, and responsive utilities.
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
-
 :root {
-  /* Brand Color Palette — Single Bright Child-Friendly Green Family + Soft Pastels */
-  --color-primary: #406e4d;        /* Mid-green primary (WCAG AA >= 5.8:1 with white text) */
-  --color-primary-dark: #31563c;   /* Deeper mid-green hover */
-  --color-primary-light: #dcecd7;  /* Soft pastel green tint */
-  --color-dark: #406e4d;           /* Mid-green for footer & banners (no near-black) */
-  --color-cream: #eef6ea;          /* Soft light green page background */
-  --color-cream-alt: #e3f0de;      /* Secondary soft green tint */
-  --color-peach: #ffd8c2;          /* Pastel peach accent */
-  --color-peach-light: #fff0e6;
-  --color-butter: #fff1b8;         /* Pastel butter yellow accent */
-  --color-sky: #dff0fd;            /* Pastel sky blue accent */
-  --color-ink: #1f3324;            /* Deep forest ink text */
-  --color-muted: #4b6150;          /* Readable muted green-gray text */
-  --color-line: #d2e3cd;           /* Soft green border line */
-  --color-white: #ffffff;
+  /* Token warna utama (satu nada hijau lembut) */
+  --bg: #FBF8F1;
+  --surface: #FFFFFF;
+  --tint: #E4F0E7;
+  --sage: #7FA38B;
+  --primary: #3E6B52;
+  --primary-dark: #2F4636;
+  --accent: #F4C7A8;
+  /* Nama lama dipetakan ke token agar aturan lama tetap bekerja */
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--tint);
+  --color-dark: var(--primary-dark);
+  --color-cream: var(--bg);
+  --color-cream-alt: var(--tint);
+  --color-peach: var(--accent);
+  --color-peach-light: var(--bg);
+  --color-butter: var(--accent);
+  --color-sky: var(--tint);
+  --color-ink: var(--primary-dark);
+  --color-muted: var(--primary-dark);
+  --color-line: var(--sage);
+  --color-white: var(--surface);
 
-  /* Typography */
-  --font-heading: 'Baloo 2', 'Nunito', sans-serif;
-  --font-body: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Tipografi */
+  --font-heading: "Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-body: ui-rounded, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
 
-  /* Border Radii */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-card: 18px;             /* Standard 18px radius */
+  /* Radius */
+  --radius-sm: 14px;
+  --radius-md: 16px;
+  --radius-card: 20px;
   --radius-pill: 9999px;
 
-  /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(43, 42, 40, 0.04);
-  --shadow-md: 0 8px 24px rgba(43, 42, 40, 0.08);
-  --shadow-lg: 0 16px 36px rgba(43, 42, 40, 0.12);
-  --shadow-card-hover: 0 12px 28px rgba(79, 107, 86, 0.16);
+  /* Bayangan ringan */
+  --shadow-sm: 0 2px 8px rgba(47, 70, 54, 0.05);
+  --shadow-md: 0 6px 18px rgba(47, 70, 54, 0.07);
+  --shadow-lg: 0 12px 28px rgba(47, 70, 54, 0.09);
+  --shadow-card-hover: 0 10px 24px rgba(47, 70, 54, 0.12);
 
-  /* Transitions */
+  /* Transisi */
   --transition-fast: 0.2s ease;
   --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -161,13 +167,13 @@ button {
 .btn-primary {
   background-color: var(--color-primary);
   color: var(--color-white);
-  box-shadow: 0 4px 14px rgba(79, 107, 86, 0.25);
+  box-shadow: 0 4px 14px rgba(62, 107, 82, 0.25);
 }
 
 .btn-primary:hover {
   background-color: var(--color-primary-dark);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(79, 107, 86, 0.35);
+  box-shadow: 0 6px 18px rgba(62, 107, 82, 0.35);
 }
 
 .btn-primary:active {
@@ -204,7 +210,7 @@ button {
 }
 
 .btn-peach:hover {
-  background-color: #eab699;
+  background-color: var(--accent);
   transform: translateY(-2px);
 }
 
@@ -227,18 +233,18 @@ button {
   left: 0;
   right: 0;
   z-index: 100;
-  background-color: rgba(251, 247, 241, 0.94);
+  background-color: rgba(251, 248, 241, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(232, 224, 212, 0.6);
+  border-bottom: 1px solid rgba(244, 199, 168, 0.6);
   transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
   width: 100%;
   max-width: 100vw;
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(251, 247, 241, 0.98);
-  box-shadow: 0 4px 20px rgba(43, 42, 40, 0.07);
+  background-color: rgba(251, 248, 241, 0.98);
+  box-shadow: 0 4px 20px rgba(47, 70, 54, 0.07);
 }
 
 .header-inner {
@@ -261,10 +267,10 @@ button {
 }
 
 .brand-logo {
-  border-radius: 50%;
+  border-radius: 14px;
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   transition: transform var(--transition-fast);
 }
 
@@ -391,7 +397,7 @@ button {
 }
 
 .header-cart-btn:hover {
-  background-color: var(--color-butter);
+  background-color: var(--tint);
   transform: translateY(-1px);
 }
 
@@ -422,7 +428,7 @@ button {
 .cart-drawer-backdrop {
   position: absolute;
   inset: 0;
-  background-color: rgba(31, 51, 36, 0.42);
+  background-color: rgba(47, 70, 54, 0.42);
   backdrop-filter: blur(3px);
   opacity: 0;
   transition: opacity 0.25s ease;
@@ -439,7 +445,7 @@ button {
   bottom: 0;
   width: min(92vw, 400px);
   background-color: var(--color-white);
-  box-shadow: -8px 0 32px rgba(31, 51, 36, 0.16);
+  box-shadow: -8px 0 32px rgba(47, 70, 54, 0.16);
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
@@ -571,14 +577,14 @@ button {
 
 .cart-drawer-remove {
   font-size: 0.8rem;
-  color: #9e3124;
+  color: var(--primary-dark);
   font-weight: 600;
   padding: 4px 8px;
   border-radius: var(--radius-sm);
 }
 
 .cart-drawer-remove:hover {
-  background-color: #fdf2f0;
+  background-color: var(--bg);
 }
 
 .cart-drawer-footer {
@@ -668,7 +674,7 @@ button {
 .mobile-nav-backdrop {
   position: absolute;
   inset: 0;
-  background-color: rgba(43, 42, 40, 0.45);
+  background-color: rgba(47, 70, 54, 0.45);
   backdrop-filter: blur(4px);
 }
 
@@ -772,8 +778,10 @@ button {
    Shared Footer
    ========================================================================== */
 .site-footer {
+  --logo-moon: #FBF8F1;
+  --logo-eye: var(--primary);
   background-color: var(--color-primary);
-  color: #f6fbf4;
+  color: var(--bg);
   margin-top: auto;
   padding: 64px 0 32px;
   width: 100%;
@@ -806,6 +814,13 @@ button {
   }
 }
 
+.footer-brand .brand-logo {
+  border-radius: 14px;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+}
+
 .footer-brand {
   display: flex;
   align-items: center;
@@ -824,13 +839,13 @@ button {
 .footer-tagline {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
-  color: var(--color-butter);
+  color: var(--tint);
   font-weight: 700;
   display: block;
 }
 
 .footer-desc {
-  color: #f1f8ef;
+  color: var(--tint);
   font-size: 0.94rem;
   line-height: 1.65;
   max-width: 400px;
@@ -852,13 +867,13 @@ button {
 }
 
 .footer-links a {
-  color: #f1f8ef;
+  color: var(--tint);
   font-size: 0.94rem;
   transition: color var(--transition-fast);
 }
 
 .footer-links a:hover {
-  color: var(--color-butter);
+  color: var(--tint);
 }
 
 .footer-contact-list {
@@ -872,7 +887,7 @@ button {
 .footer-contact-label {
   display: block;
   font-size: 0.78rem;
-  color: var(--color-butter);
+  color: var(--tint);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -897,23 +912,27 @@ button {
   flex-direction: column;
   gap: 10px;
   font-size: 0.85rem;
-  color: #f1f8ef;
+  color: var(--tint);
 }
 
 .footer-bottom p {
-  color: #f1f8ef;
+  color: var(--tint);
 }
 
 .footer-bottom a {
-  color: var(--color-butter);
+  color: var(--tint);
   text-decoration: underline;
 }
 
 @media (min-width: 640px) {
   .footer-bottom {
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+  }
+  .footer-credits {
+    flex-basis: 100%;
   }
 }
 
@@ -950,3 +969,200 @@ button {
   margin-bottom: 32px;
   line-height: 1.6;
 }
+
+/* Elemen bersyarat dari config.js (Instagram kosong, disclaimer fiktif) */
+[hidden] {
+  display: none !important;
+}
+
+/* Video iklan dan video produksi (Home dan Tentang) */
+.video-figure {
+  max-width: 860px;
+  margin: 0 auto;
+  min-width: 0;
+}
+.video-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-primary-light);
+  box-shadow: var(--shadow-sm);
+}
+.video-frame video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  background-color: var(--primary-dark);
+}
+.video-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-sky) 100%);
+  color: var(--color-ink);
+  box-sizing: border-box;
+}
+.video-placeholder-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+.video-placeholder-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.video-caption {
+  margin-top: 12px;
+  font-size: 0.92rem;
+  color: var(--color-muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Top bar identitas mahasiswa di atas header */
+.top-bar {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 16px;
+  line-height: 1.35;
+  box-sizing: border-box;
+  width: 100%;
+}
+.top-bar span {
+  overflow-wrap: anywhere;
+}
+
+/* Tautan lewati navigasi untuk pengguna keyboard */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 200;
+  background: var(--color-primary-dark);
+  color: var(--surface);
+  padding: 10px 18px;
+  border-radius: 0 0 12px 12px;
+  font-weight: 700;
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 0; }
+
+/* Hormati pengguna yang sensitif terhadap gerakan */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .top-bar { padding: 4px 10px; }
+  .top-bar span { font-size: 0.72rem; line-height: 1.35; }
+}
+
+/* Animasi yang disetujui: hanya transform dan opacity. */
+.fly-to-cart-img {
+  position: fixed;
+  z-index: 400;
+  pointer-events: none;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+}
+@keyframes badge-bounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.badge-bounce { animation: badge-bounce 0.35s ease; }
+.product-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.product-card:hover,
+.product-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+.product-card-media { overflow: hidden; }
+.product-card-media img {
+  transition: transform 0.25s ease;
+}
+.product-card:hover .product-card-media img,
+.product-card:focus-within .product-card-media img {
+  transform: scale(1.04);
+}
+@keyframes hero-drift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(6px, -6px); }
+}
+.hero-cloud-1 { animation: hero-drift 22s ease-in-out infinite alternate; }
+.hero-star-1 { animation: hero-drift 26s ease-in-out infinite alternate-reverse; }
+.hero-dot-1 { animation: hero-drift 24s ease-in-out infinite alternate; }
+.hero-dot-2 { display: none; }
+@keyframes fade-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+#size-result:not([hidden]),
+.size-result-card {
+  animation: fade-rise 0.3s ease;
+}
+@keyframes size-highlight {
+  0% { background-color: var(--accent); }
+  100% { background-color: transparent; }
+}
+#result-label.size-highlight,
+.size-result-badge.size-highlight {
+  animation: size-highlight 1.2s ease;
+  border-radius: 14px;
+}
+details.faq-item[open] .faq-answer {
+  animation: fade-rise 0.25s ease;
+}
+.field-error:not([hidden]),
+.error-summary:not([hidden]) {
+  animation: fade-rise 0.25s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-cloud-1, .hero-star-1, .hero-dot-1,
+  .badge-bounce, #size-result:not([hidden]), .size-result-card,
+  details.faq-item[open] .faq-answer,
+  .field-error:not([hidden]), .error-summary:not([hidden]) {
+    animation: none !important;
+  }
+  .product-card, .product-card-media img { transition: none !important; }
+  .product-card:hover, .product-card:focus-within { transform: none; }
+  .product-card:hover .product-card-media img,
+  .product-card:focus-within .product-card-media img { transform: none; }
+}
+
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#406e4d" />
+  <title>Customer Service | Lelap Kecil</title>
+  <meta name="description" content="Layanan pelanggan Lelap Kecil untuk komplain produk dan komplain layanan melalui WhatsApp." />
+  <link rel="canonical" href="https://lelap-kecil.vercel.app/pages/customer-service.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="Lelap Kecil" />
+  <meta property="og:title" content="Customer Service | Lelap Kecil" />
+  <meta property="og:description" content="Layanan pelanggan Lelap Kecil untuk komplain produk dan komplain layanan melalui WhatsApp." />
+  <meta property="og:url" content="https://lelap-kecil.vercel.app/pages/customer-service.html" />
+  <meta property="og:image" content="https://lelap-kecil.vercel.app/assets/hero/hero.jpg" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+
+  <!-- Shared Header (injected by layout.js) -->
+  <div id="site-header"></div>
+  <noscript>
+    <nav aria-label="Navigasi utama" style="padding:16px;text-align:center;background:#eef6ea">
+      <a href="home.html">Beranda</a> · <a href="katalog.html">Katalog</a> · <a href="pesan.html">Pesan</a> · <a href="panduan-ukuran.html">Panduan Ukuran</a> · <a href="customer-service.html">Customer Service</a> · <a href="tentang.html">Tentang</a>
+      <p>Aktifkan JavaScript untuk memakai keranjang dan formulir pemesanan.</p>
+    </nav>
+  </noscript>
+
+  <main id="main-content" tabindex="-1">
+
+    <!-- Page Banner -->
+    <section class="page-banner" aria-label="Judul halaman">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="home.html">Beranda</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Customer Service</span>
+        </nav>
+        <span class="page-eyebrow">CUSTOMER SERVICE</span>
+        <h1 class="page-title">Kami siap membantu.</h1>
+        <p class="page-intro">Sampaikan komplain produk atau komplain layanan seperti pengiriman lama dan status pesanan. Formulir di bawah ini menyusun pesan WhatsApp secara otomatis.</p>
+      </div>
+    </section>
+
+    <!-- Info Layanan -->
+    <section class="inner-section" aria-labelledby="cs-info-heading">
+      <div class="container">
+        <h2 class="section-heading" id="cs-info-heading">Jam dan Info Layanan</h2>
+        <p class="section-lead">Pesan dibalas pada jam layanan berikut. Di luar jam layanan, pesan dibalas pada jam layanan berikutnya.</p>
+
+        <div class="cards-grid-3">
+          <div class="surface-card">
+            <h3 style="font-size: 1.05rem; margin-bottom: 8px;">Jam Layanan</h3>
+            <p id="kontak-service-hours" style="font-size: 0.95rem; color: var(--color-ink); font-weight: 500;"></p>
+          </div>
+
+          <div class="surface-card">
+            <h3 style="font-size: 1.05rem; margin-bottom: 8px;">Pengiriman Dari</h3>
+            <p id="kontak-ship-from" style="font-size: 0.95rem; color: var(--color-ink); font-weight: 500;"></p>
+            <p style="font-size: 0.84rem; color: var(--color-muted); margin-top: 6px;">Lelap Kecil adalah toko online. Tidak ada toko fisik yang dapat dikunjungi.</p>
+          </div>
+
+          <div class="surface-card" data-instagram-wrap hidden>
+            <h3 style="font-size: 1.05rem; margin-bottom: 8px;">Instagram</h3>
+            <p style="font-size: 0.9rem; color: var(--color-muted); margin-bottom: 14px;">Ikuti kami di Instagram untuk inspirasi, produk baru, dan informasi terkini.</p>
+            <a id="kontak-ig-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-instagram-link style="display: block; text-align: center;">Kunjungi Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulir Komplain dan Layanan -->
+    <section class="inner-section inner-section--alt" aria-labelledby="form-cs-heading">
+      <div class="container">
+        <div style="max-width: 920px;">
+          <h2 class="section-heading" id="form-cs-heading">Formulir Komplain dan Layanan</h2>
+          <p class="section-lead">Pilih jenis komplain terlebih dahulu, isi formulir berikut, lalu kirim ke WhatsApp kami. Semua isian akan tersusun rapi di dalam pesan.</p>
+
+          <div id="kontak-error-summary" class="error-summary" hidden role="alert" aria-live="assertive" tabindex="-1">
+            <p class="error-summary-title">Mohon perbaiki isian berikut:</p>
+            <ul id="kontak-error-list"></ul>
+          </div>
+
+          <div class="surface-card">
+            <form id="kontak-form" novalidate aria-label="Formulir komplain dan layanan pelanggan">
+              <div class="form-grid cs-form-grid">
+
+                <div class="form-field form-field--wide">
+                  <span class="form-label" id="kontak-jenis-label">Jenis komplain <span class="form-required" aria-hidden="true">*</span></span>
+                  <div class="complaint-type-cards" role="group" aria-labelledby="kontak-jenis-label">
+                    <button type="button" class="complaint-type-card is-selected" id="pilihan-komplain-produk" aria-pressed="true" aria-controls="panel-komplain-produk" data-complaint-type="produk">
+                      <span class="complaint-type-card-title">Komplain Produk</span>
+                      <span class="complaint-type-card-desc">Masalah pada barang yang diterima, seperti jahitan, ukuran, atau warna.</span>
+                    </button>
+                    <button type="button" class="complaint-type-card" id="pilihan-komplain-layanan" aria-pressed="false" aria-controls="panel-komplain-layanan" data-complaint-type="layanan">
+                      <span class="complaint-type-card-title">Komplain Layanan</span>
+                      <span class="complaint-type-card-desc">Masalah pengiriman, ekspedisi, status pesanan, atau respons admin.</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="kontak-nama">
+                    Nama pemesan <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <input type="text" id="kontak-nama" class="form-input" autocomplete="name" required aria-required="true" aria-describedby="kontak-nama-error" placeholder="Nama sesuai pesanan" />
+                  <span id="kontak-nama-error" class="field-error" hidden role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="kontak-wa">
+                    Nomor WhatsApp <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <input type="tel" id="kontak-wa" class="form-input" autocomplete="tel" inputmode="tel" required aria-required="true" aria-describedby="kontak-wa-error kontak-wa-hint" placeholder="Contoh: 0812 3456 7890" />
+                  <span class="form-hint" id="kontak-wa-hint">Nomor yang dapat kami hubungi kembali</span>
+                  <span id="kontak-wa-error" class="field-error" hidden role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="kontak-tanggal">
+                    Tanggal pemesanan <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <input type="date" id="kontak-tanggal" class="form-input" required aria-required="true" aria-describedby="kontak-tanggal-error" />
+                  <span id="kontak-tanggal-error" class="field-error" hidden role="alert"></span>
+                </div>
+
+                <div class="form-field form-field--wide complaint-panel" id="panel-komplain-produk" role="group" aria-labelledby="pilihan-komplain-produk">
+                  <span class="form-label" id="kontak-produk-label">Pilih produk yang dikomplain <span class="form-required" aria-hidden="true">*</span></span>
+                  <div class="complaint-product-grid" id="kontak-produk-grid" role="group" aria-labelledby="kontak-produk-label" aria-describedby="kontak-produk-grid-error" tabindex="-1"></div>
+                  <span id="kontak-produk-grid-error" class="field-error" hidden role="alert"></span>
+
+                  <label class="form-label" for="kontak-ukuran">
+                    Ukuran <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <select id="kontak-ukuran" class="form-select" required aria-required="true" aria-describedby="kontak-ukuran-error kontak-ukuran-hint" disabled>
+                    <option value="">Pilih produk terlebih dahulu</option>
+                  </select>
+                  <span class="form-hint" id="kontak-ukuran-hint">Pilihan ukuran mengikuti produk yang dipilih dari kartu di atas.</span>
+                  <span id="kontak-ukuran-error" class="field-error" hidden role="alert"></span>
+
+                  <label class="form-label" for="kontak-masalah-produk">
+                    Masalah produk <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <select id="kontak-masalah-produk" class="form-select" required aria-required="true" aria-describedby="kontak-masalah-produk-error">
+                    <option value="">Pilih masalah produk</option>
+                    <option value="Jahitan tidak rapi">Jahitan tidak rapi</option>
+                    <option value="Ukuran tidak sesuai">Ukuran tidak sesuai</option>
+                    <option value="Warna tidak sesuai">Warna tidak sesuai</option>
+                    <option value="Bahan atau kualitas kurang baik">Bahan atau kualitas kurang baik</option>
+                    <option value="Produk rusak atau cacat">Produk rusak atau cacat</option>
+                    <option value="Isi paket kurang atau salah">Isi paket kurang atau salah</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </select>
+                  <span id="kontak-masalah-produk-error" class="field-error" hidden role="alert"></span>
+                </div>
+
+                <div class="form-field form-field--wide complaint-panel" id="panel-komplain-layanan" role="group" aria-labelledby="pilihan-komplain-layanan" hidden>
+                  <label class="form-label" for="kontak-masalah-layanan">
+                    Masalah layanan <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <select id="kontak-masalah-layanan" class="form-select" aria-required="true" aria-describedby="kontak-masalah-layanan-error">
+                    <option value="">Pilih masalah layanan</option>
+                    <option value="Pengiriman lama">Pengiriman lama</option>
+                    <option value="Kemasan rusak saat tiba">Kemasan rusak saat tiba</option>
+                    <option value="Masalah ekspedisi">Masalah ekspedisi</option>
+                    <option value="Status pesanan tidak jelas">Status pesanan tidak jelas</option>
+                    <option value="Respons admin lambat">Respons admin lambat</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </select>
+                  <span id="kontak-masalah-layanan-error" class="field-error" hidden role="alert"></span>
+                </div>
+
+                <div class="form-field form-field--wide">
+                  <label class="form-label" for="kontak-pesan">
+                    Pesan <span class="form-required" aria-hidden="true">*</span>
+                  </label>
+                  <textarea id="kontak-pesan" class="form-textarea" rows="4" maxlength="300" required aria-required="true" aria-describedby="kontak-pesan-error kontak-pesan-counter" placeholder="Jelaskan kebutuhan atau keluhan Anda secara singkat"></textarea>
+                  <div class="form-hint">
+                    <span id="kontak-pesan-error" class="field-error" hidden role="alert"></span>
+                    <span id="kontak-pesan-counter" aria-live="polite" aria-atomic="true">0 / 300</span>
+                  </div>
+                </div>
+
+              </div>
+
+              <div id="kontak-url-warning" class="warning-banner" hidden style="margin-top: 16px;">
+                Pesan terlalu panjang untuk dikirim langsung via tautan WhatsApp. Gunakan tombol "Salin Pesan" lalu tempel secara manual di WhatsApp.
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;">
+                <button type="submit" class="btn btn-primary" id="kontak-wa-btn">
+                  Kirim lewat WhatsApp
+                </button>
+                <button type="button" class="btn btn-outline" id="kontak-copy-btn">
+                  Salin Pesan
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="inner-section" aria-labelledby="faq-cs-heading">
+      <div class="container">
+        <h2 class="section-heading" id="faq-cs-heading">Pertanyaan Umum</h2>
+        <div class="faq-list" style="max-width: 760px;">
+
+          <details class="faq-item">
+            <summary>Berapa lama estimasi pengiriman?</summary>
+            <div class="faq-answer">
+              Pengiriman reguler diperkirakan 2 sampai 5 hari kerja setelah paket diserahkan ke jasa kurir. Ini adalah estimasi contoh untuk proyek akademik dan dapat berbeda dengan kondisi aktual.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Apakah bisa tukar ukuran jika tidak pas?</summary>
+            <div class="faq-answer">
+              Penukaran ukuran dapat dilakukan dalam 7 hari sejak paket diterima, dengan syarat pakaian belum dipakai dan tag masih terpasang. Konfirmasi melalui formulir di atas atau chat WhatsApp sebelum mengirim kembali. Ini adalah kebijakan contoh untuk proyek akademik.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Metode pembayaran apa saja yang tersedia?</summary>
+            <div class="faq-answer">
+              Tersedia Transfer bank, dompet digital, dan QRIS. Metode ini adalah contoh untuk proyek akademik.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Apakah bisa pesan dengan kartu ucapan?</summary>
+            <div class="faq-answer">
+              Ya, kartu ucapan tersedia untuk produk paket kado. Tuliskan pesan ucapan saat memesan melalui WhatsApp. Kartu ucapan disertakan di dalam kotak kado.
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast-region" role="status" aria-live="polite">
+    <div id="kontak-toast" class="toast" hidden>
+      <span id="kontak-toast-msg"></span>
+    </div>
+  </div>
+
+  <!-- Shared Footer (injected by layout.js) -->
+  <div id="site-footer"></div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/animejs@4/lib/anime.iife.min.js"></script>
+  <script defer src="../js/config.js"></script>
+  <script defer src="../js/size-data.js"></script>
+  <script defer src="../js/products.js"></script>
+  <script defer src="../js/cart.js"></script>
+  <script defer src="../js/whatsapp.js"></script>
+  <script defer src="../js/motion.js"></script>
+  <script defer src="../js/product-card.js"></script>
+  <script defer src="../js/layout.js"></script>
+  <script defer src="../js/customer-service.js"></script>
+</body>
+</html>

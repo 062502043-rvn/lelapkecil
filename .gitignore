@@ -12,3 +12,7 @@ scratch/
 .scratch/
 tmp/
 *.tmp
+
+# Folder alat bantu lokal
+.agent/
+.impeccable/

@@ -42,7 +42,7 @@
 
     var heroEyebrow = document.getElementById('hero-eyebrow');
     if (heroEyebrow) {
-      heroEyebrow.textContent = config.brand.toUpperCase() + ' · ' + config.studentName + ' (' + config.nim + ')';
+      heroEyebrow.textContent = config.brand.toUpperCase() + ' · NEWBORN · KADO';
     }
 
     var chatHours = document.getElementById('chat-service-hours');
@@ -52,26 +52,13 @@
 
     updateServiceStatusBadge();
 
-    var chatWaBtn = document.getElementById('chat-card-btn');
-    if (chatWaBtn) {
-      var waChat = LK.buildWhatsAppLink('Halo ' + config.brand + ', saya ingin konsultasi mengenai pakaian bayi.');
-      chatWaBtn.href = waChat.url;
-    }
-
-    var contactHours = document.getElementById('contact-hours-val');
-    if (contactHours) contactHours.textContent = config.serviceHours;
-
-    var contactShipFrom = document.getElementById('contact-ship-val');
-    if (contactShipFrom) contactShipFrom.textContent = config.shipFrom;
-
     var contactWaBtn = document.getElementById('contact-wa-btn');
     if (contactWaBtn) {
       var waContact = LK.buildWhatsAppLink('Halo ' + config.brand + ', saya ingin bertanya seputar produk dan pemesanan.');
       contactWaBtn.href = waContact.url;
     }
 
-    var contactIgBtn = document.getElementById('contact-ig-btn');
-    if (contactIgBtn) contactIgBtn.href = config.instagram;
+    if (LK.syncInstagramLinks) LK.syncInstagramLinks();
   }
 
   function initSizeFinder() {
@@ -94,7 +81,7 @@
         btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
       });
 
-      if (sizeBadge) sizeBadge.textContent = data.label;
+      if (sizeBadge) { sizeBadge.textContent = data.label; sizeBadge.classList.remove('size-highlight'); void sizeBadge.offsetWidth; sizeBadge.classList.add('size-highlight'); }
       if (sizeHeight) sizeHeight.textContent = 'Rentang tinggi badan: ' + data.heightRange;
       if (sizeDesc) sizeDesc.textContent = data.description;
       if (sizeLink) {
@@ -230,33 +217,11 @@
     renderCards('semua');
   }
 
-  function initTryOnVideos() {
-    var grid = document.getElementById('video-tryon-grid');
-    if (!grid || !LK.videos || !LK.mountVideoPlayer) return;
-
-    grid.innerHTML = LK.videos.slice(0, 6).map(function (v) {
-      return (
-        '<article class="video-card reveal-card">' +
-          '<div class="video-card-media" id="slot-' + v.id + '"></div>' +
-          '<div class="video-card-body">' +
-            '<h3 class="video-card-title">' + v.title + '</h3>' +
-            '<a href="katalog.html?produk=' + v.productId + '" class="video-card-link">Lihat produk &rarr;</a>' +
-          '</div>' +
-        '</article>'
-      );
-    }).join('');
-
-    LK.videos.slice(0, 6).forEach(function (v) {
-      var slot = document.getElementById('slot-' + v.id);
-      if (slot) LK.mountVideoPlayer(slot, v);
-    });
-  }
-
   document.addEventListener('DOMContentLoaded', function () {
     populateConfigData();
     initSizeFinder();
     initFavoritesCarousel();
-    initTryOnVideos();
+    if (LK.setupVideo) LK.setupVideo('video-iklan', 'video-iklan-placeholder');
     if (LK.initMotion) LK.initMotion();
   });
 })(window.LK = window.LK || {});

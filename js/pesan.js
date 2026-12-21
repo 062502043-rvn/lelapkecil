@@ -13,6 +13,12 @@
   var DRAFT_STORAGE_KEY = 'lelap_order_draft';
 
   var toastTimer = null;
+  var orderCode = (function () {
+    var d = new Date();
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+    return 'LK-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + rand;
+  })();
   var confirmClearPending = false;
   var confirmClearTimer = null;
 
@@ -58,6 +64,8 @@
 
       setVal('receiver-name', draft.name);
       setVal('receiver-city', draft.city);
+      setVal('receiver-phone', draft.phone);
+      setVal('receiver-postal', draft.postal);
       setVal('receiver-address', draft.address);
       setVal('shipping-method', draft.shipping);
       setVal('payment-method', draft.payment);
@@ -79,6 +87,8 @@
     var draft = {
       name: (document.getElementById('receiver-name') || {}).value || '',
       city: (document.getElementById('receiver-city') || {}).value || '',
+      phone: (document.getElementById('receiver-phone') || {}).value || '',
+      postal: (document.getElementById('receiver-postal') || {}).value || '',
       address: (document.getElementById('receiver-address') || {}).value || '',
       shipping: (document.getElementById('shipping-method') || {}).value || 'Reguler',
       payment: (document.getElementById('payment-method') || {}).value || 'Transfer bank',
@@ -98,6 +108,8 @@
     var formatPrice = LK.formatPrice;
     var name = ((document.getElementById('receiver-name') || {}).value || '').trim() || '-';
     var city = ((document.getElementById('receiver-city') || {}).value || '').trim() || '-';
+    var phone = ((document.getElementById('receiver-phone') || {}).value || '').trim() || '-';
+    var postal = ((document.getElementById('receiver-postal') || {}).value || '').trim() || '-';
     var address = ((document.getElementById('receiver-address') || {}).value || '').trim() || '-';
     var shipping = (document.getElementById('shipping-method') || {}).value || 'Reguler';
     var payment = (document.getElementById('payment-method') || {}).value || 'Transfer bank';
@@ -107,7 +119,7 @@
       : 'Tidak';
     var notes = ((document.getElementById('order-notes') || {}).value || '').trim() || '-';
 
-    var lines = ['Halo ' + LK.config.brand + ', saya ingin memesan:'];
+    var lines = ['Halo ' + LK.config.brand + ', saya ingin memesan:', 'Kode pesanan: ' + orderCode];
 
     if (items.length === 0) {
       lines.push('(Belum ada produk di keranjang)');
@@ -127,6 +139,8 @@
     lines.push('Data penerima:');
     lines.push('Nama: ' + name);
     lines.push('Kota/Kabupaten: ' + city);
+    lines.push('Nomor WhatsApp: ' + phone);
+    lines.push('Kode pos: ' + postal);
     lines.push('Alamat: ' + address);
     lines.push('Jasa kirim: ' + shipping);
     lines.push('Pembayaran: ' + payment);
@@ -144,6 +158,10 @@
     var cityInput = document.getElementById('receiver-city');
     var nameErrEl = document.getElementById('receiver-name-err');
     var cityErrEl = document.getElementById('receiver-city-err');
+    var phoneInput = document.getElementById('receiver-phone');
+    var phoneErrEl = document.getElementById('receiver-phone-err');
+    var postalInput = document.getElementById('receiver-postal');
+    var postalErrEl = document.getElementById('receiver-postal-err');
     var summaryBox = document.getElementById('order-error-summary');
     var summaryList = document.getElementById('order-error-list');
 
@@ -161,6 +179,18 @@
     var cityVal = (cityInput ? cityInput.value : '').trim();
     if (!cityVal) {
       errors.push({ href: '#receiver-city', message: 'Kota atau kabupaten tujuan wajib diisi.' });
+    }
+
+    var phoneVal = (phoneInput ? phoneInput.value : '').replace(/[\s\-().]/g, '');
+    var phoneOk = /^(\+62|62|0)8\d{7,12}$/.test(phoneVal);
+    if (!phoneOk) {
+      errors.push({ href: '#receiver-phone', message: 'Nomor WhatsApp penerima wajib diisi dengan nomor Indonesia yang valid.' });
+    }
+
+    var postalVal = (postalInput ? postalInput.value : '').trim();
+    var postalOk = postalVal === '' || /^\d{5}$/.test(postalVal);
+    if (!postalOk) {
+      errors.push({ href: '#receiver-postal', message: 'Kode pos harus terdiri dari 5 angka.' });
     }
 
     if (showErrors) {
@@ -187,6 +217,15 @@
           cityErrEl.hidden = true;
         }
       }
+
+      [[phoneInput, phoneErrEl, phoneOk, 'Nomor WhatsApp penerima wajib diisi dengan nomor Indonesia yang valid.'],
+       [postalInput, postalErrEl, postalOk, 'Kode pos harus terdiri dari 5 angka.']].forEach(function (f) {
+        if (f[0] && f[1]) {
+          f[0].setAttribute('aria-invalid', f[2] ? 'false' : 'true');
+          f[1].textContent = f[2] ? '' : f[3];
+          f[1].hidden = f[2];
+        }
+      });
 
       if (summaryBox && summaryList) {
         if (errors.length > 0) {

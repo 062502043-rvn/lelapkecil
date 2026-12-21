@@ -3,7 +3,7 @@
  * Central configuration holding all dynamic brand information, student details,
  * and contact channels. All UI elements read from this single source of truth.
  *
- * Owner: Replace placeholder values (whatsapp, instagram) before publishing if needed.
+ * Isi instagram dengan URL profil asli bila sudah ada. Nilai kosong menyembunyikan semua tautan Instagram.
  */
 (function (LK) {
   'use strict';
@@ -14,7 +14,8 @@
     studentName: "Rivan Soni Pratama",
     nim: "062502043",
     whatsapp: "6285181666994",
-    instagram: "https://instagram.com/",
+    instagram: "",
+    isFictional: true,
     shipFrom: "Wonogiri",
     serviceOpenHour: 8,
     serviceCloseHour: 20,

@@ -11,7 +11,7 @@
    * Render HTML markup for a single product card
    * @param {object} product
    * @param {object} [options]
-   * @param {'home'|'catalog'} [options.mode='home']
+   * @param {'home'|'catalog'|'complaint'} [options.mode='home']
    * @returns {string}
    */
   function renderProductCard(product, options) {
@@ -25,7 +25,12 @@
     }).join('');
 
     var actionsHtml = '';
-    if (mode === 'catalog') {
+    if (mode === 'complaint') {
+      actionsHtml =
+        '<div class="product-card-actions">' +
+          '<button type="button" class="btn btn-outline btn-sm btn-choose-complaint-product" data-complaint-product-id="' + product.id + '" aria-pressed="false" aria-label="Pilih ' + product.name + ' untuk komplain produk">Pilih Produk</button>' +
+        '</div>';
+    } else if (mode === 'catalog') {
       actionsHtml =
         '<div class="product-card-actions">' +
           '<button type="button" class="btn btn-outline btn-sm btn-view-detail" data-product-id="' + product.id + '" aria-label="Lihat Detail ' + product.name + '">Lihat Detail</button>' +
@@ -43,7 +48,7 @@
       '<article class="product-card" data-category="' + product.category + '" id="card-' + product.id + '">' +
         '<div class="product-card-media">' +
           '<span class="product-badge">' + (product.badge || 'Pilihan Kami') + '</span>' +
-          '<img src="' + product.image + '" alt="' + product.name + ', ' + categoryLabel + ' ' + config.brand + '" class="product-img" loading="lazy" width="360" height="300" onerror="this.onerror=null; this.src=\'' + FALLBACK_SVG + '\'; this.parentElement.classList.add(\'has-fallback\');" />' +
+          '<img src="' + product.image + '" alt="' + product.name + ', ' + categoryLabel + ' ' + config.brand + '" class="product-img" loading="lazy" width="360" height="450" onerror="this.onerror=null; this.src=\'' + FALLBACK_SVG + '\'; this.parentElement.classList.add(\'has-fallback\');" />' +
         '</div>' +
         '<div class="product-card-body">' +
           '<div class="product-meta">' +

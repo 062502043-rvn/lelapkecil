@@ -8,6 +8,60 @@
 
   var cartDrawerTriggerEl = null;
 
+  // Tampilkan tautan Instagram hanya bila config.instagram berisi URL.
+  function syncInstagramLinks() {
+    var url = String((LK.config && LK.config.instagram) || '').trim();
+    document.querySelectorAll('[data-instagram-link]').forEach(function (el) {
+      if (url) { el.href = url; el.hidden = false; } else { el.hidden = true; }
+    });
+    document.querySelectorAll('[data-instagram-wrap]').forEach(function (el) {
+      el.hidden = !url;
+    });
+  }
+  LK.syncInstagramLinks = syncInstagramLinks;
+
+  // Tampilkan disclaimer fiktif hanya bila config.isFictional bernilai true.
+  function syncFictionalNotes() {
+    var show = !!(LK.config && LK.config.isFictional);
+    document.querySelectorAll('[data-fictional-note]').forEach(function (el) {
+      el.hidden = !show;
+    });
+  }
+  LK.syncFictionalNotes = syncFictionalNotes;
+
+  // Video hanya diputar saat pengunjung menekan tombol putar.
+  // Bila poster atau berkas video belum ada, tampilkan kartu placeholder.
+  function setupVideo(videoId, placeholderId) {
+    var video = document.getElementById(videoId);
+    var placeholder = document.getElementById(placeholderId);
+    if (!video || !placeholder) return;
+    function showPlaceholder() {
+      video.hidden = true;
+      placeholder.hidden = false;
+    }
+    video.addEventListener('error', showPlaceholder);
+    var source = video.querySelector('source');
+    if (source) source.addEventListener('error', showPlaceholder);
+    var poster = video.getAttribute('poster');
+    if (poster) {
+      var probe = new Image();
+      probe.onerror = showPlaceholder;
+      probe.src = poster;
+    }
+  }
+  LK.setupVideo = setupVideo;
+
+
+  // Logo inline: bulan sabit tertidur dan awan kecil.
+  function logoSvg(size) {
+    return '<svg class="brand-logo" viewBox="0 0 64 64" width="' + size + '" height="' + size + '" aria-hidden="true" focusable="false">' +
+      '<path d="M38 6a24 24 0 1 0 16 40A27 27 0 0 1 38 6z" fill="var(--logo-moon, var(--primary))"/>' +
+      '<path d="M20 30c2.5 2 6 2 8.5 0" fill="none" stroke="var(--logo-eye, var(--bg))" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M34 48a8 8 0 0 1 1-15.8A10 10 0 0 1 54 34a7.5 7.5 0 0 1-2 14z" fill="var(--accent)" stroke="var(--primary)" stroke-width="1.5"/>' +
+      '</svg>';
+  }
+  LK.logoSvg = logoSvg;
+
   function getCurrentPage() {
     var path = window.location.pathname;
     var filename = path.split('/').pop() || 'home.html';
@@ -23,11 +77,11 @@
     var currentPage = getCurrentPage();
 
     var navItems = [
-      { label: 'Home', href: 'home.html' },
+      { label: 'Beranda', href: 'home.html' },
       { label: 'Katalog', href: 'katalog.html' },
       { label: 'Pesan', href: 'pesan.html' },
       { label: 'Panduan Ukuran', href: 'panduan-ukuran.html' },
-      { label: 'Kontak', href: 'kontak.html' },
+      { label: 'Customer Service', href: 'customer-service.html' },
       { label: 'Tentang', href: 'tentang.html' }
     ];
 
@@ -47,11 +101,14 @@
 
     var isProfileCurrent = currentPage === 'profile.html';
 
+    var skip=document.createElement('a');skip.className='skip-link';skip.href='#main-content';skip.textContent='Lewati ke isi utama';document.body.insertBefore(skip,document.body.firstChild);
+
     headerContainer.innerHTML =
+      '<div class="top-bar"><span>' + config.studentName + ' | NIM ' + config.nim + '</span></div>' +
       '<header class="site-header" id="main-header">' +
         '<div class="header-inner container">' +
-          '<a href="home.html" class="brand" aria-label="' + config.brand + ' - Halaman Utama">' +
-            '<img src="../assets/logo/logo.svg" alt="Logo ' + config.brand + '" class="brand-logo" width="40" height="40" />' +
+          '<a href="home.html" class="brand" aria-label="Lelap Kecil, ke beranda">' +
+            logoSvg(40) +
             '<span class="brand-text">' +
               '<span class="brand-title">' + config.brand + '</span>' +
               '<span class="brand-tagline">' + config.tagline + '</span>' +
@@ -72,7 +129,7 @@
             '<a href="pesan.html" class="btn btn-primary header-cta">' +
               '<span>Pesan Sekarang</span>' +
             '</a>' +
-            '<a href="profile.html" class="header-profile' + (isProfileCurrent ? ' is-active' : '') + '" aria-label="Profil Pengguna"' + (isProfileCurrent ? ' aria-current="page"' : '') + '>' +
+            '<a href="profile.html" class="header-profile' + (isProfileCurrent ? ' is-active' : '') + '" aria-label="Profil Pembuat"' + (isProfileCurrent ? ' aria-current="page"' : '') + '>' +
               '<svg class="profile-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
                 '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>' +
                 '<circle cx="12" cy="7" r="4"></circle>' +
@@ -91,7 +148,7 @@
         '<div class="mobile-nav-panel" role="dialog" aria-modal="true" aria-label="Menu Navigasi Mobile">' +
           '<div class="mobile-nav-header">' +
             '<div class="brand">' +
-              '<img src="../assets/logo/logo.svg" alt="" class="brand-logo" width="32" height="32" />' +
+              logoSvg(32) +
               '<span class="brand-text">' +
                 '<span class="brand-title">' + config.brand + '</span>' +
                 '<span class="brand-tagline">' + config.tagline + '</span>' +
@@ -101,7 +158,7 @@
           '</div>' +
           '<nav class="mobile-nav-links" aria-label="Navigasi Menu Mobile">' +
             mobileNavLinksHtml +
-            '<a href="profile.html" class="mobile-link' + (isProfileCurrent ? ' is-active' : '') + '"' + (isProfileCurrent ? ' aria-current="page"' : '') + '>Profil Pengguna</a>' +
+            '<a href="profile.html" class="mobile-link' + (isProfileCurrent ? ' is-active' : '') + '"' + (isProfileCurrent ? ' aria-current="page"' : '') + '>Profil Pembuat</a>' +
           '</nav>' +
           '<div class="mobile-nav-footer">' +
             '<a href="pesan.html" class="btn btn-primary btn-block">' +
@@ -375,13 +432,13 @@
         '<div class="container footer-content">' +
           '<div class="footer-grid">' +
             '<div class="footer-col footer-col-brand">' +
-              '<div class="footer-brand">' +
-                '<img src="../assets/logo/logo.svg" alt="Logo ' + config.brand + '" width="36" height="36" />' +
+              '<a href="home.html" class="footer-brand" aria-label="Lelap Kecil, ke beranda">' +
+                logoSvg(40) +
                 '<div class="footer-brand-text">' +
                   '<span class="footer-title">' + config.brand + '</span>' +
                   '<span class="footer-tagline">' + config.tagline + '</span>' +
                 '</div>' +
-              '</div>' +
+              '</a>' +
               '<p class="footer-desc">' +
                 'Pakaian bayi baru lahir berbahan katun dengan panduan ukuran berdasarkan usia dan panjang badan, serta pilihan paket kado siap kirim.' +
               '</p>' +
@@ -393,9 +450,11 @@
                 '<li><a href="katalog.html">Katalog Produk</a></li>' +
                 '<li><a href="pesan.html">Cara Pesan</a></li>' +
                 '<li><a href="panduan-ukuran.html">Panduan Ukuran</a></li>' +
-                '<li><a href="kontak.html">Kontak &amp; Lokasi</a></li>' +
+                '<li><a href="customer-service.html">Customer Service</a></li>' +
                 '<li><a href="tentang.html">Tentang Kami</a></li>' +
-                '<li><a href="profile.html">Profil Pengguna</a></li>' +
+                '<li><a href="profile.html">Profil Pembuat</a></li>' +
+                '<li><a href="privasi.html">Kebijakan Privasi</a></li>' +
+                '<li><a href="syarat.html">Syarat dan Ketentuan</a></li>' +
               '</ul>' +
             '</div>' +
             '<div class="footer-col">' +
@@ -412,14 +471,17 @@
               '</ul>' +
               '<div class="footer-socials">' +
                 '<a href="https://wa.me/' + config.whatsapp + '?text=Halo%20' + encodeURIComponent(config.brand) + '%2C%20saya%20ingin%20bertanya%20tentang%20produk." target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light">WhatsApp</a>' +
-                '<a href="' + config.instagram + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light">Instagram</a>' +
+                '<a href="' + (String(config.instagram || '').trim() || '#') + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light" data-instagram-link' + (String(config.instagram || '').trim() ? '' : ' hidden') + '>Instagram</a>' +
               '</div>' +
             '</div>' +
           '</div>' +
           '<div class="footer-bottom">' +
             '<p class="footer-credits">' +
-              config.studentName + ' &copy; 2026 ' + config.brand + ' | ' + config.nim + ' | Web Development Project 2026 | Perusahaan fiktif untuk tugas kuliah.' +
+              '&copy; 2026 ' + config.studentName + ' | NIM ' + config.nim + ' | ' + config.brand + ' | Digital Business Capstone Project 2026 | All Rights Reserved' +
             '</p>' +
+            (config.isFictional
+              ? '<p class="footer-fictional-note" data-fictional-note>Perusahaan dan produk bersifat fiktif untuk keperluan tugas kuliah. Harga dan kebijakan yang tampil adalah konten contoh.</p>'
+              : '') +
             '<p class="footer-license-note">' +
               'Foto ilustrasi dari situs foto bebas lisensi: Unsplash (lihat <a href="../assets/CREDITS.md" target="_blank">CREDITS.md</a>).' +
             '</p>' +
@@ -432,9 +494,13 @@
     document.addEventListener('DOMContentLoaded', function () {
       renderHeader();
       renderFooter();
+      syncInstagramLinks();
+      syncFictionalNotes();
     });
   } else {
     renderHeader();
     renderFooter();
+    syncInstagramLinks();
+    syncFictionalNotes();
   }
 })(window.LK = window.LK || {});

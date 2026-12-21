@@ -234,20 +234,8 @@
       );
     }).join('');
 
-    var videoWrap = document.getElementById('dialog-video-wrap');
-    var videoSlot = document.getElementById('dialog-video-slot');
-    if (videoWrap && videoSlot) {
-      var videoItem = LK.getVideoForProduct ? LK.getVideoForProduct(product.id) : null;
-      if (videoItem && LK.mountVideoPlayer) {
-        videoWrap.hidden = false;
-        LK.mountVideoPlayer(videoSlot, videoItem);
-      } else {
-        videoWrap.hidden = true;
-        videoSlot.innerHTML = '';
-      }
-    }
-
     updateDialogVariants();
+    try { var u = new URL(window.location.href); u.searchParams.set('produk', product.id); history.replaceState(null, '', u.pathname + u.search); } catch (e) {}
 
     if (typeof dialog.showModal === 'function') {
       dialog.showModal();
@@ -352,6 +340,7 @@
       });
 
       dialog.addEventListener('close', function () {
+        try { var u2 = new URL(window.location.href); u2.searchParams.delete('produk'); history.replaceState(null, '', u2.pathname + u2.search); } catch (e) {}
         if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
           lastTriggerEl.focus();
         }
@@ -362,40 +351,14 @@
         var sizeBtn = e.target.closest('[data-size]');
         if (sizeBtn) {
           selectedSize = sizeBtn.dataset.size;
-          var videoWrap = document.getElementById('dialog-video-wrap');
-    var videoSlot = document.getElementById('dialog-video-slot');
-    if (videoWrap && videoSlot) {
-      var videoItem = LK.getVideoForProduct ? LK.getVideoForProduct(product.id) : null;
-      if (videoItem && LK.mountVideoPlayer) {
-        videoWrap.hidden = false;
-        LK.mountVideoPlayer(videoSlot, videoItem);
-      } else {
-        videoWrap.hidden = true;
-        videoSlot.innerHTML = '';
-      }
-    }
-
-    updateDialogVariants();
+          updateDialogVariants();
           return;
         }
 
         var colorBtn = e.target.closest('[data-color-index]');
         if (colorBtn) {
           selectedColorIndex = Number(colorBtn.dataset.colorIndex);
-          var videoWrap = document.getElementById('dialog-video-wrap');
-    var videoSlot = document.getElementById('dialog-video-slot');
-    if (videoWrap && videoSlot) {
-      var videoItem = LK.getVideoForProduct ? LK.getVideoForProduct(product.id) : null;
-      if (videoItem && LK.mountVideoPlayer) {
-        videoWrap.hidden = false;
-        LK.mountVideoPlayer(videoSlot, videoItem);
-      } else {
-        videoWrap.hidden = true;
-        videoSlot.innerHTML = '';
-      }
-    }
-
-    updateDialogVariants();
+          updateDialogVariants();
         }
       });
 
@@ -404,21 +367,8 @@
         minusBtn.addEventListener('click', function () {
           if (selectedQty > 1) {
             selectedQty -= 1;
-            var videoWrap = document.getElementById('dialog-video-wrap');
-    var videoSlot = document.getElementById('dialog-video-slot');
-    if (videoWrap && videoSlot) {
-      var videoItem = LK.getVideoForProduct ? LK.getVideoForProduct(product.id) : null;
-      if (videoItem && LK.mountVideoPlayer) {
-        videoWrap.hidden = false;
-        LK.mountVideoPlayer(videoSlot, videoItem);
-      } else {
-        videoWrap.hidden = true;
-        videoSlot.innerHTML = '';
-      }
-    }
-
-    updateDialogVariants();
           }
+          updateDialogVariants();
         });
       }
 
@@ -427,20 +377,20 @@
         plusBtn.addEventListener('click', function () {
           if (selectedQty < 20) {
             selectedQty += 1;
-            var videoWrap = document.getElementById('dialog-video-wrap');
-    var videoSlot = document.getElementById('dialog-video-slot');
-    if (videoWrap && videoSlot) {
-      var videoItem = LK.getVideoForProduct ? LK.getVideoForProduct(product.id) : null;
-      if (videoItem && LK.mountVideoPlayer) {
-        videoWrap.hidden = false;
-        LK.mountVideoPlayer(videoSlot, videoItem);
-      } else {
-        videoWrap.hidden = true;
-        videoSlot.innerHTML = '';
+          }
+          updateDialogVariants();
+        });
       }
-    }
 
-    updateDialogVariants();
+      var copyBtn = document.getElementById('dialog-copy-link-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var url = window.location.href;
+          var done = function () { copyBtn.textContent = 'Tautan Tersalin'; setTimeout(function () { copyBtn.textContent = 'Salin Tautan Produk'; }, 2000); };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(function () { window.prompt('Salin tautan produk ini:', url); });
+          } else {
+            window.prompt('Salin tautan produk ini:', url);
           }
         });
       }

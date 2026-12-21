@@ -60,6 +60,7 @@
     linkEl.href = 'katalog.html?ukuran=' + result.code;
     linkEl.textContent = 'Lihat Produk Ukuran ' + result.code;
     resultEl.hidden = false;
+    labelEl.classList.remove('size-highlight'); void labelEl.offsetWidth; labelEl.classList.add('size-highlight');
     resetBtn.style.display = '';
   }
 

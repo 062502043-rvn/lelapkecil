@@ -4,9 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#406e4d" />
-  <title>Tentang Lelap Kecil | Usaha Kecil, Fokus Sempit</title>
-  <meta name="description" content="Kisah di balik Lelap Kecil: toko online pakaian newborn dan kado lahiran yang berfokus pada kemudahan dan kenyamanan." />
-  <link rel="icon" type="image/svg+xml" href="../assets/logo/logo.svg" />
+  <title>Tentang Lelap Kecil | Usaha Pakaian Bayi dan Kado Lahiran</title>
+  <meta name="description" content="Tentang usaha Lelap Kecil: tempat produksi dan pengemasan, rentang usia dan ukuran pakaian bayi, serta ringkasan bisnis." />
+  <link rel="canonical" href="https://lelap-kecil.vercel.app/pages/tentang.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="Lelap Kecil" />
+  <meta property="og:title" content="Tentang Lelap Kecil | Usaha Pakaian Bayi dan Kado Lahiran" />
+  <meta property="og:description" content="Tentang usaha Lelap Kecil: tempat produksi dan pengemasan, rentang usia dan ukuran pakaian bayi, serta ringkasan bisnis." />
+  <meta property="og:url" content="https://lelap-kecil.vercel.app/pages/tentang.html" />
+  <meta property="og:image" content="https://lelap-kecil.vercel.app/assets/hero/hero.jpg" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap" />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/pages.css" />
 </head>
@@ -14,8 +26,14 @@
 
   <!-- Shared Header (injected by layout.js) -->
   <div id="site-header"></div>
+  <noscript>
+    <nav aria-label="Navigasi utama" style="padding:16px;text-align:center;background:#eef6ea">
+      <a href="home.html">Beranda</a> · <a href="katalog.html">Katalog</a> · <a href="pesan.html">Pesan</a> · <a href="panduan-ukuran.html">Panduan Ukuran</a> · <a href="customer-service.html">Customer Service</a> · <a href="tentang.html">Tentang</a>
+      <p>Aktifkan JavaScript untuk memakai keranjang dan formulir pemesanan.</p>
+    </nav>
+  </noscript>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
 
     <!-- Page Banner -->
     <section class="page-banner" aria-label="Judul halaman">
@@ -26,130 +44,126 @@
           <span aria-current="page">Tentang</span>
         </nav>
         <span class="page-eyebrow">TENTANG</span>
-        <h1 class="page-title">Usaha kecil dengan fokus yang sempit.</h1>
-        <p class="page-intro">Lelap Kecil tidak mencoba menjual segalanya. Kami fokus pada pakaian newborn dan kado lahiran yang mudah dipilih, mudah dipesan.</p>
+        <h1 class="page-title">Usaha kecil pakaian bayi dan kado lahiran.</h1>
+        <p class="page-intro">Lelap Kecil menjual pakaian bayi baru lahir, aksesori, dan paket kado lahiran secara online. Katalognya kecil dan dikurasi agar mudah dipilih, dengan panduan ukuran berdasarkan usia dan panjang badan.</p>
       </div>
     </section>
 
-    <!-- Story Section -->
-    <section class="inner-section" aria-labelledby="story-heading">
+    <!-- Tempat Produksi dan Pengemasan -->
+    <section class="inner-section" aria-labelledby="produksi-heading">
       <div class="container">
-        <div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: start;">
-          <div>
-            <h2 class="section-heading" id="story-heading">Dari mana Lelap Kecil bermula</h2>
-            <div style="max-width: 680px; display: flex; flex-direction: column; gap: 16px; color: var(--color-muted); line-height: 1.7; font-size: 0.98rem;">
-              <p>Lelap Kecil dimulai dengan satu pertanyaan sederhana: mengapa memilih pakaian bayi sering terasa membingungkan? Ukuran yang berbeda-beda, deskripsi yang terlalu teknis, dan pilihan yang terlalu banyak membuat keputusan kecil terasa berat.</p>
-              <p>Kami memutuskan untuk menyederhanakan. Katalog kecil dengan pilihan yang sudah diseleksi, panduan ukuran berbasis panjang badan bukan hanya usia, dan paket kado yang siap kirim tanpa perlu dibungkus ulang.</p>
-              <p>Ini adalah langkah awal. Belum ada riwayat penjualan panjang, belum ada ulasan massal. Kami membangun kepercayaan secara bertahap, satu pesanan dalam satu waktu.</p>
+        <h2 class="section-heading" id="produksi-heading">Tempat Produksi dan Pengemasan</h2>
+        <p class="section-lead">Video berikut menunjukkan tempat dan cara pakaian bayi disiapkan sebelum dikirim.</p>
+
+        <div class="tentang-split">
+          <figure class="video-figure tentang-video">
+            <div class="video-frame">
+              <video id="video-produksi" controls preload="none" playsinline poster="../assets/videos/produksi.jpg">
+                <source src="../assets/videos/produksi.mp4" type="video/mp4" />
+                Peramban Anda tidak mendukung pemutaran video.
+              </video>
+              <div class="video-placeholder" id="video-produksi-placeholder" hidden role="img" aria-label="Video tempat produksi dan pengemasan akan segera ditambahkan">
+                <span class="video-placeholder-icon" aria-hidden="true">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                </span>
+                <span class="video-placeholder-title">Video tempat produksi dan pengemasan akan segera ditambahkan</span>
+              </div>
             </div>
-          </div>
-          <div>
-            <img
-              src="../assets/sections/kemasan.jpg"
-              alt="Kemasan kado Lelap Kecil"
-              style="width: 100%; border-radius: var(--radius-card); object-fit: cover; max-height: 320px;"
-              loading="lazy"
-            />
+            <figcaption class="video-caption">Tekan tombol putar untuk menonton video tempat produksi dan pengemasan.</figcaption>
+          </figure>
+
+          <div class="tentang-text">
+            <p>Pakaian untuk bayi perlu ditangani dengan bersih dan hati-hati. Proses yang direncanakan di toko ini sederhana: tangan dan permukaan kerja dibersihkan sebelum menyentuh pakaian, pakaian diperiksa dan dipilah menurut ukuran dan warna, lalu dilipat dan dikemas rapi agar tidak kusut dan tidak tercampur dengan pesanan lain.</p>
+            <p>Paket kado disusun di dalam kotak atau keranjang, ditambah kartu ucapan bila diminta, lalu ditutup dan diberi label alamat sebelum diserahkan ke jasa kirim. Cara ini adalah proses yang direncanakan untuk usaha ini, bukan klaim sertifikasi atau fasilitas tertentu.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Principles Cards -->
-    <section class="inner-section inner-section--alt" aria-labelledby="principles-heading">
+    <!-- Cocok untuk Usia -->
+    <section class="inner-section inner-section--alt" aria-labelledby="usia-heading">
       <div class="container">
-        <h2 class="section-heading" id="principles-heading">Cara kami memilih produk</h2>
-        <p class="section-lead">Tiga prinsip yang menjadi dasar setiap keputusan kurasi produk Lelap Kecil.</p>
+        <h2 class="section-heading" id="usia-heading">Cocok untuk Usia</h2>
+        <p class="section-lead">Pakaian Lelap Kecil dibuat untuk bayi baru lahir sampai usia 12 bulan. Gunakan rentang usia dan panjang badan berikut untuk memilih ukuran.</p>
 
-        <div class="cards-grid-3">
-          <div class="surface-card">
-            <span class="step-badge" aria-hidden="true">1</span>
-            <h3 style="font-size: 1.08rem; margin-bottom: 8px;">Ukuran yang jelas</h3>
-            <p style="font-size: 0.92rem; color: var(--color-muted); line-height: 1.6;">Panduan ukuran berdasarkan panjang badan, bukan hanya usia. Karena setiap bayi tumbuh dengan laju berbeda.</p>
-          </div>
-          <div class="surface-card">
-            <span class="step-badge" aria-hidden="true">2</span>
-            <h3 style="font-size: 1.08rem; margin-bottom: 8px;">Katalog yang kecil</h3>
-            <p style="font-size: 0.92rem; color: var(--color-muted); line-height: 1.6;">Hanya produk esensial yang sudah diseleksi. Lebih mudah dipilih, lebih sedikit keraguan saat berbelanja.</p>
-          </div>
-          <div class="surface-card">
-            <span class="step-badge" aria-hidden="true">3</span>
-            <h3 style="font-size: 1.08rem; margin-bottom: 8px;">Kemasan kado siap kirim</h3>
-            <p style="font-size: 0.92rem; color: var(--color-muted); line-height: 1.6;">Paket kado dikirim langsung ke penerima tanpa perlu dibungkus ulang. Praktis untuk pemberi kado jarak jauh.</p>
+        <div class="tentang-split">
+          <figure class="ibu-bayi-figure">
+            <img loading="lazy" decoding="async" id="ibu-bayi-foto" data-src="../assets/sections/ibu-bayi.jpg" alt="Ibu menggendong bayi" hidden />
+            <svg id="ibu-bayi-ilustrasi" viewBox="0 0 320 260" role="img" aria-label="Ilustrasi ibu menggendong bayi" class="ibu-bayi-svg">
+              <rect x="0" y="0" width="320" height="260" rx="18" fill="#dcecd7"></rect>
+              <circle cx="70" cy="52" r="20" fill="#fff1b8"></circle>
+              <circle cx="262" cy="44" r="13" fill="#ffffff" opacity="0.8"></circle>
+              <circle cx="286" cy="66" r="9" fill="#ffffff" opacity="0.8"></circle>
+              <!-- Ibu -->
+              <circle cx="150" cy="66" r="26" fill="#f2c9a4"></circle>
+              <path d="M124 62c2-24 50-26 52 0 1 14-6 20-10 30l-32 0c-4-10-11-16-10-30z" fill="#31563c"></path>
+              <path d="M118 96c10-8 54-8 64 0l14 118c1 10-7 16-16 16l-60 0c-9 0-17-6-16-16z" fill="#406e4d"></path>
+              <!-- Lengan menggendong -->
+              <path d="M122 118c18 26 46 36 74 30 8-2 12 8 5 13-34 14-72 2-92-28-5-8 7-19 13-15z" fill="#31563c"></path>
+              <!-- Bayi -->
+              <circle cx="196" cy="112" r="19" fill="#f7d7b5"></circle>
+              <path d="M178 108c3-13 33-13 36 0l2 8-40 0z" fill="#ffd8c2"></path>
+              <path d="M172 130c8-7 40-7 48 0l8 34c2 9-5 15-14 15l-36 0c-9 0-16-6-14-15z" fill="#fff0e6"></path>
+              <circle cx="190" cy="112" r="2.4" fill="#1f3324"></circle>
+              <circle cx="204" cy="112" r="2.4" fill="#1f3324"></circle>
+              <path d="M191 121c4 3 9 3 13 0" stroke="#1f3324" stroke-width="2" fill="none" stroke-linecap="round"></path>
+              <circle cx="150" cy="70" r="2.6" fill="#1f3324"></circle>
+              <path d="M142 80c5 4 12 4 17 0" stroke="#1f3324" stroke-width="2" fill="none" stroke-linecap="round"></path>
+            </svg>
+            <figcaption class="video-caption" id="ibu-bayi-caption">Ilustrasi ibu menggendong bayi.</figcaption>
+          </figure>
+
+          <div class="age-cards" id="age-cards">
+            <!-- Diisi dari js/size-data.js oleh tentang.js -->
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Business Summary (computed from products.js) -->
+    <!-- Ringkasan Bisnis -->
     <section class="inner-section" aria-labelledby="ringkasan-heading">
       <div class="container">
         <h2 class="section-heading" id="ringkasan-heading">Ringkasan Bisnis</h2>
-        <p class="section-lead">Gambaran umum Lelap Kecil sebagai toko online pakaian bayi.</p>
+        <p class="section-lead">Gambaran umum Lelap Kecil sebagai toko online pakaian bayi. Harga dan kebijakan yang tampil adalah konten contoh.</p>
 
         <div class="cards-grid-2" id="ringkasan-grid">
-          <!-- Filled by tentang.js -->
           <div class="surface-card">
             <span class="meta-list-label" style="display:block; margin-bottom: 6px;">Target Pasar</span>
             <p style="font-size: 0.95rem; color: var(--color-ink); line-height: 1.6;">Orang tua baru, kerabat pemberi kado lahiran, dan pembeli hampers bayi.</p>
           </div>
           <div class="surface-card" id="ringkasan-harga">
             <span class="meta-list-label" style="display:block; margin-bottom: 6px;">Kisaran Harga</span>
-            <!-- Filled by tentang.js -->
             <p style="font-size: 0.88rem; color: var(--color-muted);">Memuat...</p>
           </div>
           <div class="surface-card" id="ringkasan-produk">
             <span class="meta-list-label" style="display:block; margin-bottom: 6px;">Produk dan Layanan</span>
-            <!-- Filled by tentang.js -->
             <p style="font-size: 0.88rem; color: var(--color-muted);">Memuat...</p>
           </div>
           <div class="surface-card" id="ringkasan-kanal">
             <span class="meta-list-label" style="display:block; margin-bottom: 6px;">Kanal Penjualan</span>
-            <!-- Filled by tentang.js -->
             <p style="font-size: 0.88rem; color: var(--color-muted);">Memuat...</p>
-          </div>
-          <div class="surface-card">
-            <span class="meta-list-label" style="display:block; margin-bottom: 6px;">Pembayaran</span>
-            <!-- SAMPLE POLICY: Transfer bank, digital wallet, QRIS -->
-            <p style="font-size: 0.95rem; color: var(--color-ink);">Transfer bank, dompet digital, QRIS</p>
-            <p style="font-size: 0.8rem; color: var(--color-muted); margin-top: 4px; font-style: italic;">Metode pembayaran contoh untuk proyek akademik.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Future Plans -->
-    <section class="inner-section inner-section--alt" aria-labelledby="rencana-heading">
+    <!-- Tentang Proyek Capstone -->
+    <section class="inner-section inner-section--alt" aria-labelledby="capstone-heading">
       <div class="container">
-        <h2 class="section-heading" id="rencana-heading">Rencana ke depan</h2>
-        <p class="section-lead">Langkah-langkah yang ingin kami capai secara bertahap, tanpa janji waktu yang pasti.</p>
-
-        <div style="max-width: 640px;">
-          <ul style="display: flex; flex-direction: column; gap: 14px; padding: 0; list-style: none;">
-            <li class="surface-card" style="display: flex; gap: 14px; align-items: flex-start;">
-              <span style="color: var(--color-primary); font-size: 1.3rem; flex-shrink: 0; line-height: 1.4;" aria-hidden="true">◆</span>
-              <span style="font-size: 0.95rem; color: var(--color-ink); line-height: 1.6;">Kumpulkan ulasan pembeli secara bertahap setelah pesanan pertama.</span>
-            </li>
-            <li class="surface-card" style="display: flex; gap: 14px; align-items: flex-start;">
-              <span style="color: var(--color-primary); font-size: 1.3rem; flex-shrink: 0; line-height: 1.4;" aria-hidden="true">◆</span>
-              <span style="font-size: 0.95rem; color: var(--color-ink); line-height: 1.6;">Ganti foto ilustrasi dengan foto produk sendiri saat sesi foto siap dilakukan.</span>
-            </li>
-            <li class="surface-card" style="display: flex; gap: 14px; align-items: flex-start;">
-              <span style="color: var(--color-primary); font-size: 1.3rem; flex-shrink: 0; line-height: 1.4;" aria-hidden="true">◆</span>
-              <span style="font-size: 0.95rem; color: var(--color-ink); line-height: 1.6;">Tambah produk pilihan secara bertahap sesuai ketersediaan stok.</span>
-            </li>
-          </ul>
+        <div style="max-width: 720px;">
+          <h2 class="section-heading" id="capstone-heading">Tentang Proyek Capstone</h2>
+          <p id="capstone-text" style="font-size: 0.97rem; color: var(--color-muted); line-height: 1.7;"></p>
         </div>
       </div>
     </section>
 
     <!-- Disclaimer -->
-    <section class="inner-section" aria-labelledby="disclaimer-heading">
+    <section class="inner-section" aria-labelledby="disclaimer-heading" data-fictional-note hidden>
       <div class="container">
         <div class="surface-card" style="max-width: 680px; border-left: 4px solid var(--color-peach);">
           <h2 style="font-size: 1.1rem; margin-bottom: 10px;" id="disclaimer-heading">Catatan Penting</h2>
           <p style="font-size: 0.94rem; color: var(--color-muted); line-height: 1.65; margin-bottom: 12px;">
-            Lelap Kecil adalah perusahaan fiktif yang dibuat sebagai proyek tugas kuliah Web Development. Produk, harga, dan kebijakan bisnis bersifat ilustratif dan tidak mencerminkan transaksi nyata.
+            Lelap Kecil adalah perusahaan fiktif yang dibuat sebagai proyek tugas kuliah. Produk, harga, dan kebijakan bisnis bersifat contoh dan tidak mencerminkan transaksi nyata.
           </p>
           <a href="../assets/CREDITS.md" target="_blank" rel="noopener noreferrer" style="font-size: 0.88rem; color: var(--color-primary); text-decoration: underline;">
             Lihat kredit foto dan sumber gambar (CREDITS.md)

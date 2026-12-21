@@ -1,7 +1,7 @@
 /**
  * Tentang Page Controller for Lelap Kecil
- * Computes price ranges and product counts from LK.products,
- * populates the Ringkasan Bisnis section dynamically.
+ * Menghitung kisaran harga dan jumlah produk dari LK.products, mengisi
+ * ringkasan bisnis, kartu usia dari LK.sizeTable, dan teks proyek capstone.
  */
 (function (LK) {
   'use strict';
@@ -61,15 +61,67 @@
           '<li>' +
             '<a href="https://wa.me/' + String(config.whatsapp || '').replace(/\D/g, '') + '" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary); text-decoration: underline; font-size: 0.93rem;">WhatsApp</a>' +
           '</li>' +
-          '<li>' +
-            '<a href="' + (config.instagram || 'https://instagram.com/') + '" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary); text-decoration: underline; font-size: 0.93rem;">Instagram</a>' +
-          '</li>' +
+          (String(config.instagram || '').trim()
+            ? '<li><a href="' + config.instagram + '" target="_blank" rel="noopener noreferrer" data-instagram-link style="color: var(--color-primary); text-decoration: underline; font-size: 0.93rem;">Instagram</a></li>'
+            : '') +
         '</ul>';
     }
   }
 
+
+  function renderAgeCards() {
+    var wrap = document.getElementById('age-cards');
+    if (!wrap || !Array.isArray(LK.sizeTable)) return;
+    wrap.innerHTML = LK.sizeTable.map(function (s) {
+      return (
+        '<div class="surface-card age-card">' +
+          '<span class="step-badge" aria-hidden="true">' + s.code + '</span>' +
+          '<h3 style="font-size: 1.05rem; margin-bottom: 6px;">' + s.label + '</h3>' +
+          '<p style="font-size: 0.95rem; color: var(--color-ink); font-weight: 600;">Usia ' + s.ageLabel + '</p>' +
+          '<p style="font-size: 0.9rem; color: var(--color-muted); line-height: 1.6;">Panjang badan ' + s.heightRange + '. ' + s.description + '</p>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  function renderCapstone() {
+    var el = document.getElementById('capstone-text');
+    if (!el) return;
+    var c = LK.config;
+    el.textContent =
+      'Proyek capstone ini membangun situs e-commerce dari awal menggunakan HTML, CSS, dan JavaScript. ' +
+      'Situs diterbitkan dan dapat diakses secara online sehingga dapat dibuka dari mana saja. ' +
+      'Proyek ini dibuat untuk mata kuliah ' + c.course + ' pada program studi ' + c.program + ', ' + c.university + '. ' +
+      'Dosen pengampu mata kuliah ini adalah ' + c.lecturer;
+  }
+
+  function setupIbuBayi() {
+    var foto = document.getElementById('ibu-bayi-foto');
+    var ilustrasi = document.getElementById('ibu-bayi-ilustrasi');
+    var caption = document.getElementById('ibu-bayi-caption');
+    if (!foto || !ilustrasi) return;
+    var probe = new Image();
+    probe.onload = function () {
+      foto.src = probe.src;
+      foto.hidden = false;
+      ilustrasi.hidden = true;
+      if (caption) caption.textContent = 'Ibu menggendong bayi.';
+    };
+    probe.onerror = function () {
+      foto.hidden = true;
+      ilustrasi.hidden = false;
+    };
+    probe.src = foto.getAttribute('data-src');
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     renderRingkasan();
+    renderAgeCards();
+    renderCapstone();
+    setupIbuBayi();
+    if (LK.setupVideo) LK.setupVideo('video-produksi', 'video-produksi-placeholder');
+    if (LK.syncInstagramLinks) LK.syncInstagramLinks();
+    if (LK.syncFictionalNotes) LK.syncFictionalNotes();
     if (LK.initMotion) LK.initMotion();
   });
 })(window.LK = window.LK || {});

@@ -1,0 +1,13 @@
+{
+  "name": "Lelap Kecil",
+  "short_name": "Lelap Kecil",
+  "description": "Pakaian newborn dan paket kado kelahiran siap kirim.",
+  "lang": "id",
+  "start_url": "pages/home.html",
+  "display": "standalone",
+  "background_color": "#eef6ea",
+  "theme_color": "#406e4d",
+  "icons": [
+    { "src": "assets/logo/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

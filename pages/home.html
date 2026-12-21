@@ -7,8 +7,21 @@
   <title>Lelap Kecil | Pakaian Pertama yang Lembut untuk Si Kecil</title>
   <meta name="description" content="Pakaian newborn pilihan berbahan katun dengan panduan ukuran berdasarkan usia dan tinggi badan serta pilihan paket kado siap kirim." />
   
-  <link rel="icon" type="image/svg+xml" href="../assets/logo/logo.svg" />
+  <link rel="canonical" href="https://lelap-kecil.vercel.app/pages/home.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="Lelap Kecil" />
+  <meta property="og:title" content="Lelap Kecil | Pakaian Pertama yang Lembut untuk Si Kecil" />
+  <meta property="og:description" content="Pakaian newborn pilihan berbahan katun dengan panduan ukuran berdasarkan usia dan tinggi badan serta pilihan paket kado siap kirim." />
+  <meta property="og:url" content="https://lelap-kecil.vercel.app/pages/home.html" />
+  <meta property="og:image" content="https://lelap-kecil.vercel.app/assets/hero/hero.jpg" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/favicon.svg" />
   
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap" />
+
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/home.css" />
@@ -17,8 +30,14 @@
 
   <!-- Shared Header Injected by layout.js -->
   <div id="site-header"></div>
+  <noscript>
+    <nav aria-label="Navigasi utama" style="padding:16px;text-align:center;background:#eef6ea">
+      <a href="home.html">Beranda</a> · <a href="katalog.html">Katalog</a> · <a href="pesan.html">Pesan</a> · <a href="panduan-ukuran.html">Panduan Ukuran</a> · <a href="customer-service.html">Customer Service</a> · <a href="tentang.html">Tentang</a>
+      <p>Aktifkan JavaScript untuk memakai keranjang dan formulir pemesanan.</p>
+    </nav>
+  </noscript>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     
     <!-- 1. Hero Section (Bright Child-Friendly Pastel Green) -->
     <section class="hero" aria-labelledby="hero-title">
@@ -69,9 +88,6 @@
             </div>
             <p class="hero-card-hours-title">Jam Operasional Layanan:</p>
             <p class="hero-card-hours-val" id="chat-service-hours">Senin sampai Minggu, 08.00 sampai 20.00 WIB</p>
-            <a href="#" id="chat-card-btn" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
-              Konsultasi Ukuran via Chat
-            </a>
           </div>
         </div>
       </div>
@@ -211,18 +227,30 @@
       </div>
     </section>
 
-    <!-- 3b. Try-On Videos Section -->
-    <section class="section videos-section reveal-section" id="video-tryon-section" aria-labelledby="videos-title">
+    <!-- 3b. Video Iklan Produk -->
+    <section class="section videos-section reveal-section" id="video-iklan-section" aria-labelledby="videos-title">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-eyebrow">VIDEO TRY-ON</span>
-          <h2 class="section-title" id="videos-title">Lihat Cara Pakainya</h2>
-          <p class="section-desc">Cuplikan singkat cara pemakaian pakaian newborn dan isi paket kado.</p>
+          <span class="section-eyebrow">VIDEO IKLAN</span>
+          <h2 class="section-title" id="videos-title">Lihat Produk Pilihan Kami</h2>
+          <p class="section-desc">Video ini menampilkan produk pilihan kami. Tekan tombol putar untuk menonton.</p>
         </div>
 
-        <div class="video-tryon-grid" id="video-tryon-grid">
-          <!-- Rendered by js/home.js -->
-        </div>
+        <figure class="video-figure reveal-card">
+          <div class="video-frame">
+            <video id="video-iklan" controls preload="none" playsinline poster="../assets/videos/iklan-produk.jpg">
+              <source src="../assets/videos/iklan-produk.mp4" type="video/mp4" />
+              Peramban Anda tidak mendukung pemutaran video.
+            </video>
+            <div class="video-placeholder" id="video-iklan-placeholder" hidden role="img" aria-label="Video iklan produk akan segera ditambahkan">
+              <span class="video-placeholder-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              </span>
+              <span class="video-placeholder-title">Video iklan produk akan segera ditambahkan</span>
+            </div>
+          </div>
+          <figcaption class="video-caption">Video iklan menampilkan produk pilihan Lelap Kecil untuk bayi baru lahir dan paket kado lahiran.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -383,49 +411,24 @@
       </div>
     </section>
 
-    <!-- 7. Contact Block & Location / Service Info -->
+    <!-- 7. Blok Kontak: tombol saja -->
     <section class="section contact-section reveal-section" aria-labelledby="contact-heading">
       <div class="container">
-        <div class="contact-grid">
-          <div>
-            <span class="section-eyebrow">HUBUNGI KAMI</span>
-            <h2 class="section-title" id="contact-heading">Tanya dulu, pesan kemudian.</h2>
-            <p class="section-desc">
-              Kami siap membantu menjawab pertanyaan seputar bahan, kesesuaian ukuran bayi, perkiraan ongkos kirim, hingga isi kartu ucapan.
-            </p>
-
-            <div class="contact-info-cards">
-              <div class="contact-detail-card reveal-card">
-                <span class="contact-card-label">Jam Layanan Chat:</span>
-                <p class="contact-card-val" id="contact-hours-val">Senin sampai Minggu, 08.00 sampai 20.00 WIB</p>
-              </div>
-
-              <div class="contact-detail-card reveal-card">
-                <span class="contact-card-label">Pengiriman Dari:</span>
-                <p class="contact-card-val" id="contact-ship-val">Wonogiri</p>
-              </div>
-            </div>
-
-            <div class="contact-channels-buttons reveal-card">
-              <a href="#" id="contact-wa-btn" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                Hubungi via WhatsApp
-              </a>
-              <a href="#" id="contact-ig-btn" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-                Instagram Resmi
-              </a>
-            </div>
-          </div>
-
-          <!-- Contact Image Visual -->
-          <div class="contact-media-card reveal-card">
-            <img 
-              src="../assets/sections/pesan.jpg" 
-              alt="Layanan konsultasi chat Lelap Kecil" 
-              loading="lazy" 
-              width="480" 
-              height="360" 
-            />
-          </div>
+        <span class="section-eyebrow">HUBUNGI KAMI</span>
+        <h2 class="section-title" id="contact-heading">Tanya dulu, pesan kemudian.</h2>
+        <p class="section-desc">
+          Butuh bantuan memilih ukuran, menanyakan pesanan, atau menyampaikan keluhan? Hubungi kami lewat tombol berikut.
+        </p>
+        <div class="contact-channels-buttons reveal-card">
+          <a href="#" id="contact-wa-btn" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Hubungi via WhatsApp
+          </a>
+          <a href="customer-service.html" class="btn btn-outline">
+            Customer Service
+          </a>
+          <a href="#" id="contact-ig-btn" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-instagram-link hidden>
+            Instagram
+          </a>
         </div>
       </div>
     </section>
@@ -442,7 +445,6 @@
   <script defer src="../js/products.js"></script>
   <script defer src="../js/cart.js"></script>
   <script defer src="../js/whatsapp.js"></script>
-  <script defer src="../js/videos.js"></script>
   <script defer src="../js/motion.js"></script>
   <script defer src="../js/product-card.js"></script>
   <script defer src="../js/layout.js"></script>
