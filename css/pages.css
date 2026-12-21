@@ -1353,8 +1353,7 @@
   margin: 0;
   min-width: 0;
 }
-.ibu-bayi-figure img,
-.ibu-bayi-svg {
+.ibu-bayi-figure img {
   width: 100%;
   height: auto;
   border-radius: var(--radius-card);

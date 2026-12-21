@@ -95,30 +95,11 @@
       'Dosen pengampu mata kuliah ini adalah ' + c.lecturer;
   }
 
-  function setupIbuBayi() {
-    var foto = document.getElementById('ibu-bayi-foto');
-    var ilustrasi = document.getElementById('ibu-bayi-ilustrasi');
-    var caption = document.getElementById('ibu-bayi-caption');
-    if (!foto || !ilustrasi) return;
-    var probe = new Image();
-    probe.onload = function () {
-      foto.src = probe.src;
-      foto.hidden = false;
-      ilustrasi.hidden = true;
-      if (caption) caption.textContent = 'Ibu menggendong bayi.';
-    };
-    probe.onerror = function () {
-      foto.hidden = true;
-      ilustrasi.hidden = false;
-    };
-    probe.src = foto.getAttribute('data-src');
-  }
 
   document.addEventListener('DOMContentLoaded', function () {
     renderRingkasan();
     renderAgeCards();
     renderCapstone();
-    setupIbuBayi();
     if (LK.setupVideo) LK.setupVideo('video-produksi', 'video-produksi-placeholder');
     if (LK.syncInstagramLinks) LK.syncInstagramLinks();
     if (LK.syncFictionalNotes) LK.syncFictionalNotes();

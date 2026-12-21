@@ -77,7 +77,17 @@
       return true;
     });
 
-    if (state.sort === 'harga-asc') {
+    if (state.sort === 'rekomendasi') {
+      var urutanTerlaris = ['kimono-newborn', 'bodysuit-katun', 'jumper-rajut', 'piyama-set', 'hampers-premium'];
+      list = list.slice().sort(function (a, b) {
+        var ia = urutanTerlaris.indexOf(a.id);
+        var ib = urutanTerlaris.indexOf(b.id);
+        if (ia === -1 && ib === -1) return 0;
+        if (ia === -1) return 1;
+        if (ib === -1) return -1;
+        return ia - ib;
+      });
+    } else if (state.sort === 'harga-asc') {
       list = list.slice().sort(function (a, b) { return a.price - b.price; });
     } else if (state.sort === 'harga-desc') {
       list = list.slice().sort(function (a, b) { return b.price - a.price; });

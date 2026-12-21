@@ -47,7 +47,7 @@
     return (
       '<article class="product-card" data-category="' + product.category + '" id="card-' + product.id + '">' +
         '<div class="product-card-media">' +
-          '<span class="product-badge">' + (product.badge || 'Pilihan Kami') + '</span>' +
+          (product.badge ? '<span class="product-badge">' + product.badge + '</span>' : '') +
           '<img src="' + product.image + '" alt="' + product.name + ', ' + categoryLabel + ' ' + config.brand + '" class="product-img" loading="lazy" width="360" height="450" onerror="this.onerror=null; this.src=\'' + FALLBACK_SVG + '\'; this.parentElement.classList.add(\'has-fallback\');" />' +
         '</div>' +
         '<div class="product-card-body">' +

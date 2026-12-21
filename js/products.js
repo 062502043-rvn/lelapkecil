@@ -5,7 +5,7 @@
  * are sample academic project content designed for this prototype and must be verified
  * against actual production specifications before commercial use.
  *
- * Badge produk selalu "Pilihan Kami" karena usaha ini belum memiliki riwayat penjualan.
+ * Label "Terlaris" hanya untuk lima produk pilihan, dengan Setelan Kimono Newborn diutamakan.
  */
 
 (function (LK) {
@@ -31,7 +31,7 @@
     care: "Cuci dengan air bersuhu normal menggunakan deterjen bayi dan jemur di tempat teduh.",
     image: "../assets/products/bodysuit-katun.jpg",
     featured: true,
-    badge: "Pilihan Kami"
+    badge: "Terlaris"
   },
   {
     id: "kimono-newborn",
@@ -52,7 +52,7 @@
     care: "Cuci terpisah dengan tangan atau siklus pencucian ringan lalu jemur di tempat teduh.",
     image: "../assets/products/kimono-newborn.jpg",
     featured: true,
-    badge: "Pilihan Kami"
+    badge: "Terlaris"
   },
   {
     id: "jumper-rajut",
@@ -73,7 +73,7 @@
     care: "Cuci dengan tangan tanpa diperas keras lalu keringkan secara mendatar.",
     image: "../assets/products/jumper-rajut.jpg",
     featured: true,
-    badge: "Pilihan Kami"
+    badge: "Terlaris"
   },
   {
     id: "piyama-set",
@@ -94,7 +94,7 @@
     care: "Cuci dengan siklus ringan menggunakan kantong cuci dan setrika dengan suhu rendah.",
     image: "../assets/products/piyama-set.jpg",
     featured: true,
-    badge: "Pilihan Kami"
+    badge: "Terlaris"
   },
   {
     id: "romper-overall",
@@ -114,8 +114,7 @@
     ],
     care: "Cuci dengan air dingin bersama warna senada lalu jemur gantung.",
     image: "../assets/products/romper-overall.jpg",
-    featured: true,
-    badge: "Pilihan Kami"
+    featured: true
   },
   {
     id: "set-topi-sarung",
@@ -135,8 +134,7 @@
     ],
     care: "Cuci dengan tangan menggunakan air dingin dan jemur tanpa dijepit terlalu keras.",
     image: "../assets/products/set-topi-sarung.jpg",
-    featured: true,
-    badge: "Pilihan Kami"
+    featured: true
   },
   {
     id: "bedong-katun",
@@ -156,8 +154,7 @@
     ],
     care: "Cuci dengan siklus ringan sebelum pemakaian pertama dan hindari suhu setrika tinggi.",
     image: "../assets/products/bedong-katun.jpg",
-    featured: true,
-    badge: "Pilihan Kami"
+    featured: true
   },
   {
     id: "slabber-3pcs",
@@ -177,8 +174,7 @@
     ],
     care: "Bilas noda dengan air bersih lalu cuci dengan sabun bayi dan jemur hingga kering.",
     image: "../assets/products/slabber-3pcs.jpg",
-    featured: true,
-    badge: "Pilihan Kami"
+    featured: true
   },
   {
     id: "selimut-rajut",
@@ -198,8 +194,7 @@
     ],
     care: "Cuci dengan air dingin menggunakan kantong cuci dan keringkan secara mendatar.",
     image: "../assets/products/selimut-rajut.jpg",
-    featured: true,
-    badge: "Pilihan Kami"
+    featured: true
   },
   {
     id: "kado-5-item",
@@ -219,8 +214,7 @@
     ],
     care: "Cuci setiap pakaian di dalam paket menggunakan air dingin sebelum dipakai.",
     image: "../assets/products/kado-5-item.jpg",
-    featured: true,
-    badge: "Pilihan Kami"
+    featured: true
   },
   {
     id: "kado-3-item",
@@ -240,8 +234,7 @@
     ],
     care: "Cuci pakaian sebelum pemakaian pertama dengan deterjen bayi.",
     image: "../assets/products/kado-3-item.jpg",
-    featured: true,
-    badge: "Pilihan Kami"
+    featured: true
   },
   {
     id: "hampers-premium",
@@ -262,7 +255,7 @@
     care: "Cuci pakaian secara terpisah sesuai bahan dan bersihkan keranjang dengan kain kering.",
     image: "../assets/products/hampers-premium.jpg",
     featured: true,
-    badge: "Pilihan Kami"
+    badge: "Terlaris"
   }
 ];
 
