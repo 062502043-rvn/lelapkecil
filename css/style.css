@@ -49,7 +49,7 @@
   --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Layout */
-  --container-max: 1200px;
+  --container-max: 1440px;
   --header-height: 76px;
 }
 
@@ -137,8 +137,8 @@ button {
 
 @media (min-width: 640px) {
   .container {
-    padding-left: 32px;
-    padding-right: 32px;
+    padding-left: clamp(32px, 4vw, 64px);
+    padding-right: clamp(32px, 4vw, 64px);
   }
 }
 

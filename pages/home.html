@@ -41,16 +41,16 @@
     
     <!-- 1. Hero Section (Bright Child-Friendly Pastel Green) -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-deco-shapes" aria-hidden="true">
-        <svg class="hero-cloud hero-cloud-1" viewBox="0 0 120 60" width="120" height="60" fill="none">
-          <path d="M25 50H95C106 50 114 42 114 32C114 23 107 15 97 14C93 6 84 2 74 4C66 -1 53 0 46 8C37 6 28 11 25 20C15 21 8 29 8 38C8 45 15 50 25 50Z" fill="#ffffff" opacity="0.72"/>
-        </svg>
-        <svg class="hero-star hero-star-1" viewBox="0 0 32 32" width="28" height="28" fill="none">
-          <path d="M16 3L19.5 11.2L28.5 12.2L21.8 18.2L23.7 27L16 22.4L8.3 27L10.2 18.2L3.5 12.2L12.5 11.2L16 3Z" fill="#fff1b8" stroke="#406e4d" stroke-width="1.5" stroke-linejoin="round"/>
-        </svg>
-        <span class="hero-dot hero-dot-1"></span>
-        <span class="hero-dot hero-dot-2"></span>
-      </div>
+      <img
+        src="../assets/hero/hero.jpg"
+        alt=""
+        aria-hidden="true"
+        class="hero-bg-img"
+        width="1920"
+        height="1080"
+        fetchpriority="high"
+      />
+      <div class="hero-overlay" aria-hidden="true"></div>
 
       <div class="container hero-grid">
         <div class="hero-content">
@@ -67,17 +67,8 @@
           </div>
         </div>
 
-        <!-- Hero Photo + Chat Service Card -->
+        <!-- Chat Service Card -->
         <div class="hero-card-col hero-animate">
-          <div class="hero-photo-frame">
-            <img
-              src="../assets/hero/hero.jpg"
-              alt="Kamar bayi bernuansa lembut dengan perlengkapan newborn Lelap Kecil"
-              class="hero-photo-img"
-              width="520"
-              height="380"
-            />
-          </div>
           <div class="hero-hours-card" role="region" aria-label="Informasi Layanan Chat">
             <div class="hero-card-header">
               <span class="hero-card-label">LAYANAN CHAT</span>
